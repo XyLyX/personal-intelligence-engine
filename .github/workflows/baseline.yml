@@ -31,3 +31,11 @@ jobs:
 
       - name: Type-check
         run: npm run typecheck
+
+      - name: Retain baseline report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: baseline-report
+          path: ci/baseline-report.json
+          if-no-files-found: error

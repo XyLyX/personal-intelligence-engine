@@ -22,3 +22,12 @@ npm install
 npm test
 npm run typecheck
 ```
+
+`npm test` writes `ci/baseline-report.json` (ignored by Git). Its inventory,
+audits, behavior status, and per-layer counts are derived from the fixtures and
+adapter outcomes; test totals are parsed from the Node test runner. A vector is
+pending while any of its layers is `NOT_IMPLEMENTED`. Layer totals can exceed
+83 because a vector may cover multiple layers. CI retains the report from
+every run as the `baseline-report` artifact, including failed runs.
+When diffing artifacts, compare the substantive fields and ignore
+`generated_at`, which records the run time.
