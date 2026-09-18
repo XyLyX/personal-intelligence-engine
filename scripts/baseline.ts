@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
+import { matchesExpected } from "../vectors/adapters/matchesExpected.ts";
 import { canonicalVectors } from "../vectors/index.ts";
 import { invariantRegistry } from "../vectors/invariants.ts";
 import { runLayer } from "../vectors/adapters/notImplemented.ts";
@@ -19,7 +20,8 @@ const counts = (): Counts => ({ implemented: 0, pending: 0, incorrectly_passing:
 const testRun = spawnSync(
   process.execPath,
   ["--experimental-strip-types", "--test", "--test-reporter=tap", "vectors/__tests__/audit-a.test.ts",
-    "vectors/__tests__/audit-b.test.ts", "vectors/__tests__/runner.test.ts"],
+    "vectors/__tests__/audit-b.test.ts", "vectors/__tests__/runner.test.ts",
+    "vectors/__tests__/validation.test.ts"],
   { encoding: "utf8" },
 );
 process.stdout.write(testRun.stdout ?? "");
@@ -59,7 +61,7 @@ for (const vector of canonicalVectors) {
       byLayer[layer].pending++;
       pending = true;
     } else if (state?.status === "PASS" && state.layer === layer &&
-      expected && isDeepStrictEqual(state.value, expected.value)) {
+      expected && matchesExpected(state.value, expected.value)) {
       byLayer[layer].implemented++;
     } else {
       byLayer[layer].incorrectly_passing++;

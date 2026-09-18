@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { canonicalVectors } from "../index.ts";
 import { runLayer } from "../adapters/notImplemented.ts";
+import { matchesExpected } from "../adapters/matchesExpected.ts";
+import type { CanonicalVector } from "../types.ts";
 
 test("generic runner metadata: tests_layers correspond exactly to expected layers", () => {
   for (const vector of canonicalVectors) {
@@ -10,14 +12,26 @@ test("generic runner metadata: tests_layers correspond exactly to expected layer
 });
 
 for (const vector of canonicalVectors) {
-  test(`${vector.vector_id} ${vector.name} — pending implementation`, { skip: "NOT_IMPLEMENTED" }, () => {
-    throw new Error("NOT_IMPLEMENTED must never execute as PASS");
-  });
+  if (vector.tests_layers.length === 1 && vector.tests_layers[0] === "VALIDATION") {
+    test(`${vector.vector_id} ${vector.name} — validation`, () => {
+      const result = runLayer(vector, "VALIDATION");
+      assert.equal(result.status, "PASS");
+      assert.equal(result.layer, "VALIDATION");
+      const expected = (vector as CanonicalVector).expected.VALIDATION;
+      assert.ok(expected && "value" in result && matchesExpected(result.value, expected.value),
+        `Validation mismatch for ${vector.vector_id}: ${JSON.stringify(result)}`);
+    });
+  } else {
+    test(`${vector.vector_id} ${vector.name} — pending implementation`, { skip: "NOT_IMPLEMENTED" }, () => {
+      throw new Error("NOT_IMPLEMENTED must never execute as PASS");
+    });
+  }
 }
 
-test("NOT_IMPLEMENTED adapters fail closed by layer", () => {
+test("out-of-scope adapters fail closed by layer", () => {
   for (const vector of canonicalVectors) {
     for (const layer of vector.tests_layers) {
+      if (layer === "VALIDATION") continue;
       assert.deepEqual(runLayer(vector, layer), { status: "NOT_IMPLEMENTED", layer });
     }
   }
