@@ -24,7 +24,8 @@ const testRun = spawnSync(
     "vectors/__tests__/validation.test.ts", "vectors/__tests__/reduction.test.ts",
     "vectors/__tests__/grid.test.ts", "vectors/__tests__/coreNumbers.test.ts",
     "vectors/__tests__/cycles.test.ts", "vectors/__tests__/lines.test.ts",
-    "vectors/__tests__/dictionaryLoader.test.ts", "vectors/__tests__/signals.test.ts"],
+    "vectors/__tests__/dictionaryLoader.test.ts", "vectors/__tests__/signals.test.ts",
+    "vectors/__tests__/relationships.test.ts"],
   { encoding: "utf8" },
 );
 process.stdout.write(testRun.stdout ?? "");

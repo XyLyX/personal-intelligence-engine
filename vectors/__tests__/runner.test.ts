@@ -16,6 +16,8 @@ for (const vector of canonicalVectors) {
     (vector.tests_layers[0] === "VALIDATION" ||
       (vector.tests_layers[0] === "SIGNALS" &&
         ["C05", "C06", "C07", "C08", "B08"].includes(vector.vector_id)) ||
+      (vector.tests_layers[0] === "RELATIONSHIPS" &&
+        ["C13", "C14", "C15", "C16", "C17"].includes(vector.vector_id)) ||
       (vector.tests_layers[0] === "VALIDATION_OUTPUT" && vector.family === "DICTIONARY") ||
       (vector.tests_layers[0] === "CALCULATION" && vector.family === "BOUNDARY" &&
         "raw" in vector.input && typeof vector.input.raw === "number") ||
@@ -44,6 +46,8 @@ test("out-of-scope adapters fail closed by layer", () => {
       if (layer === "VALIDATION" ||
         (layer === "SIGNALS" &&
           ["C01", "C05", "C06", "C07", "C08", "C09", "B08"].includes(vector.vector_id)) ||
+        (layer === "RELATIONSHIPS" &&
+          ["C01", "C09", "C13", "C14", "C15", "C16", "C17"].includes(vector.vector_id)) ||
         (layer === "VALIDATION_OUTPUT" && vector.family === "DICTIONARY") ||
         (layer === "CALCULATION" && vector.family === "BOUNDARY" &&
           "raw" in vector.input && typeof vector.input.raw === "number") ||
