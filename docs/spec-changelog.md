@@ -1,0 +1,41 @@
+# Specification Changelog
+
+This changelog records specification-governance changes required before Phase 1B Job 1 executable vector work. It does not record product naming decisions.
+
+## Locked entries
+
+1. **Artifact 1 replacement** — The original Artifact 1 is unavailable. `canonical-test-vectors-v0.1-reconstituted` (Artifact 1R) is adopted as the authoritative replacement specification for canonical vectors. It is a replacement specification, not a recovered copy.
+2. **Four-tier provenance** — Canonical vector provenance is `RECOVERED | RECOVERED_IN_SUBSTANCE | DERIVED | UNRESOLVED`. Once reviewed and approved, provenance does not weaken a vector's normative authority.
+3. **B08 canonical fixture** — B08 uses DOB `1999-09-09`, producing five occurrences of digit 9; provenance is `DERIVED`.
+4. **Technical DOB year range** — Canonical consumer DOB input uses ordinary four-digit years `0001–9999`. Values outside that range reject with `DATE_OUTSIDE_TECHNICAL_RANGE`. This is an input-domain boundary, not a historical claim about proleptic Gregorian conventions.
+5. **Validation violation enums clarified** — Canonical validation codes are owned by the Artifact 2 Tier 2 clarification and are the only codes fixtures may reference.
+6. **A19 reconstructed fixture** — A19 uses DOB `1899-04-23` with reference date `2026-09-18`; the calendar date is valid but consumer eligibility rejects with `CONSUMER_AGE_EXCEEDED`.
+7. **Timezone terminology retained** — Artifact 4 terms remain authoritative: `INVALID_TIMEZONE` and `MISSING_TIMEZONE`. Rejected alternatives are `INVALID_IANA_TIMEZONE` and `MISSING_READING_TIMEZONE`.
+8. **C02/B07 duplicate DOB intentional** — Both use `2000-01-01`; C02 protects zero exclusion from the grid, while B07 protects the multiple-zero boundary. They remain separate vectors.
+9. **B09/B10/B11 anchor DOB explicit** — Each uses DOB `1974-08-24`; runners must not rely on an implicit default fixture.
+10. **A13 classification** — ISO-shaped input `2000-01-00` rejects as `INVALID_CALENDAR_DATE`, not `UNSUPPORTED_DATE_FORMAT`.
+11. **Canonical inventory is 83** — `17 CONFORMANCE + 13 BOUNDARY + 21 ADVERSARIAL + 16 DICTIONARY + 16 INTERPRETATION_CONTRACT = 83`. The earlier total of 79 has no normative status.
+12. **Original Artifact 1 rediscovery contingency** — If the original Artifact 1 resurfaces, it must be compared and audited against Artifact 1R. It does not automatically supersede Artifact 1R.
+13. **R13 replaces Artifact 2 input enum** — The Tier 2 clarification replaces, rather than extends, the original `InputValidationViolation` enum. `EMPTY_INPUT` is retired/subsumed by `INCOMPLETE_DATE`; `UNSUPPORTED_FORMAT` is renamed `UNSUPPORTED_DATE_FORMAT`; `INVALID_YEAR`, `INVALID_MONTH`, and `INVALID_DAY` are retired/subsumed by `INVALID_CALENDAR_DATE` or `DATE_OUTSIDE_TECHNICAL_RANGE` according to structurally valid shape.
+14. **A19 provenance precision** — A19 remains `RECOVERED_IN_SUBSTANCE`: the invariant (consumer age >120 rejection) survives; reconstructed field `dob = 1899-04-23` was explicitly reviewed and approved when Artifact 1R locked.
+
+## Canonical validation enums after R13
+
+```ts
+type InputValidationViolation =
+  | "AMBIGUOUS_DATE"
+  | "INVALID_CALENDAR_DATE"
+  | "UNSUPPORTED_DATE_FORMAT"
+  | "INCOMPLETE_DATE"
+  | "DATE_OUTSIDE_TECHNICAL_RANGE";
+
+type TemporalValidationViolation =
+  | "INVALID_TIMEZONE"
+  | "MISSING_TIMEZONE";
+
+type ConsumerEligibilityViolation =
+  | "FUTURE_DOB"
+  | "CONSUMER_AGE_EXCEEDED";
+```
+
+Calculation/input failures remain `EXPECTED_REJECTION | ENGINE_INVARIANT_FAILURE`. Dictionary/output rejection remains `HARD_REJECT`; these concepts are never aliased.
