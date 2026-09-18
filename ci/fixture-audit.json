@@ -1,0 +1,986 @@
+{
+  "generated_at": "2026-09-18T21:33:30.319Z",
+  "total": 83,
+  "counts": {
+    "COMPLETE": 64,
+    "SPEC_ONLY": 19,
+    "MISSING": 0
+  },
+  "by_family": {
+    "CONFORMANCE": {
+      "COMPLETE": 17,
+      "SPEC_ONLY": 0,
+      "MISSING": 0
+    },
+    "BOUNDARY": {
+      "COMPLETE": 10,
+      "SPEC_ONLY": 3,
+      "MISSING": 0
+    },
+    "ADVERSARIAL": {
+      "COMPLETE": 21,
+      "SPEC_ONLY": 0,
+      "MISSING": 0
+    },
+    "DICTIONARY": {
+      "COMPLETE": 16,
+      "SPEC_ONLY": 0,
+      "MISSING": 0
+    },
+    "INTERPRETATION_CONTRACT": {
+      "COMPLETE": 0,
+      "SPEC_ONLY": 16,
+      "MISSING": 0
+    }
+  },
+  "rows": [
+    {
+      "vector_id": "C01",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "CALCULATION",
+        "SIGNALS",
+        "RELATIONSHIPS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C02",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C03",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C04",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C05",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "SIGNALS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C06",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "SIGNALS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C07",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "SIGNALS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C08",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "SIGNALS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C09",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "SIGNALS",
+        "RELATIONSHIPS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C10",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C11",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C12",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C13",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "RELATIONSHIPS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C14",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "RELATIONSHIPS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C15",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "RELATIONSHIPS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C16",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "RELATIONSHIPS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "C17",
+      "family": "CONFORMANCE",
+      "declared_layers": [
+        "RELATIONSHIPS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "B01",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "B02",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "B03",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "B04",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "B05",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "B06",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "B07",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "B08",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "SIGNALS"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "B09",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "B10",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "B11",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "present",
+      "reason": "before/after instants are hardcoded in adapter"
+    },
+    {
+      "vector_id": "B12",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "present",
+      "reason": "shared instant is hardcoded in adapter"
+    },
+    {
+      "vector_id": "B13",
+      "family": "BOUNDARY",
+      "declared_layers": [
+        "CALCULATION"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "present",
+      "reason": "saved snapshot values are hardcoded in adapter"
+    },
+    {
+      "vector_id": "A01",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A02",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A03",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A04",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A05",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A06",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A07",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A08",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A09",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A10",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A11",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A12",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A13",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A14",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A15",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A16",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A17",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A18",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A19",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A20",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "A21",
+      "family": "ADVERSARIAL",
+      "declared_layers": [
+        "VALIDATION"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D01",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D02",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D03",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D04",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D05",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D06",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D07",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D08",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D09",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D10",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D11",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D12",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D13",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D14",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D15",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "D16",
+      "family": "DICTIONARY",
+      "declared_layers": [
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
+      "expected_output": "present",
+      "reason": ""
+    },
+    {
+      "vector_id": "I01",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I02",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I03",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I04",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I05",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CALCULATION",
+        "CLAIMS",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I06",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I07",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I08",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I09",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I10",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I11",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I12",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I13",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I14",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I15",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    },
+    {
+      "vector_id": "I16",
+      "family": "INTERPRETATION_CONTRACT",
+      "declared_layers": [
+        "CLAIMS",
+        "NARRATION",
+        "VALIDATION_OUTPUT"
+      ],
+      "payload_state": "SPEC_ONLY",
+      "input_fixture": "spec-only",
+      "expected_output": "spec-only",
+      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+    }
+  ]
+}
