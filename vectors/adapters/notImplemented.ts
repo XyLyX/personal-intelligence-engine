@@ -5,11 +5,14 @@ import { buildGrid } from "./grid.ts";
 import { calculateCoreNumbers } from "./coreNumbers.ts";
 import { calculateCycles, localReadingDate, readSavedContext, saveReadingContext } from "./cycles.ts";
 import { detectLines, lineInterpretation, lineState, stateForPresence, type LineState } from "./lines.ts";
-import { runDictionaryFixture } from "./dictionaryFixtures.ts";
+import { loadTestDictionary, runDictionaryFixture } from "./dictionaryFixtures.ts";
+import { countFrequencyTrace, deriveGridSignal, deriveValueSignal, relationshipGeneratingThemes,
+  valueCalculationTrace, type SignalEvidence } from "./signals.ts";
 export type AdapterResult =
   | { status: "NOT_IMPLEMENTED"; layer: VectorLayer }
   | { status: "PASS"; layer: "VALIDATION"; value: ValidationValue }
   | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { readonly outcome: "load" | "reject" | "same_hash" | "immutable" | "blocked" } }
+  | { status: "PASS"; layer: "SIGNALS"; value: SignalEvidence | { readonly relationship_generating_themes: readonly string[] } }
   | { status: "PASS"; layer: "CALCULATION"; value: ReductionResult | {
     raw_digits: readonly number[];
     grid_digits: readonly number[];
@@ -52,6 +55,37 @@ export type AdapterResult =
 export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterResult {
   if (layer === "VALIDATION_OUTPUT" && vector.family === "DICTIONARY") {
     return { status: "PASS", layer, value: runDictionaryFixture(vector.vector_id) };
+  }
+  if (layer === "SIGNALS" && ["C05", "C06", "C07", "C08", "C09"].includes(vector.vector_id)) {
+    const frequency = vector.input.target_frequency as number;
+    return { status: "PASS", layer, value: deriveGridSignal(1, frequency,
+      loadTestDictionary(), countFrequencyTrace({ 1: frequency }, `trace:COUNT_FREQUENCY:${vector.vector_id}`)) };
+  }
+  if (layer === "SIGNALS" && vector.vector_id === "B08") {
+    const digit = vector.input.digit as number;
+    const frequency = buildGrid(vector.input.dob as string).frequencies[digit];
+    return { status: "PASS", layer, value: deriveGridSignal(digit, frequency,
+      loadTestDictionary(), countFrequencyTrace(buildGrid(vector.input.dob as string).frequencies, "trace:COUNT_FREQUENCY:B08")) };
+  }
+  if (layer === "SIGNALS" && vector.vector_id === "C01") {
+    const dob = vector.input.dob as string;
+    const dictionary = loadTestDictionary();
+    const grid = buildGrid(dob);
+    const core = calculateCoreNumbers(dob);
+    const cycles = calculateCycles(dob, vector.input.reference_date as string, vector.input.timezone as string);
+    const gridTrace = countFrequencyTrace(grid.frequencies, "trace:COUNT_FREQUENCY:C01");
+    const gridSignals = Array.from({ length: 9 }, (_, i) => deriveGridSignal(i + 1, grid.frequencies[i + 1],
+      dictionary, gridTrace));
+    const valueSignals = [
+      deriveValueSignal("DRIVER", core.driver.operational, dictionary, valueCalculationTrace("DRIVER", core.driver.operational, "trace:CALCULATE_DRIVER:C01")),
+      deriveValueSignal("CONDUCTOR", core.conductor.operational, dictionary, valueCalculationTrace("CONDUCTOR", core.conductor.operational, "trace:CALCULATE_CONDUCTOR:C01")),
+      deriveValueSignal("PERSONAL_YEAR", cycles.personal_year, dictionary, valueCalculationTrace("PERSONAL_YEAR", cycles.personal_year, "trace:CALCULATE_PERSONAL_YEAR:C01")),
+      deriveValueSignal("PERSONAL_MONTH", cycles.personal_month, dictionary, valueCalculationTrace("PERSONAL_MONTH", cycles.personal_month, "trace:CALCULATE_PERSONAL_MONTH:C01")),
+      deriveValueSignal("PERSONAL_DAY", cycles.personal_day, dictionary, valueCalculationTrace("PERSONAL_DAY", cycles.personal_day, "trace:CALCULATE_PERSONAL_DAY:C01")),
+    ];
+    return { status: "PASS", layer, value: {
+      relationship_generating_themes: relationshipGeneratingThemes([...gridSignals, ...valueSignals]),
+    } };
   }
   if (layer === "VALIDATION") {
     return { status: "PASS", layer, value: validateInput(vector.input) };
