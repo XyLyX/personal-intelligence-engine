@@ -77,7 +77,7 @@ const testTotals = {
   skipped_not_implemented: total("skipped"),
   failed: total("fail"),
 };
-const skippedCases = (testRun.stdout ?? "").match(/^\s*# SKIP NOT_IMPLEMENTED$/gm) ?? [];
+const skippedCases = (testRun.stdout ?? "").match(/^ok \d+ .* # SKIP NOT_IMPLEMENTED$/gm) ?? [];
 const report = {
   generated_at: new Date().toISOString(),
   methodology_version: "loshu-v1",
