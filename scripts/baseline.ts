@@ -22,7 +22,8 @@ const testRun = spawnSync(
   ["--experimental-strip-types", "--test", "--test-reporter=tap", "vectors/__tests__/audit-a.test.ts",
     "vectors/__tests__/audit-b.test.ts", "vectors/__tests__/runner.test.ts",
     "vectors/__tests__/validation.test.ts", "vectors/__tests__/reduction.test.ts",
-    "vectors/__tests__/grid.test.ts", "vectors/__tests__/coreNumbers.test.ts"],
+    "vectors/__tests__/grid.test.ts", "vectors/__tests__/coreNumbers.test.ts",
+    "vectors/__tests__/cycles.test.ts"],
   { encoding: "utf8" },
 );
 process.stdout.write(testRun.stdout ?? "");
