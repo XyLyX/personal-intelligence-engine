@@ -14,6 +14,7 @@ test("generic runner metadata: tests_layers correspond exactly to expected layer
 for (const vector of canonicalVectors) {
   const implementedLayer = vector.tests_layers.length === 1 &&
     (vector.tests_layers[0] === "VALIDATION" ||
+      (vector.tests_layers[0] === "VALIDATION_OUTPUT" && vector.family === "DICTIONARY") ||
       (vector.tests_layers[0] === "CALCULATION" && vector.family === "BOUNDARY" &&
         "raw" in vector.input && typeof vector.input.raw === "number") ||
       (vector.tests_layers[0] === "CALCULATION" &&
@@ -39,6 +40,7 @@ test("out-of-scope adapters fail closed by layer", () => {
   for (const vector of canonicalVectors) {
     for (const layer of vector.tests_layers) {
       if (layer === "VALIDATION" ||
+        (layer === "VALIDATION_OUTPUT" && vector.family === "DICTIONARY") ||
         (layer === "CALCULATION" && vector.family === "BOUNDARY" &&
           "raw" in vector.input && typeof vector.input.raw === "number") ||
         (layer === "CALCULATION" &&

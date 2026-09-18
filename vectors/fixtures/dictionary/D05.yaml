@@ -4,7 +4,7 @@ methodology_version: loshu-v1
 compatible_engine_versions:
 - loshu-v1
 release_status: TEST_ONLY
-content_hash: sha256:c5364cf9e7b9ca523afb2bf6aed6fa0d38f37c0d1388cb17b3fc2045503bcd62
+content_hash: sha256:ad77155b9ca02ac443d0c9bb124f54475f5212bedea1c21271bd4e99a53bf935
 ---
 numbers:
 - number: 1
@@ -24,6 +24,7 @@ numbers:
 - number: 3
   themes:
   - EXPRESSION
+  - LEARNING
   source_refs:
   - INTERNAL-ARTIFACT-1R
   methodology_scope: LOSHU_MODERN_BIRTH_GRID
@@ -37,6 +38,7 @@ numbers:
 - number: 5
   themes:
   - ADAPTABILITY
+  - EXPRESSION
   source_refs:
   - INTERNAL-ARTIFACT-1R
   methodology_scope: LOSHU_MODERN_BIRTH_GRID

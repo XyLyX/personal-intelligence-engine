@@ -31,3 +31,12 @@ pending while any of its layers is `NOT_IMPLEMENTED`. Layer totals can exceed
 every run as the `baseline-report` artifact, including failed runs.
 When diffing artifacts, compare the substantive fields and ignore
 `generated_at`, which records the run time.
+
+## Job 8 test dictionary
+
+The proposed Artifact 6 reconstruction and dictionary fixture corpus are in
+`docs/methodology/` and `vectors/fixtures/dictionary/`. The loader validates
+all D01–D16 fixture streams; it returns no partial dictionary on failure.
+The dictionary is `TEST_ONLY`. Production loads reject that status, and the
+reconstructed schema and internally cited mappings await governance review.
+The loader's fixture success does not authorize product interpretation.

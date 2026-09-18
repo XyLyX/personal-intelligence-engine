@@ -49,7 +49,9 @@ The nine reconstructed diagnostic codes are `INVALID_SCHEMA`, `MISSING_MAPPING`,
 
 ## Provenance and acceptance limits
 
-The twelve-theme enum and C01 mappings for digits 1, 2, 4, 6, 7, 8, 9 are recovered in substance from locked C01 discussion. Mappings for 3 and 5 are reconstructed as test inputs; historical source records are not supplied. Number-to-theme mappings remain unapproved for product use until separately checked against the original authoritative dictionary. Test source records point to local specification files and assert only internal contract provenance.
+The twelve-theme enum and C01 mappings for digits 1, 2, 4, 6, 7, 8, 9 are recovered in substance from locked C01 discussion. Historical source records are not supplied. Test source records point to local specification files and assert only internal contract provenance.
+
+The subsequently supplied Phase 0 mapping confirms `3 → [EXPRESSION, LEARNING]` and `5 → [ADAPTABILITY, EXPRESSION]`; the test corpus now contains all nine supplied mappings. This confirmation does not promote the test-only source registry or the reconstructed schema to production authority.
 
 The D01–D16 fixture YAML documents in `vectors/fixtures/dictionary/` are synthetic inputs, not recovered originals. Fixture outcome strings in `vectors/families/dictionary.ts` are the locked expected results. Merely adding these files does not turn any D vector green; only a loader actually consuming the payloads and testing the failure conditions can do that.
 

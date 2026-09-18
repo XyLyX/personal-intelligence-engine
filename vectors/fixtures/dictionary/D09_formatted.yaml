@@ -1,6 +1,6 @@
 compatible_engine_versions:
 - loshu-v1
-content_hash: sha256:e19d2bdf76f0d8e871b7fe1ff3e1baf44ce833d80283b066b1296e8b49868420
+content_hash: sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39
 dictionary_version: interpretation-dictionary-v1.0.0-test
 methodology_version: loshu-v1
 release_status: TEST_ONLY
@@ -124,6 +124,7 @@ numbers:
     - INTERNAL-ARTIFACT-1R
     themes:
     - EXPRESSION
+    - LEARNING
 -   methodology_scope: LOSHU_MODERN_BIRTH_GRID
     number: 4
     source_refs:
@@ -137,6 +138,7 @@ numbers:
     - INTERNAL-ARTIFACT-1R
     themes:
     - ADAPTABILITY
+    - EXPRESSION
 -   methodology_scope: LOSHU_MODERN_BIRTH_GRID
     number: 6
     source_refs:

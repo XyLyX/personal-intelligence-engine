@@ -5,9 +5,11 @@ import { buildGrid } from "./grid.ts";
 import { calculateCoreNumbers } from "./coreNumbers.ts";
 import { calculateCycles, localReadingDate, readSavedContext, saveReadingContext } from "./cycles.ts";
 import { detectLines, lineInterpretation, lineState, stateForPresence, type LineState } from "./lines.ts";
+import { runDictionaryFixture } from "./dictionaryFixtures.ts";
 export type AdapterResult =
   | { status: "NOT_IMPLEMENTED"; layer: VectorLayer }
   | { status: "PASS"; layer: "VALIDATION"; value: ValidationValue }
+  | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { readonly outcome: "load" | "reject" | "same_hash" | "immutable" | "blocked" } }
   | { status: "PASS"; layer: "CALCULATION"; value: ReductionResult | {
     raw_digits: readonly number[];
     grid_digits: readonly number[];
@@ -48,6 +50,9 @@ export type AdapterResult =
     lines: Record<string, LineState>;
   } };
 export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterResult {
+  if (layer === "VALIDATION_OUTPUT" && vector.family === "DICTIONARY") {
+    return { status: "PASS", layer, value: runDictionaryFixture(vector.vector_id) };
+  }
   if (layer === "VALIDATION") {
     return { status: "PASS", layer, value: validateInput(vector.input) };
   }
