@@ -1,7 +1,16 @@
 import { readFileSync } from "node:fs";
-import { parseDictionaryStream, loadDictionary, semanticHash } from "./dictionaryLoader.ts";
+import { parseDictionaryStream, loadDictionary, semanticHash, type LoadedDictionary } from "./dictionaryLoader.ts";
 
 const expectedVersion = "interpretation-dictionary-v1.0.0-test";
+/** Only the canonical fixture adapter may opt into test-only dictionary data. */
+export function loadTestDictionary(): LoadedDictionary {
+  const stream = readFileSync(new URL("../fixtures/dictionary/D01.yaml", import.meta.url), "utf8");
+  const [manifest, interpretations, sources] = parseDictionaryStream(stream);
+  const result = loadDictionary(manifest, interpretations, sources,
+    { expectedVersion, engineVersion: "loshu-v1", allowTestOnly: true });
+  if (!result.ok) throw new Error("Canonical test dictionary failed validation");
+  return result.dictionary;
+}
 export function runDictionaryFixture(id: string): { readonly outcome: "load" | "reject" | "same_hash" | "immutable" | "blocked" } {
   if (!/^D(0[1-9]|1[0-6])$/.test(id)) throw new RangeError("Unknown dictionary fixture");
   const base = new URL(`../fixtures/dictionary/${id}.yaml`, import.meta.url);
