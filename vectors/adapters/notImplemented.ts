@@ -4,6 +4,7 @@ import { reduceToDigit, type ReductionResult } from "./reduction.ts";
 import { buildGrid } from "./grid.ts";
 import { calculateCoreNumbers } from "./coreNumbers.ts";
 import { calculateCycles, localReadingDate, readSavedContext, saveReadingContext } from "./cycles.ts";
+import { detectLines, lineInterpretation, lineState, stateForPresence, type LineState } from "./lines.ts";
 export type AdapterResult =
   | { status: "NOT_IMPLEMENTED"; layer: VectorLayer }
   | { status: "PASS"; layer: "VALIDATION"; value: ValidationValue }
@@ -31,6 +32,20 @@ export type AdapterResult =
     use_each_local_date?: boolean;
     retain?: readonly string[];
     silent_recalculation?: boolean;
+  } | {
+    state?: LineState;
+    states?: readonly LineState[];
+    interpretation?: null;
+    traditional_name?: null;
+  } | {
+    driver: number;
+    conductor: number;
+    personal_year: number;
+    personal_month: number;
+    personal_day: number;
+    frequencies: Readonly<Record<number, number>>;
+    missing: readonly number[];
+    lines: Record<string, LineState>;
   } };
 export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterResult {
   if (layer === "VALIDATION") {
@@ -107,6 +122,35 @@ export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterRe
     return { status: "PASS", layer, value: {
       retain: Object.keys(retained), silent_recalculation: retained !== snapshot,
     } };
+  }
+  if (layer === "CALCULATION" && vector.vector_id === "C01") {
+    const dob = vector.input.dob as string;
+    const grid = buildGrid(dob);
+    const numbers = calculateCoreNumbers(dob);
+    const cycles = calculateCycles(dob, vector.input.reference_date as string, vector.input.timezone as string);
+    return { status: "PASS", layer, value: {
+      driver: numbers.driver.operational, conductor: numbers.conductor.operational,
+      personal_year: cycles.personal_year, personal_month: cycles.personal_month,
+      personal_day: cycles.personal_day, frequencies: grid.frequencies,
+      missing: grid.missing, lines: detectLines(grid),
+    } };
+  }
+  if (layer === "CALCULATION" && vector.vector_id === "C10") {
+    return { status: "PASS", layer, value: {
+      state: lineState(vector.input.pattern as number[], vector.input.frequencies as Record<number, number>),
+    } };
+  }
+  if (layer === "CALCULATION" && vector.vector_id === "C11") {
+    return { status: "PASS", layer, value: {
+      states: (vector.input.present_counts as number[]).map(stateForPresence),
+    } };
+  }
+  if (layer === "CALCULATION" && vector.vector_id === "C12") {
+    const states = vector.input.states as LineState[];
+    if (!states.every(state => state === "PARTIAL_1" || state === "PARTIAL_2")) {
+      throw new RangeError("C12 requires partial states");
+    }
+    return { status: "PASS", layer, value: lineInterpretation(states[0]) };
   }
   return { status: "NOT_IMPLEMENTED", layer };
 }

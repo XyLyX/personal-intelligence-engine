@@ -17,7 +17,7 @@ for (const vector of canonicalVectors) {
       (vector.tests_layers[0] === "CALCULATION" && vector.family === "BOUNDARY" &&
         "raw" in vector.input && typeof vector.input.raw === "number") ||
       (vector.tests_layers[0] === "CALCULATION" &&
-        ["C02", "B07", "C03", "C04", "B09", "B10", "B11", "B12", "B13"].includes(vector.vector_id)))
+        ["C02", "B07", "C03", "C04", "B09", "B10", "B11", "B12", "B13", "C10", "C11", "C12"].includes(vector.vector_id)))
     ? vector.tests_layers[0] : null;
   if (implementedLayer) {
     test(`${vector.vector_id} ${vector.name} — ${implementedLayer.toLowerCase()}`, () => {
@@ -42,7 +42,7 @@ test("out-of-scope adapters fail closed by layer", () => {
         (layer === "CALCULATION" && vector.family === "BOUNDARY" &&
           "raw" in vector.input && typeof vector.input.raw === "number") ||
         (layer === "CALCULATION" &&
-          ["C02", "B07", "C03", "C04", "B09", "B10", "B11", "B12", "B13"].includes(vector.vector_id))) continue;
+          ["C02", "B07", "C03", "C04", "B09", "B10", "B11", "B12", "B13", "C01", "C10", "C11", "C12"].includes(vector.vector_id))) continue;
       assert.deepEqual(runLayer(vector, layer), { status: "NOT_IMPLEMENTED", layer });
     }
   }
