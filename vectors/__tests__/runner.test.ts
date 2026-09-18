@@ -12,6 +12,18 @@ test("generic runner metadata: tests_layers correspond exactly to expected layer
 });
 
 for (const vector of canonicalVectors) {
+  if (["C01", "C09"].includes(vector.vector_id)) {
+    test(`${vector.vector_id} ${vector.name} — complete multi-layer vector`, () => {
+      for (const layer of vector.tests_layers) {
+        const result = runLayer(vector, layer);
+        assert.equal(result.status, "PASS");
+        assert.equal(result.layer, layer);
+        assert.ok("value" in result && matchesExpected(result.value, vector.expected[layer]?.value),
+          `Fixture mismatch for ${vector.vector_id}/${layer}: ${JSON.stringify(result)}`);
+      }
+    });
+    continue;
+  }
   const implementedLayer = vector.tests_layers.length === 1 &&
     (vector.tests_layers[0] === "VALIDATION" ||
       (vector.tests_layers[0] === "SIGNALS" &&
