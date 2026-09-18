@@ -12,14 +12,19 @@ test("generic runner metadata: tests_layers correspond exactly to expected layer
 });
 
 for (const vector of canonicalVectors) {
-  if (vector.tests_layers.length === 1 && vector.tests_layers[0] === "VALIDATION") {
-    test(`${vector.vector_id} ${vector.name} — validation`, () => {
-      const result = runLayer(vector, "VALIDATION");
+  const implementedLayer = vector.tests_layers.length === 1 &&
+    (vector.tests_layers[0] === "VALIDATION" ||
+      (vector.tests_layers[0] === "CALCULATION" && vector.family === "BOUNDARY" &&
+        "raw" in vector.input && typeof vector.input.raw === "number"))
+    ? vector.tests_layers[0] : null;
+  if (implementedLayer) {
+    test(`${vector.vector_id} ${vector.name} — ${implementedLayer.toLowerCase()}`, () => {
+      const result = runLayer(vector, implementedLayer);
       assert.equal(result.status, "PASS");
-      assert.equal(result.layer, "VALIDATION");
-      const expected = (vector as CanonicalVector).expected.VALIDATION;
+      assert.equal(result.layer, implementedLayer);
+      const expected = (vector as CanonicalVector).expected[implementedLayer];
       assert.ok(expected && "value" in result && matchesExpected(result.value, expected.value),
-        `Validation mismatch for ${vector.vector_id}: ${JSON.stringify(result)}`);
+        `Fixture mismatch for ${vector.vector_id}: ${JSON.stringify(result)}`);
     });
   } else {
     test(`${vector.vector_id} ${vector.name} — pending implementation`, { skip: "NOT_IMPLEMENTED" }, () => {
@@ -31,7 +36,9 @@ for (const vector of canonicalVectors) {
 test("out-of-scope adapters fail closed by layer", () => {
   for (const vector of canonicalVectors) {
     for (const layer of vector.tests_layers) {
-      if (layer === "VALIDATION") continue;
+      if (layer === "VALIDATION" ||
+        (layer === "CALCULATION" && vector.family === "BOUNDARY" &&
+          "raw" in vector.input && typeof vector.input.raw === "number")) continue;
       assert.deepEqual(runLayer(vector, layer), { status: "NOT_IMPLEMENTED", layer });
     }
   }
