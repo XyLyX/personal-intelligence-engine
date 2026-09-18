@@ -18,7 +18,7 @@ for (const vector of canonicalVectors) {
         const result = runLayer(vector, layer);
         assert.equal(result.status, "PASS");
         assert.equal(result.layer, layer);
-        assert.ok("value" in result && matchesExpected(result.value, vector.expected[layer]?.value),
+        assert.ok("value" in result && matchesExpected(result.value, (vector as CanonicalVector).expected[layer]?.value),
           `Fixture mismatch for ${vector.vector_id}/${layer}: ${JSON.stringify(result)}`);
       }
     });
