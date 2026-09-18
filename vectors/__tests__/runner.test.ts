@@ -17,7 +17,7 @@ for (const vector of canonicalVectors) {
       (vector.tests_layers[0] === "CALCULATION" && vector.family === "BOUNDARY" &&
         "raw" in vector.input && typeof vector.input.raw === "number") ||
       (vector.tests_layers[0] === "CALCULATION" &&
-        (vector.vector_id === "C02" || vector.vector_id === "B07")))
+        ["C02", "B07", "C03", "C04"].includes(vector.vector_id)))
     ? vector.tests_layers[0] : null;
   if (implementedLayer) {
     test(`${vector.vector_id} ${vector.name} — ${implementedLayer.toLowerCase()}`, () => {
@@ -41,7 +41,8 @@ test("out-of-scope adapters fail closed by layer", () => {
       if (layer === "VALIDATION" ||
         (layer === "CALCULATION" && vector.family === "BOUNDARY" &&
           "raw" in vector.input && typeof vector.input.raw === "number") ||
-        (layer === "CALCULATION" && (vector.vector_id === "C02" || vector.vector_id === "B07"))) continue;
+        (layer === "CALCULATION" &&
+          ["C02", "B07", "C03", "C04"].includes(vector.vector_id))) continue;
       assert.deepEqual(runLayer(vector, layer), { status: "NOT_IMPLEMENTED", layer });
     }
   }
