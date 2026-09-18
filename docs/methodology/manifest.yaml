@@ -1,0 +1,7 @@
+schema_version: 1
+dictionary_version: interpretation-dictionary-v1.0.0-test
+methodology_version: loshu-v1
+compatible_engine_versions:
+- loshu-v1
+release_status: TEST_ONLY
+content_hash: sha256:e19d2bdf76f0d8e871b7fe1ff3e1baf44ce833d80283b066b1296e8b49868420

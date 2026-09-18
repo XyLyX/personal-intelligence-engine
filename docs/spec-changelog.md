@@ -18,6 +18,7 @@ This changelog records specification-governance changes required before Phase 1B
 12. **Original Artifact 1 rediscovery contingency** — If the original Artifact 1 resurfaces, it must be compared and audited against Artifact 1R. It does not automatically supersede Artifact 1R.
 13. **R13 replaces Artifact 2 input enum** — The Tier 2 clarification replaces, rather than extends, the original `InputValidationViolation` enum. `EMPTY_INPUT` is retired/subsumed by `INCOMPLETE_DATE`; `UNSUPPORTED_FORMAT` is renamed `UNSUPPORTED_DATE_FORMAT`; `INVALID_YEAR`, `INVALID_MONTH`, and `INVALID_DAY` are retired/subsumed by `INVALID_CALENDAR_DATE` or `DATE_OUTSIDE_TECHNICAL_RANGE` according to structurally valid shape.
 14. **A19 provenance precision** — A19 remains `RECOVERED_IN_SUBSTANCE`: the invariant (consumer age >120 rejection) survives; reconstructed field `dob = 1899-04-23` was explicitly reviewed and approved when Artifact 1R locked.
+15. **Artifact 6 reconstitution (proposed, not locked)** — The full original `interpretation-dictionary-loader-spec-v0.1` and its dictionary data are unavailable. `docs/methodology/interpretation-dictionary-loader-spec-v0.1-reconstituted.md` records recovered requirements separately from new implementation choices. Its YAML corpus is `TEST_ONLY`; neither the schema choices nor reconstructed interpretations become authoritative until explicitly reviewed. D01–D16 retain their locked IDs and expected outcomes, while their new payloads are derived test fixtures.
 
 ## Canonical validation enums after R13
 

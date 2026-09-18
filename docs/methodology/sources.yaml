@@ -1,0 +1,7 @@
+sources:
+- source_id: INTERNAL-ARTIFACT-1R
+  title: Artifact 1R canonical vector governance
+  locator: docs/spec-changelog.md
+  methodology_scope:
+  - LOSHU_MODERN_BIRTH_GRID
+  provenance_reviewed: true

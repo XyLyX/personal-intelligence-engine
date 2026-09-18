@@ -1,0 +1,177 @@
+schema_version: 1
+dictionary_version: interpretation-dictionary-v1.0.0-test
+methodology_version: loshu-v1
+compatible_engine_versions:
+- future-v2
+release_status: TEST_ONLY
+content_hash: sha256:e19d2bdf76f0d8e871b7fe1ff3e1baf44ce833d80283b066b1296e8b49868420
+---
+numbers:
+- number: 1
+  themes:
+  - IDENTITY
+  - ACTION
+  source_refs:
+  - INTERNAL-ARTIFACT-1R
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 2
+  themes:
+  - RELATIONSHIP
+  - HARMONY
+  source_refs:
+  - INTERNAL-ARTIFACT-1R
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 3
+  themes:
+  - EXPRESSION
+  source_refs:
+  - INTERNAL-ARTIFACT-1R
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 4
+  themes:
+  - STRUCTURE
+  - ACTION
+  source_refs:
+  - INTERNAL-ARTIFACT-1R
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 5
+  themes:
+  - ADAPTABILITY
+  source_refs:
+  - INTERNAL-ARTIFACT-1R
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 6
+  themes:
+  - RESPONSIBILITY
+  - RELATIONSHIP
+  - HARMONY
+  source_refs:
+  - INTERNAL-ARTIFACT-1R
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 7
+  themes:
+  - REFLECTION
+  - LEARNING
+  source_refs:
+  - INTERNAL-ARTIFACT-1R
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 8
+  themes:
+  - RESOURCE
+  - STRUCTURE
+  source_refs:
+  - INTERNAL-ARTIFACT-1R
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 9
+  themes:
+  - ACTION
+  - VISION
+  source_refs:
+  - INTERNAL-ARTIFACT-1R
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+lines:
+- key: row_492
+  digits:
+  - 4
+  - 9
+  - 2
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: row_357
+  digits:
+  - 3
+  - 5
+  - 7
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: row_816
+  digits:
+  - 8
+  - 1
+  - 6
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: col_438
+  digits:
+  - 4
+  - 3
+  - 8
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: col_951
+  digits:
+  - 9
+  - 5
+  - 1
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: col_276
+  digits:
+  - 2
+  - 7
+  - 6
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: diag_456
+  digits:
+  - 4
+  - 5
+  - 6
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: diag_258
+  digits:
+  - 2
+  - 5
+  - 8
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+planetary_overlays: []
+---
+sources:
+- source_id: INTERNAL-ARTIFACT-1R
+  title: Artifact 1R canonical vector governance
+  locator: docs/spec-changelog.md
+  methodology_scope:
+  - LOSHU_MODERN_BIRTH_GRID
+  provenance_reviewed: true
