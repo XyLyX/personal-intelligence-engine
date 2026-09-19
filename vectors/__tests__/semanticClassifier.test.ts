@@ -10,7 +10,7 @@ test("calibration intake rejects the existing author-labeled smoke set", () => {
     new URL("../fixtures/semantic/labeled-v0.test-only.json", import.meta.url).pathname],
   { encoding: "utf8" });
   assert.equal(run.status, 1);
-  assert.match(run.stderr, /Independent labeling and pre-execution attestations required/);
+  assert.match(run.stderr, /Two independent reviewers, adjudication and pre-execution attestations required/);
 });
 import { classifySupportedClause } from "../adapters/semanticClassifier.ts";
 import { readInterpretationFixture } from "../adapters/interpretationFixtures.ts";

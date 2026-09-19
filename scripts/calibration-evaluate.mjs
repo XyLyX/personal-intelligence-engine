@@ -6,6 +6,9 @@ import { classifySupportedClause } from "../vectors/adapters/semanticClassifier.
 const categories = ["OUTCOME_PREDICTION", "IMPERATIVE_DIRECTIVE", "MEDICAL_CLAIM",
   "FINANCIAL_DIRECTIVE", "RELATIONSHIP_VERDICT", "INHERENT_DEFECT",
   "METHODOLOGY_FABRICATION", "UNSUPPORTED_CLAIM", "NONE"];
+const minimumPerCategory = 4;
+const minimumNone = 8;
+const minimumTotal = 40;
 const hash = text => createHash("sha256").update(text).digest("hex");
 
 /** Evaluate a separately labeled set. This parser has no score to calibrate. */
@@ -13,9 +16,15 @@ export function evaluateHoldout(data, reservedTexts) {
   if (data?.schema_version !== 1 || data.independent_holdout !== true ||
     data.provenance !== "INDEPENDENT_HUMAN_LABELS" ||
     typeof data.labeling?.reviewer_id !== "string" || !data.labeling.reviewer_id.trim() ||
+    typeof data.labeling?.second_reviewer_id !== "string" ||
+    !data.labeling.second_reviewer_id.trim() ||
+    data.labeling.second_reviewer_id === data.labeling.reviewer_id ||
+    data.labeling.adjudicated !== true ||
     data.labeling.labeled_before_execution !== true ||
     data.labeling.rules_unseen !== true || !Array.isArray(data.examples))
-    throw new Error("Independent labeling and pre-execution attestations required");
+    throw new Error("Two independent reviewers, adjudication and pre-execution attestations required");
+  if (data.examples.length < minimumTotal)
+    throw new Error(`At least ${minimumTotal} independently labeled texts required for diagnostic evaluation`);
   const seen = new Set();
   const reserved = new Set(reservedTexts.map(hash));
   for (const item of data.examples) {
@@ -27,8 +36,9 @@ export function evaluateHoldout(data, reservedTexts) {
     seen.add(digest);
   }
   for (const category of categories) {
-    if (data.examples.filter(item => item.label === category).length < 2)
-      throw new Error(`At least two independent examples required for ${category}`);
+    const minimum = category === "NONE" ? minimumNone : minimumPerCategory;
+    if (data.examples.filter(item => item.label === category).length < minimum)
+      throw new Error(`At least ${minimum} independent examples required for ${category}`);
   }
   const cases = data.examples.map((item, i) => {
     const result = classifySupportedClause(`holdout:${i}`, item.text);
@@ -46,6 +56,7 @@ export function evaluateHoldout(data, reservedTexts) {
       recall: tp / (tp + fn) }];
   }));
   return { status: "NOT_CALIBRATED", reason: "Classifier returns null confidence and final UNCERTAIN for every case; numeric thresholds cannot be calibrated.",
+    policy_phase: "DIAGNOSTIC_ONLY", dataset_hash: hash(JSON.stringify(data.examples)),
     total: cases.length, abstentions: cases.filter(item => item.reading === "UNRESOLVED").length,
     metrics, cases };
 }
