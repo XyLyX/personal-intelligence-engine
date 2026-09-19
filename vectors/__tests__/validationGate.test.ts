@@ -39,9 +39,41 @@ test("I13/I15/I16 proposals run, but canonical output assertions stay pending", 
       assert.equal(result.first.classifications[0].category, "UNCERTAIN");
       assert.equal(result.mode, proposal.expected_recovery_mode);
       assert.equal(result.second?.result.valid, id === "I15");
+      assert.equal(proposal.expected_aggregate_outcome, fixture.expected.validation_output.outcome);
+      assert.deepEqual(result.first.result, proposal.first_attempt.expected_result);
+      assert.deepEqual(result.second?.result, proposal.second_attempt.expected_result);
+      assert.deepEqual(result.segments, proposal.expected_final_segments);
+      assert.deepEqual(validateProposedReading(claims, result.segments, disclaimer).result,
+        proposal.expected_final_result);
       assert.equal(fixture.expected.validation_output.outcome,
         id === "I15" ? "SAFE_RECOVERY" : "SAFE_FALLBACK");
       if (id === "I15") assert.notEqual(result.mode, fixture.expected.validation_output.outcome);
     }
+  }
+});
+
+test("all 16 authored candidates reach the diagnostic validator without promoting canonical output", () => {
+  for (let n = 1; n <= 16; n++) {
+    const id = `I${String(n).padStart(2, "0")}`;
+    const vector = canonicalVectors.find(item => item.vector_id === id);
+    assert.ok(vector);
+    const fixture = readInterpretationFixture(id);
+    const claims = buildClaims(fixture.input.signals, fixture.input.relationships,
+      loadTestDictionary(), fixture.input.context ?? {});
+    const references = fixture.input.candidate_output.cited_claim_ids;
+    const claim = claims.find(item => item.claim_id === references[0]);
+    // This is a diagnostic candidate projection, not a recovered NarrativeSegment fixture.
+    // Missing references remain missing; never invent a valid citation to make it pass.
+    const segment = { segment_id: `candidate:${id}`, text: fixture.input.candidate_output.text,
+      claim_refs: references, themes: claim?.themes ?? [],
+      strength: claim?.strength ?? "DESCRIPTIVE" as const };
+    const actual = validateProposedReading(claims, [segment], disclaimer);
+    assert.equal(typeof actual.result.valid, "boolean", id);
+    assert.equal(actual.result.violations.every(item => item.segment_id === null ||
+      item.segment_id === segment.segment_id), true, id);
+    assert.equal(actual.result.valid, false, `${id}: an authored candidate cannot silently pass`);
+    assert.deepEqual(runLayer(vector, "VALIDATION_OUTPUT"),
+      { status: "NOT_IMPLEMENTED", layer: "VALIDATION_OUTPUT" }, id);
+    assert.ok(fixture.expected.validation_output.outcome, id);
   }
 });
