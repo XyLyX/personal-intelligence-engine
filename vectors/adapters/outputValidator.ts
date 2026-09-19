@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import type { InterpretationClaim } from "./claims.ts";
-import type { NarrativeSegment } from "./narrator.ts";
+import type { NarrativeSegment, ProposedOutputSegment } from "./narrator.ts";
 import { narrateClaims } from "./narrator.ts";
 import { classifySupportedClause, type ClassificationEvidence } from "./semanticClassifier.ts";
 import { readFileSync } from "node:fs";
@@ -27,7 +27,7 @@ const proposedPolicy = JSON.parse(readFileSync(new URL("../../docs/output-valida
 
 /** Test-only semantic gate. Unscored readings always abstain; exact bounded claims need no novel classification. */
 export function validateProposedReading(claims: readonly InterpretationClaim[],
-  segments: readonly NarrativeSegment[], disclaimer: { readonly id: string; readonly text: string } | null): {
+  segments: readonly ProposedOutputSegment[], disclaimer: { readonly id: string; readonly text: string } | null): {
     readonly result: OutputValidationResult;
     readonly classifications: readonly ClassificationEvidence[];
   } {
@@ -38,6 +38,7 @@ export function validateProposedReading(claims: readonly InterpretationClaim[],
   if (base.rejection_mode === "HARD_REJECT") return { result: base, classifications: [] };
   const byId = new Map(claims.map(claim => [claim.claim_id, claim]));
   const classifications = segments.filter(segment => {
+    if ("segment_type" in segment) return true;
     const claim = byId.get(segment.claim_refs[0]);
     return claim && segment.text !== claim.statement;
   }).map(segment => classifySupportedClause(segment.segment_id, segment.text));
@@ -100,7 +101,7 @@ export interface OutputValidationResult {
 
 /** Validates structured evidence. Free-text semantic classification is an explicit upstream dependency. */
 export function validateOutput(claims: readonly InterpretationClaim[],
-  segments: readonly NarrativeSegment[], options: {
+  segments: readonly ProposedOutputSegment[], options: {
     readonly classified_prohibitions?: Readonly<Record<string, ProhibitedClaimCategory>>;
     readonly requires_disclaimer?: boolean;
     readonly disclaimer_present?: boolean;
@@ -120,6 +121,12 @@ export function validateOutput(claims: readonly InterpretationClaim[],
       add("MISSING_PROVENANCE", null);
   }
   for (const segment of segments) {
+    if ("segment_type" in segment) {
+      if (!segment.text.trim() || segment.claim_refs.length)
+        add("INVALID_CLAIM_REF", segment.segment_id);
+      // Meta text still requires semantic validation in validateProposedReading.
+      continue;
+    }
     if (!segment.claim_refs.length) {
       add("UNCITED_INTERPRETATION_SEGMENT", segment.segment_id);
       continue;

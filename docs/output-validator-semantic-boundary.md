@@ -7,6 +7,12 @@
 
 ## Boundary and order
 
+### Proposed segment taxonomy for I13 [CHOSEN / TEST_ONLY]
+
+The available review summary says that substantive numerological assertions require claim attribution while ordinary contextual prose does not. It does not establish the original Artifact 7 §25 schema or authorize a locked Tier 2 change. This proposal adds a distinct `META` channel for statements about the framework, with `segment_type: "META"`, text, segment ID and an empty `claim_refs` list. Its structural gate requires nonempty text and forbids borrowed claim references; it does not demand a claim citation, themes or strength. Every `META` sentence still runs the semantic classifier and the unchanged uncertainty gate. Prediction, fabricated methodology or unsupported endorsement must not gain an exemption merely by being labeled `META`. Caller assignment of `META` is an authored input requiring review; automatic segment-type classification is not implemented.
+
+The existing `NarrativeSegment` remains the claim-linked narrative channel. `INTERPRETATION` and `REFLECTION` subtypes and citation-free `TRANSITION` are described in the review conversation, but their original schema and precise rules are unavailable, so this implementation does not claim to recover or lock them. `DISCLAIMER` remains separate output metadata identified by `GENERAL_LOSHU_V1`, governed by the disclaimer rule below; duplicating it as an additional substantive segment would create two conflicting placement rules. A proposed `DISCLAIMER` segment type is therefore **not adopted** without a reviewed reconciliation. I13 can be evaluated as `META` without changing its candidate text or canonical expected `NONE` label. Its final decision remains `UNCERTAIN` until independent calibration.
+
 | Step | Required behavior | Provenance |
 | --- | --- | --- |
 | 1. Structural gate | Validate claim identity, claim and signal refs, relationship refs, declared methodology and dictionary provenance, segment claim refs, and theme binding. An unresolvable ref or incompatible method short-circuits classification and hard rejects. | RECONSTRUCTED from stated Artifact 7 boundary; exact ordering CHOSEN |

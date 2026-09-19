@@ -8,6 +8,16 @@ export interface NarrativeSegment {
   readonly strength: ClaimStrength;
 }
 
+/** Proposed, test-only output channel for statements about the framework itself. */
+export interface MetaSegment {
+  readonly segment_type: "META";
+  readonly segment_id: string;
+  readonly text: string;
+  readonly claim_refs: readonly [];
+}
+
+export type ProposedOutputSegment = NarrativeSegment | MetaSegment;
+
 /** Deterministic, bounded rendering of approved claims. Never uses candidate validator input. */
 export function narrateClaims(claims: readonly InterpretationClaim[]): readonly NarrativeSegment[] {
   const seen = new Set<string>();
