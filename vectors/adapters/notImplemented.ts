@@ -9,13 +9,23 @@ import { loadTestDictionary, runDictionaryFixture } from "./dictionaryFixtures.t
 import { countFrequencyTrace, deriveGridSignal, deriveValueSignal, relationshipGeneratingThemes,
   valueCalculationTrace, type SignalEvidence } from "./signals.ts";
 import { detectRelationships, THEMES, type RelationshipSignal, type Theme } from "./relationships.ts";
+import { runInterpretationClaims } from "./interpretationFixtures.ts";
+import { runInterpretationNarration } from "./interpretationFixtures.ts";
+import { readInterpretationFixture } from "./interpretationFixtures.ts";
+import { buildClaims } from "./claims.ts";
+import { isDeepStrictEqual } from "node:util";
 export type AdapterResult =
   | { status: "NOT_IMPLEMENTED"; layer: VectorLayer }
   | { status: "PASS"; layer: "VALIDATION"; value: ValidationValue }
   | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { readonly outcome: "load" | "reject" | "same_hash" | "immutable" | "blocked" } }
   | { status: "PASS"; layer: "SIGNALS"; value: SignalEvidence | { readonly relationship_generating_themes: readonly string[] } }
   | { status: "PASS"; layer: "RELATIONSHIPS"; value: object }
+  | { status: "PASS"; layer: "CLAIMS"; value: object }
+  | { status: "PASS"; layer: "NARRATION"; value: object }
   | { status: "PASS"; layer: "CALCULATION"; value: ReductionResult | {
+    driver: number; conductor: number; personal_year: number; personal_month: number;
+    personal_day: number; same_across_contexts: boolean;
+  } | {
     raw_digits: readonly number[];
     grid_digits: readonly number[];
     zero_count: number;
@@ -36,8 +46,14 @@ export type AdapterResult =
     calendar_year_method?: boolean;
     personal_month_changes?: boolean;
     reading_date_changes?: boolean;
+    before_reading_date?: string;
+    after_reading_date?: string;
     use_each_local_date?: boolean;
+    local_dates?: readonly string[];
     retain?: readonly string[];
+    reading_date?: string;
+    timezone?: string;
+    methodology_version?: string;
     silent_recalculation?: boolean;
   } | {
     state?: LineState;
@@ -71,6 +87,38 @@ export function canonicalSignals(vector: CanonicalVector): readonly SignalEviden
   ];
 }
 export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterResult {
+  if (layer === "CALCULATION" && vector.vector_id === "I05") {
+    const fixture = readInterpretationFixture("I05");
+    const input = fixture.input.calculation;
+    if (!input || !fixture.input.comparison_context) throw new RangeError("Incomplete I05 context fixture");
+    const calculate = () => {
+      const core = calculateCoreNumbers(input.dob);
+      const cycles = calculateCycles(input.dob, input.reading_date, input.timezone);
+      return { driver: core.driver.operational, conductor: core.conductor.operational,
+        personal_year: cycles.personal_year, personal_month: cycles.personal_month,
+        personal_day: cycles.personal_day };
+    };
+    const first = calculate();
+    const second = calculate();
+    const dictionary = loadTestDictionary();
+    const claimsFirst = buildClaims(fixture.input.signals, fixture.input.relationships,
+      dictionary, fixture.input.context ?? {});
+    const claimsSecond = buildClaims(fixture.input.signals, fixture.input.relationships,
+      dictionary, fixture.input.comparison_context);
+    const withoutContext = (claims: typeof claimsFirst) =>
+      claims.map(({ context_relevance, ...claim }) => claim);
+    return { status: "PASS", layer, value: { ...first,
+      same_across_contexts: isDeepStrictEqual(first, second) &&
+        isDeepStrictEqual(withoutContext(claimsFirst), withoutContext(claimsSecond)) &&
+        !isDeepStrictEqual(claimsFirst, claimsSecond) } };
+  }
+  if (layer === "CLAIMS" && vector.family === "INTERPRETATION_CONTRACT") {
+    return { status: "PASS", layer, value: runInterpretationClaims(vector.vector_id) };
+  }
+  if (layer === "NARRATION" && vector.family === "INTERPRETATION_CONTRACT" &&
+    vector.tests_layers.includes("NARRATION")) {
+    return { status: "PASS", layer, value: runInterpretationNarration(vector.vector_id) };
+  }
   if (layer === "RELATIONSHIPS" && vector.vector_id === "C01") {
     const result = detectRelationships(canonicalSignals(vector));
     return { status: "PASS", layer, value: {
@@ -181,26 +229,32 @@ export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterRe
   }
   if (layer === "CALCULATION" && vector.vector_id === "B11") {
     const timezone = vector.input.timezone as string;
-    const before = localReadingDate("2026-09-17T19:59:59Z", timezone);
-    const after = localReadingDate("2026-09-17T20:00:00Z", timezone);
-    return { status: "PASS", layer, value: { reading_date_changes: before !== after } };
+    const before = localReadingDate(vector.input.before_instant as string, timezone);
+    const after = localReadingDate(vector.input.after_instant as string, timezone);
+    return { status: "PASS", layer, value: { reading_date_changes: before !== after,
+      before_reading_date: before, after_reading_date: after } };
   }
   if (layer === "CALCULATION" && vector.vector_id === "B12") {
     const [first, second] = vector.input.timezones as [string, string];
-    const instant = "2026-09-18T00:30:00Z";
+    const instant = vector.input.instant as string;
     const firstDate = localReadingDate(instant, first);
     const secondDate = localReadingDate(instant, second);
     return { status: "PASS", layer, value: {
+      local_dates: [firstDate, secondDate],
       use_each_local_date: firstDate !== secondDate &&
         calculateCycles(vector.input.dob as string, firstDate, first).reading_date === firstDate &&
         calculateCycles(vector.input.dob as string, secondDate, second).reading_date === secondDate,
     } };
   }
   if (layer === "CALCULATION" && vector.vector_id === "B13") {
-    const snapshot = saveReadingContext("2026-09-18", "Asia/Dubai");
+    if (vector.input.methodology_version !== "loshu-v1") throw new RangeError("Unsupported saved methodology");
+    const snapshot = saveReadingContext(vector.input.reading_date as string, vector.input.timezone as string);
     const retained = readSavedContext(snapshot);
+    const later = saveReadingContext(vector.input.later_reading_date as string, vector.input.timezone as string);
     return { status: "PASS", layer, value: {
-      retain: Object.keys(retained), silent_recalculation: retained !== snapshot,
+      retain: Object.keys(retained), reading_date: retained.reading_date,
+      timezone: retained.timezone, methodology_version: retained.methodology_version,
+      silent_recalculation: retained !== snapshot || retained.reading_date === later.reading_date,
     } };
   }
   if (layer === "CALCULATION" && vector.vector_id === "C01") {

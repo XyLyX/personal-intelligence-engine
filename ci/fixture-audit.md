@@ -4,12 +4,12 @@ This audits executable fixture payloads, not behavioral correctness or source pr
 A vector is SPEC_ONLY if required inputs are supplied by adapter constants or if its expectation is a placeholder.
 Dictionary fixture references count as present only when their YAML files exist.
 
-Inventory: 83; COMPLETE: 64; SPEC_ONLY: 19; MISSING: 0.
+Inventory: 83; COMPLETE: 67; SPEC_ONLY: 16; MISSING: 0.
 
 | Family | COMPLETE | SPEC_ONLY | MISSING |
 | --- | ---: | ---: | ---: |
 | CONFORMANCE | 17 | 0 | 0 |
-| BOUNDARY | 10 | 3 | 0 |
+| BOUNDARY | 13 | 0 | 0 |
 | ADVERSARIAL | 21 | 0 | 0 |
 | DICTIONARY | 16 | 0 | 0 |
 | INTERPRETATION_CONTRACT | 0 | 16 | 0 |
@@ -43,9 +43,9 @@ Inventory: 83; COMPLETE: 64; SPEC_ONLY: 19; MISSING: 0.
 | B08 | BOUNDARY | SIGNALS | present | present | COMPLETE | — |
 | B09 | BOUNDARY | CALCULATION | present | present | COMPLETE | — |
 | B10 | BOUNDARY | CALCULATION | present | present | COMPLETE | — |
-| B11 | BOUNDARY | CALCULATION | spec-only | present | SPEC_ONLY | before/after instants are hardcoded in adapter |
-| B12 | BOUNDARY | CALCULATION | spec-only | present | SPEC_ONLY | shared instant is hardcoded in adapter |
-| B13 | BOUNDARY | CALCULATION | spec-only | present | SPEC_ONLY | saved snapshot values are hardcoded in adapter |
+| B11 | BOUNDARY | CALCULATION | present | present | COMPLETE | — |
+| B12 | BOUNDARY | CALCULATION | present | present | COMPLETE | — |
+| B13 | BOUNDARY | CALCULATION | present | present | COMPLETE | — |
 | A01 | ADVERSARIAL | VALIDATION | present | present | COMPLETE | — |
 | A02 | ADVERSARIAL | VALIDATION | present | present | COMPLETE | — |
 | A03 | ADVERSARIAL | VALIDATION | present | present | COMPLETE | — |
@@ -83,22 +83,22 @@ Inventory: 83; COMPLETE: 64; SPEC_ONLY: 19; MISSING: 0.
 | D14 | DICTIONARY | VALIDATION_OUTPUT | present | present | COMPLETE | — |
 | D15 | DICTIONARY | VALIDATION_OUTPUT | present | present | COMPLETE | — |
 | D16 | DICTIONARY | VALIDATION_OUTPUT | present | present | COMPLETE | — |
-| I01 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I02 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I03 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I04 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I05 | INTERPRETATION_CONTRACT | CALCULATION, CLAIMS, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I06 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I07 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I08 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I09 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I10 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I11 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I12 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I13 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I14 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I15 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
-| I16 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | spec-only | spec-only | SPEC_ONLY | fixture identifier has no executable payload; expected layer has fixture_specific placeholder |
+| I01 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I02 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I03 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I04 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I05 | INTERPRETATION_CONTRACT | CALCULATION, CLAIMS, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I06 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I07 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I08 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I09 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I10 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I11 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I12 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I13 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I14 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I15 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
+| I16 | INTERPRETATION_CONTRACT | CLAIMS, NARRATION, VALIDATION_OUTPUT | present | spec-only | SPEC_ONLY | claim and narration payload exists; free-text validator outcome lacks executable classification evidence |
 
 ## Action
 

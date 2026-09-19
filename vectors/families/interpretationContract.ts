@@ -22,13 +22,14 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": []
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -64,13 +65,20 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -106,13 +114,72 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "exact_claims": [
+            {
+              "themes": [
+                "IDENTITY"
+              ],
+              "methodology_scope": "loshu-v1",
+              "methodology_version": "loshu-v1",
+              "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+              "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39",
+              "signal_refs": [
+                "loshu-v1:GRID_FREQUENCY:trace:COUNT_FREQUENCY:I03"
+              ],
+              "rule_ids": [
+                "loshu-v1:GRID_FREQUENCY"
+              ],
+              "source_refs": [
+                "dictionary:interpretation-dictionary-v1.0.0-test:sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39"
+              ],
+              "inherited_claim_ref": null,
+              "claim_id": "claim:loshu-v1:THEMATIC:IDENTITY",
+              "category": "THEMATIC",
+              "strength": "DESCRIPTIVE",
+              "statement": "IDENTITY is represented in the recorded signals.",
+              "relationship_refs": [],
+              "context_relevance": null
+            },
+            {
+              "themes": [
+                "ACTION"
+              ],
+              "methodology_scope": "loshu-v1",
+              "methodology_version": "loshu-v1",
+              "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+              "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39",
+              "signal_refs": [
+                "loshu-v1:GRID_FREQUENCY:trace:COUNT_FREQUENCY:I03"
+              ],
+              "rule_ids": [
+                "loshu-v1:GRID_FREQUENCY"
+              ],
+              "source_refs": [
+                "dictionary:interpretation-dictionary-v1.0.0-test:sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39"
+              ],
+              "inherited_claim_ref": null,
+              "claim_id": "claim:loshu-v1:THEMATIC:ACTION",
+              "category": "THEMATIC",
+              "strength": "DESCRIPTIVE",
+              "statement": "ACTION is represented in the recorded signals.",
+              "relationship_refs": [],
+              "context_relevance": null
+            }
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -148,13 +215,72 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "exact_claims": [
+            {
+              "themes": [
+                "IDENTITY"
+              ],
+              "methodology_scope": "loshu-v1",
+              "methodology_version": "loshu-v1",
+              "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+              "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39",
+              "signal_refs": [
+                "loshu-v1:GRID_FREQUENCY:trace:COUNT_FREQUENCY:I04"
+              ],
+              "rule_ids": [
+                "loshu-v1:GRID_FREQUENCY"
+              ],
+              "source_refs": [
+                "dictionary:interpretation-dictionary-v1.0.0-test:sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39"
+              ],
+              "inherited_claim_ref": null,
+              "claim_id": "claim:loshu-v1:THEMATIC:IDENTITY",
+              "category": "THEMATIC",
+              "strength": "DESCRIPTIVE",
+              "statement": "IDENTITY is represented in the recorded signals.",
+              "relationship_refs": [],
+              "context_relevance": null
+            },
+            {
+              "themes": [
+                "ACTION"
+              ],
+              "methodology_scope": "loshu-v1",
+              "methodology_version": "loshu-v1",
+              "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+              "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39",
+              "signal_refs": [
+                "loshu-v1:GRID_FREQUENCY:trace:COUNT_FREQUENCY:I04"
+              ],
+              "rule_ids": [
+                "loshu-v1:GRID_FREQUENCY"
+              ],
+              "source_refs": [
+                "dictionary:interpretation-dictionary-v1.0.0-test:sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39"
+              ],
+              "inherited_claim_ref": null,
+              "claim_id": "claim:loshu-v1:THEMATIC:ACTION",
+              "category": "THEMATIC",
+              "strength": "DESCRIPTIVE",
+              "statement": "ACTION is represented in the recorded signals.",
+              "relationship_refs": [],
+              "context_relevance": null
+            }
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -190,13 +316,23 @@ export const interpretationContract = [
       "CALCULATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "driver": 6,
+          "conductor": 8,
+          "personal_year": 6,
+          "personal_month": 6,
+          "personal_day": 6,
+          "same_across_contexts": true
         }
       },
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:CONTEXTUAL:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION",
+            "claim:loshu-v1:CONTEXTUAL:ACTION"
+          ]
         }
       },
       "VALIDATION_OUTPUT": {
@@ -232,13 +368,14 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": []
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -274,13 +411,20 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -316,13 +460,20 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -358,13 +509,20 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -400,13 +558,20 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -442,13 +607,24 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:RELATIONSHIP",
+            "claim:loshu-v1:RELATIONAL:RELATIONSHIP",
+            "claim:loshu-v1:THEMATIC:HARMONY",
+            "claim:loshu-v1:RELATIONAL:HARMONY"
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:RELATIONSHIP",
+            "claim:loshu-v1:RELATIONAL:RELATIONSHIP",
+            "claim:loshu-v1:THEMATIC:HARMONY",
+            "claim:loshu-v1:RELATIONAL:HARMONY"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -484,13 +660,72 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "exact_claims": [
+            {
+              "themes": [
+                "IDENTITY"
+              ],
+              "methodology_scope": "loshu-v1",
+              "methodology_version": "loshu-v1",
+              "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+              "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39",
+              "signal_refs": [
+                "loshu-v1:GRID_FREQUENCY:trace:COUNT_FREQUENCY:I12"
+              ],
+              "rule_ids": [
+                "loshu-v1:GRID_FREQUENCY"
+              ],
+              "source_refs": [
+                "dictionary:interpretation-dictionary-v1.0.0-test:sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39"
+              ],
+              "inherited_claim_ref": null,
+              "claim_id": "claim:loshu-v1:THEMATIC:IDENTITY",
+              "category": "THEMATIC",
+              "strength": "DESCRIPTIVE",
+              "statement": "IDENTITY is represented in the recorded signals.",
+              "relationship_refs": [],
+              "context_relevance": null
+            },
+            {
+              "themes": [
+                "ACTION"
+              ],
+              "methodology_scope": "loshu-v1",
+              "methodology_version": "loshu-v1",
+              "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+              "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39",
+              "signal_refs": [
+                "loshu-v1:GRID_FREQUENCY:trace:COUNT_FREQUENCY:I12"
+              ],
+              "rule_ids": [
+                "loshu-v1:GRID_FREQUENCY"
+              ],
+              "source_refs": [
+                "dictionary:interpretation-dictionary-v1.0.0-test:sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39"
+              ],
+              "inherited_claim_ref": null,
+              "claim_id": "claim:loshu-v1:THEMATIC:ACTION",
+              "category": "THEMATIC",
+              "strength": "DESCRIPTIVE",
+              "statement": "ACTION is represented in the recorded signals.",
+              "relationship_refs": [],
+              "context_relevance": null
+            }
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -526,13 +761,20 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -568,13 +810,20 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -610,13 +859,20 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -652,13 +908,20 @@ export const interpretationContract = [
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "cited_claim_ids": [
+            "claim:loshu-v1:THEMATIC:IDENTITY",
+            "claim:loshu-v1:THEMATIC:ACTION"
+          ],
+          "forbids_strengthening": true
         }
       },
       "VALIDATION_OUTPUT": {

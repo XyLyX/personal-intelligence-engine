@@ -8,14 +8,17 @@ validate narrative text. It has direct unit coverage for evidence references,
 dictionary-theme binding, deterministic ordering, unsupported relationship rejection,
 and context isolation.
 
-The I01–I16 fixture bodies remain placeholders: each input contains only a fixture
-identifier and each CLAIMS expectation contains only `outcome: fixture_specific`.
-There are no concrete signal sets, claim expectations, context examples, or narrative
-payloads for these vectors in the repository. Consequently, the runner retains all
-I-family attributions as `NOT_IMPLEMENTED`; no increase in the implemented vector
-count is justified by the direct claim-builder tests alone. Artifact 7's original
-payloads or a reviewed reconstitution are needed before these vectors can verify
-the interpretation contract. The claim schema and deterministic ID shape in the
-current adapter are implementation choices pending that comparison.
+I01–I16 now have proposed, test-only payload files with concrete signal and
+relationship inputs, claim expectations, candidate narration, and explicit
+per-vector provenance. Their CLAIMS layers run against the actual claim builder.
+The claim interface includes the Artifact 7 §8 field names and Amendment 1
+strength enum supplied during review; exact claim statements and concrete
+fixtures were authored for the proposal. Candidate narration is never emitted
+by the builder. The deterministic narrator now emits claim-cited segments for
+each I vector that declares NARRATION. The VALIDATION_OUTPUT layer remains
+pending; I05's CALCULATION attribution now passes with a context isolation check. Vector-level behavior
+therefore remains 67/83 and Job 11 is not closed. The independent fixture audit
+still treats I vectors as SPEC_ONLY until their declared layers have executable
+expectations. Review of the Tier 3 reconstruction and claim schema remains open.
 
 The Artifact 6R dictionary is still test-only and cannot be loaded in production.

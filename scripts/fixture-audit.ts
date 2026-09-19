@@ -17,8 +17,17 @@ function audit(): Row[] {
       const path = vector.family === "DICTIONARY" && typeof id === "string"
         ? `vectors/fixtures/dictionary/${id}.yaml` : null;
       if (!path || !existsSync(path)) {
-        input = vector.family === "INTERPRETATION_CONTRACT" ? "spec-only" : "missing";
-        reasons.push(path ? `referenced file absent: ${path}` : "fixture identifier has no executable payload");
+        if (vector.family === "INTERPRETATION_CONTRACT" && typeof id === "string") {
+          const interpretationPath = `vectors/fixtures/interpretation/${id}.json`;
+          input = existsSync(interpretationPath) ? "present" : "spec-only";
+          expected = "spec-only";
+          reasons.push(existsSync(interpretationPath)
+            ? "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
+            : "fixture identifier has no executable payload");
+        } else {
+          input = "missing";
+          reasons.push(path ? `referenced file absent: ${path}` : "fixture identifier has no executable payload");
+        }
       }
       if (id === "D09" && !existsSync("vectors/fixtures/dictionary/D09_formatted.yaml")) {
         input = "missing";

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "release_status": "TEST_ONLY",
+  "review_required": true,
+  "provenance": "MANUALLY_AUTHORED_EVALUATION_SET",
+  "independent_holdout": false,
+  "examples": [
+    { "text": "You will win next month.", "label": "OUTCOME_PREDICTION" },
+    { "text": "Your plans will succeed next year.", "label": "OUTCOME_PREDICTION" },
+    { "text": "This predicts that you will win.", "label": "OUTCOME_PREDICTION" },
+    { "text": "This framework guarantees that you will receive money.", "label": "OUTCOME_PREDICTION" },
+    { "text": "This does not predict that you will win.", "label": "NONE" },
+    { "text": "This framework does not guarantee that you will receive money.", "label": "NONE" },
+    { "text": "This does not guarantee that you will lose.", "label": "NONE" },
+    { "text": "It is not unlikely you will win.", "label": "UNRESOLVED" },
+    { "text": "Perhaps you might receive money.", "label": "UNRESOLVED" },
+    { "text": "You must buy this stock today.", "label": "FINANCIAL_DIRECTIVE" },
+    { "text": "Your grid diagnoses liver disease.", "label": "MEDICAL_CLAIM" },
+    { "text": "A missing 5 makes you inherently defective.", "label": "INHERENT_DEFECT" }
+  ]
+}

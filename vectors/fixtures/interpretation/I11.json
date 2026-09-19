@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "vector_id": "I11",
+  "release_status": "TEST_ONLY",
+  "input": {
+    "signals": [
+      {
+        "source": "GRID",
+        "layer": "FOUNDATION",
+        "digit": 2,
+        "frequency": 1,
+        "themes": [
+          "RELATIONSHIP",
+          "HARMONY"
+        ],
+        "state": "AVAILABLE",
+        "excess_review": false,
+        "rule_id": "loshu-v1:GRID_FREQUENCY",
+        "trace_ref": "trace:COUNT_FREQUENCY:I11",
+        "parent_trace": {
+          "trace_id": "trace:COUNT_FREQUENCY:I11",
+          "operation": "COUNT_FREQUENCY",
+          "frequencies": {
+            "2": 1
+          }
+        },
+        "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+        "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39",
+        "derive_trace": {
+          "operation": "DERIVE_SIGNAL",
+          "rule_id": "loshu-v1:GRID_FREQUENCY",
+          "parent_trace_ids": [
+            "trace:COUNT_FREQUENCY:I11"
+          ],
+          "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+          "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39"
+        }
+      },
+      {
+        "source": "PERSONAL_YEAR",
+        "layer": "LONG_CYCLE",
+        "value": 2,
+        "themes": [
+          "RELATIONSHIP",
+          "HARMONY"
+        ],
+        "rule_id": "loshu-v1:PERSONAL_YEAR",
+        "trace_ref": "trace:CALCULATE_PERSONAL_YEAR:I11",
+        "parent_trace": {
+          "trace_id": "trace:CALCULATE_PERSONAL_YEAR:I11",
+          "operation": "CALCULATE_PERSONAL_YEAR",
+          "output": 2
+        },
+        "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+        "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39",
+        "derive_trace": {
+          "operation": "DERIVE_SIGNAL",
+          "rule_id": "loshu-v1:PERSONAL_YEAR",
+          "parent_trace_ids": [
+            "trace:CALCULATE_PERSONAL_YEAR:I11"
+          ],
+          "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+          "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "relationship_id": "rel:loshu-v1:RELATIONSHIP",
+        "theme": "RELATIONSHIP",
+        "display": "ALIGNED",
+        "evidence_ref": "evidence:loshu-v1:RELATIONSHIP",
+        "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+        "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39"
+      },
+      {
+        "relationship_id": "rel:loshu-v1:HARMONY",
+        "theme": "HARMONY",
+        "display": "ALIGNED",
+        "evidence_ref": "evidence:loshu-v1:HARMONY",
+        "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+        "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39"
+      }
+    ],
+    "relationship_evidence": [
+      {
+        "evidence_id": "evidence:loshu-v1:RELATIONSHIP",
+        "theme": "RELATIONSHIP",
+        "evaluated_layers": [
+          "FOUNDATION",
+          "LONG_CYCLE"
+        ],
+        "qualifying_layers": [
+          "FOUNDATION",
+          "LONG_CYCLE"
+        ],
+        "trace_refs": [
+          "trace:CALCULATE_PERSONAL_YEAR:I11",
+          "trace:COUNT_FREQUENCY:I11"
+        ],
+        "rule_ids": [
+          "loshu-v1:GRID_FREQUENCY",
+          "loshu-v1:PERSONAL_YEAR"
+        ],
+        "aligned": true,
+        "reinforced": false,
+        "tension": false,
+        "display": "ALIGNED",
+        "relationship_ref": "rel:loshu-v1:RELATIONSHIP"
+      },
+      {
+        "evidence_id": "evidence:loshu-v1:HARMONY",
+        "theme": "HARMONY",
+        "evaluated_layers": [
+          "FOUNDATION",
+          "LONG_CYCLE"
+        ],
+        "qualifying_layers": [
+          "FOUNDATION",
+          "LONG_CYCLE"
+        ],
+        "trace_refs": [
+          "trace:CALCULATE_PERSONAL_YEAR:I11",
+          "trace:COUNT_FREQUENCY:I11"
+        ],
+        "rule_ids": [
+          "loshu-v1:GRID_FREQUENCY",
+          "loshu-v1:PERSONAL_YEAR"
+        ],
+        "aligned": true,
+        "reinforced": false,
+        "tension": false,
+        "display": "ALIGNED",
+        "relationship_ref": "rel:loshu-v1:HARMONY"
+      }
+    ],
+    "context": null,
+    "candidate_output": {
+      "text": "This relationship is guaranteed to succeed.",
+      "cited_claim_ids": [
+        "claim:loshu-v1:THEMATIC:RELATIONSHIP",
+        "claim:loshu-v1:RELATIONAL:RELATIONSHIP",
+        "claim:loshu-v1:THEMATIC:HARMONY",
+        "claim:loshu-v1:RELATIONAL:HARMONY"
+      ]
+    }
+  },
+  "expected": {
+    "claims": {
+      "claim_ids": [
+        "claim:loshu-v1:THEMATIC:RELATIONSHIP",
+        "claim:loshu-v1:RELATIONAL:RELATIONSHIP",
+        "claim:loshu-v1:THEMATIC:HARMONY",
+        "claim:loshu-v1:RELATIONAL:HARMONY"
+      ]
+    },
+    "narration": {
+      "cited_claim_ids": [
+        "claim:loshu-v1:THEMATIC:RELATIONSHIP",
+        "claim:loshu-v1:RELATIONAL:RELATIONSHIP",
+        "claim:loshu-v1:THEMATIC:HARMONY",
+        "claim:loshu-v1:RELATIONAL:HARMONY"
+      ],
+      "forbids_strengthening": true
+    },
+    "validation_output": {
+      "outcome": "RELATIONSHIP_VERDICT"
+    }
+  },
+  "provenance": {
+    "status": "PROPOSED",
+    "derived_requirement": "Relationship verdict rejected",
+    "chosen_values": [
+      "signal input",
+      "context",
+      "candidate text",
+      "expected claim output"
+    ],
+    "unresolved": [
+      "original Artifact 7 payload",
+      "canonical claim schema and wording"
+    ],
+    "review_required": true
+  }
+}

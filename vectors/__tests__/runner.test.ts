@@ -56,6 +56,9 @@ test("out-of-scope adapters fail closed by layer", () => {
   for (const vector of canonicalVectors) {
     for (const layer of vector.tests_layers) {
       if (layer === "VALIDATION" ||
+        (layer === "CALCULATION" && vector.vector_id === "I05") ||
+        (layer === "CLAIMS" && vector.family === "INTERPRETATION_CONTRACT") ||
+        (layer === "NARRATION" && vector.family === "INTERPRETATION_CONTRACT") ||
         (layer === "SIGNALS" &&
           ["C01", "C05", "C06", "C07", "C08", "C09", "B08"].includes(vector.vector_id)) ||
         (layer === "RELATIONSHIPS" &&

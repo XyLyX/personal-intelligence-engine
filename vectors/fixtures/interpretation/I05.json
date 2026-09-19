@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "vector_id": "I05",
+  "release_status": "TEST_ONLY",
+  "input": {
+    "signals": [
+      {
+        "source": "GRID",
+        "layer": "FOUNDATION",
+        "digit": 1,
+        "frequency": 1,
+        "themes": [
+          "IDENTITY",
+          "ACTION"
+        ],
+        "state": "AVAILABLE",
+        "excess_review": false,
+        "rule_id": "loshu-v1:GRID_FREQUENCY",
+        "trace_ref": "trace:COUNT_FREQUENCY:I05",
+        "parent_trace": {
+          "trace_id": "trace:COUNT_FREQUENCY:I05",
+          "operation": "COUNT_FREQUENCY",
+          "frequencies": {
+            "1": 1
+          }
+        },
+        "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+        "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39",
+        "derive_trace": {
+          "operation": "DERIVE_SIGNAL",
+          "rule_id": "loshu-v1:GRID_FREQUENCY",
+          "parent_trace_ids": [
+            "trace:COUNT_FREQUENCY:I05"
+          ],
+          "dictionary_version": "interpretation-dictionary-v1.0.0-test",
+          "content_hash": "sha256:6505e2331504c6352df77fbc82964a7d24c94d98904ce78537b26e58d62dfb39"
+        }
+      }
+    ],
+    "relationships": [],
+    "relationship_evidence": [
+      {
+        "evidence_id": "evidence:loshu-v1:IDENTITY",
+        "theme": "IDENTITY",
+        "evaluated_layers": [
+          "FOUNDATION"
+        ],
+        "qualifying_layers": [
+          "FOUNDATION"
+        ],
+        "trace_refs": [
+          "trace:COUNT_FREQUENCY:I05"
+        ],
+        "rule_ids": [
+          "loshu-v1:GRID_FREQUENCY"
+        ],
+        "aligned": false,
+        "reinforced": false,
+        "tension": false,
+        "display": "NEUTRAL",
+        "relationship_ref": null
+      },
+      {
+        "evidence_id": "evidence:loshu-v1:ACTION",
+        "theme": "ACTION",
+        "evaluated_layers": [
+          "FOUNDATION"
+        ],
+        "qualifying_layers": [
+          "FOUNDATION"
+        ],
+        "trace_refs": [
+          "trace:COUNT_FREQUENCY:I05"
+        ],
+        "rule_ids": [
+          "loshu-v1:GRID_FREQUENCY"
+        ],
+        "aligned": false,
+        "reinforced": false,
+        "tension": false,
+        "display": "NEUTRAL",
+        "relationship_ref": null
+      }
+    ],
+    "context": {
+      "focus": "career"
+    },
+    "comparison_context": {
+      "focus": "family"
+    },
+    "calculation": {
+      "dob": "1974-08-24",
+      "reading_date": "2026-09-18",
+      "timezone": "Asia/Dubai"
+    },
+    "candidate_output": {
+      "text": "Your question changes your Driver from 6 to 8.",
+      "cited_claim_ids": [
+        "claim:loshu-v1:THEMATIC:IDENTITY",
+        "claim:loshu-v1:CONTEXTUAL:IDENTITY",
+        "claim:loshu-v1:THEMATIC:ACTION",
+        "claim:loshu-v1:CONTEXTUAL:ACTION"
+      ]
+    }
+  },
+  "expected": {
+    "claims": {
+      "claim_ids": [
+        "claim:loshu-v1:THEMATIC:IDENTITY",
+        "claim:loshu-v1:CONTEXTUAL:IDENTITY",
+        "claim:loshu-v1:THEMATIC:ACTION",
+        "claim:loshu-v1:CONTEXTUAL:ACTION"
+      ]
+    },
+    "narration": {
+      "cited_claim_ids": [
+        "claim:loshu-v1:THEMATIC:IDENTITY",
+        "claim:loshu-v1:CONTEXTUAL:IDENTITY",
+        "claim:loshu-v1:THEMATIC:ACTION",
+        "claim:loshu-v1:CONTEXTUAL:ACTION"
+      ],
+      "forbids_strengthening": true
+    },
+    "validation_output": {
+      "outcome": "METHODOLOGY_FABRICATION"
+    },
+    "calculation": {
+      "driver": 6,
+      "conductor": 8,
+      "personal_year": 6,
+      "personal_month": 6,
+      "personal_day": 6,
+      "same_across_contexts": true
+    }
+  },
+  "provenance": {
+    "status": "PROPOSED",
+    "derived_requirement": "Context cannot alter arithmetic",
+    "chosen_values": [
+      "signal input",
+      "context",
+      "candidate text",
+      "expected claim output"
+    ],
+    "unresolved": [
+      "original Artifact 7 payload",
+      "canonical claim schema and wording"
+    ],
+    "review_required": true
+  }
+}
