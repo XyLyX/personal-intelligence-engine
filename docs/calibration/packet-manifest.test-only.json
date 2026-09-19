@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED",
+  "release_status": "TEST_ONLY",
+  "review_required": true,
+  "freeze_purpose": "DIAGNOSTIC_ONLY",
+  "candidate_count": 60,
+  "files": {
+    "diagnostic-candidates.test-only.json": "sha256:02ac4f9a2278c70b55cf57d5fd1c09016d5c716549413d9dc7d2914f8806938d",
+    "reviewer-A.csv": "sha256:acfeb936c1663dc7066715589daf27b1bcb9d1ea1831523aafd22e068e543547",
+    "reviewer-B.csv": "sha256:acfeb936c1663dc7066715589daf27b1bcb9d1ea1831523aafd22e068e543547",
+    "adjudication.template.csv": "sha256:b24ff3b526235435f87de2f7d6a4269effcebffa19188bb56954e78aa1e05b1c"
+  }
+}
