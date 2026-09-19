@@ -24,7 +24,7 @@ const server = createServer(async (req, res) => {
   if (url.pathname === "/api/reading") {
     const dob = url.searchParams.get("dob") ?? "";
     const date = url.searchParams.get("date") ?? "";
-    const timezone = "Asia/Dubai";
+    const timezone = url.searchParams.get("timezone") ?? "";
     const validated = validateInput({ dob, reference_date: date, timezone, live_cycle: true });
     if (!("valid" in validated) || !validated.valid) {
       res.writeHead(400, { "Content-Type": "application/json" }).end(JSON.stringify({
@@ -45,6 +45,33 @@ const server = createServer(async (req, res) => {
     } catch {
       res.writeHead(400, { "Content-Type": "application/json" }).end(JSON.stringify({ error: "Invalid reading date or timezone" }));
     }
+    return;
+  }
+  if (url.pathname === "/api/compare") {
+    const dob = url.searchParams.get("dob") ?? "";
+    const otherDob = url.searchParams.get("other_dob") ?? "";
+    const date = url.searchParams.get("date") ?? "";
+    const timezone = url.searchParams.get("timezone") ?? "";
+    const context = url.searchParams.get("context") ?? "";
+    const first = validateInput({ dob, reference_date: date, timezone, live_cycle: true });
+    const second = validateInput({ dob: otherDob, reference_date: date, timezone, live_cycle: true });
+    if (!("valid" in first) || !first.valid || !("valid" in second) || !second.valid ||
+      !["Partner", "Family", "Friend", "Work"].includes(context)) {
+      res.writeHead(400, { "Content-Type": "application/json" }).end(JSON.stringify({
+        error: "Enter two valid birthdates and choose a relationship context.",
+      }));
+      return;
+    }
+    const left = buildGrid(first.normalized), right = buildGrid(second.normalized);
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify({
+      status: "EVIDENCE_ONLY", context, methodology: "loshu-v1", reading_date: date, timezone,
+      profiles: [
+        { dob: first.normalized, core: calculateCoreNumbers(first.normalized), grid: left },
+        { dob: second.normalized, core: calculateCoreNumbers(second.normalized), grid: right },
+      ],
+      shared_grid_digits: Array.from({ length: 9 }, (_, index) => index + 1)
+        .filter(digit => left.frequencies[digit] > 0 && right.frequencies[digit] > 0),
+    }));
     return;
   }
   const asset = assets.get(url.pathname);

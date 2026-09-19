@@ -54,3 +54,9 @@ Three fixed Ask questions are also demonstrated with responses generated from
 the same calculated evidence. This preview has no free-text Ask capability.
 For other birthdates the app shows calculations only. The server listens only
 on localhost.
+
+The preview also has a factual People comparison of two DOB grids in Partner,
+Family, Friend, or Work context, without compatibility scoring or verdicts.
+Saved Decisions are explicit browser-local notes with their calculation context;
+the browser provides no account sync or backup. Reading dates use the browser's
+IANA timezone and the response records that timezone for reproducibility.
