@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { sampleReading } from "./sampleReading.mjs";
 import { calculateCoreNumbers } from "../vectors/adapters/coreNumbers.ts";
 import { buildGrid } from "../vectors/adapters/grid.ts";
-import { calculateCycles } from "../vectors/adapters/cycles.ts";
+import { calculateCycles, localReadingDate } from "../vectors/adapters/cycles.ts";
 import { validateInput } from "../vectors/adapters/validation.ts";
 
 const assets = new Map([
@@ -50,21 +50,42 @@ const server = createServer(async (req, res) => {
   if (url.pathname === "/api/compare") {
     const dob = url.searchParams.get("dob") ?? "";
     const otherDob = url.searchParams.get("other_dob") ?? "";
-    const date = url.searchParams.get("date") ?? "";
     const timezone = url.searchParams.get("timezone") ?? "";
     const context = url.searchParams.get("context") ?? "";
-    const first = validateInput({ dob, reference_date: date, timezone, live_cycle: true });
-    const second = validateInput({ dob: otherDob, reference_date: date, timezone, live_cycle: true });
-    if (!("valid" in first) || !first.valid || !("valid" in second) || !second.valid ||
-      !["Partner", "Family", "Friend", "Work"].includes(context)) {
+    // The comparison uses only birthdate grids. A historical reading date must not
+    // make a valid person appear to have a FUTURE_DOB.
+    let today;
+    try { today = localReadingDate(new Date().toISOString(), timezone); }
+    catch {
       res.writeHead(400, { "Content-Type": "application/json" }).end(JSON.stringify({
-        error: "Enter two valid birthdates and choose a relationship context.",
+        error: "The browser timezone is invalid. Refresh the page and try again.", field: "timezone", code: "INVALID_TIMEZONE",
       }));
+      return;
+    }
+    const first = validateInput({ dob, reference_date: today, timezone });
+    const second = validateInput({ dob: otherDob, reference_date: today, timezone });
+    const invalid = (value) => !("valid" in value) || !value.valid;
+    const reject = (error, field, code) => {
+      res.writeHead(400, { "Content-Type": "application/json" }).end(JSON.stringify({ error, field, code }));
+    };
+    if (invalid(first)) {
+      reject("Your birthdate in the reading is invalid. Recalculate your reading first.", "dob", first.violation);
+      return;
+    }
+    if (invalid(second)) {
+      const message = second.violation === "FUTURE_DOB" ? "The other person's birthdate is in the future."
+        : second.violation === "CONSUMER_AGE_EXCEEDED" ? "The other person's birthdate is outside the supported age range."
+        : "Check the other person's birthdate. The browser must accept it as a complete calendar date.";
+      reject(message, "other_dob", second.violation);
+      return;
+    }
+    if (!["Partner", "Family", "Friend", "Work"].includes(context)) {
+      reject("Choose Partner, Family, Friend or Work.", "context", "INVALID_CONTEXT");
       return;
     }
     const left = buildGrid(first.normalized), right = buildGrid(second.normalized);
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify({
-      status: "EVIDENCE_ONLY", context, methodology: "loshu-v1", reading_date: date, timezone,
+      status: "EVIDENCE_ONLY", context, methodology: "loshu-v1", eligibility_date: today, timezone,
       profiles: [
         { dob: first.normalized, core: calculateCoreNumbers(first.normalized), grid: left },
         { dob: second.normalized, core: calculateCoreNumbers(second.normalized), grid: right },

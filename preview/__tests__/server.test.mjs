@@ -46,7 +46,7 @@ test("another DOB remains calculations-only and an invalid timezone is rejected"
 });
 
 test("People compares two validated DOB grids without an interpretation verdict", async () => {
-  const response = await fetch(`${url}/api/compare?dob=1974-08-24&other_dob=1976-09-05&date=2026-09-19&timezone=Asia%2FDubai&context=Partner`);
+  const response = await fetch(`${url}/api/compare?dob=1974-08-24&other_dob=1976-09-05&timezone=Asia%2FDubai&context=Partner`);
   assert.equal(response.status, 200);
   const comparison = await response.json();
   assert.equal(comparison.status, "EVIDENCE_ONLY");
@@ -54,6 +54,13 @@ test("People compares two validated DOB grids without an interpretation verdict"
   assert.equal(comparison.profiles.length, 2);
   assert.ok(!("compatibility_score" in comparison));
   assert.ok(!("verdict" in comparison));
-  const invalid = await fetch(`${url}/api/compare?dob=1974-08-24&other_dob=1976-02-30&date=2026-09-19&timezone=Asia%2FDubai&context=Partner`);
+  // A historical cycle date has no bearing on a birth-grid comparison.
+  const historical = await fetch(`${url}/api/compare?dob=1974-08-24&other_dob=1976-09-05&date=1975-01-01&timezone=Asia%2FDubai&context=Partner`);
+  assert.equal(historical.status, 200);
+  const invalid = await fetch(`${url}/api/compare?dob=1974-08-24&other_dob=1976-02-30&timezone=Asia%2FDubai&context=Partner`);
   assert.equal(invalid.status, 400);
+  const problem = await invalid.json();
+  assert.equal(problem.field, "other_dob");
+  assert.equal(problem.code, "INVALID_CALENDAR_DATE");
+  assert.match(problem.error, /other person's birthdate/i);
 });

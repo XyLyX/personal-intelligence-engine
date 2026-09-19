@@ -158,7 +158,7 @@ $("compare-form").addEventListener("submit", async (event) => {
   button.disabled = true;
   try {
     const params = new URLSearchParams({ dob: currentReading.dob, other_dob: $("other-dob").value,
-      date: currentReading.cycles.reading_date, timezone: currentReading.cycles.timezone,
+      timezone: currentReading.cycles.timezone,
       context: $("context").value });
     const response = await fetch(`/api/compare?${params}`);
     const data = await response.json();

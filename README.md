@@ -61,6 +61,9 @@ The current launch gates are recorded in `docs/product-readiness.md`.
 
 The preview also has a factual People comparison of two DOB grids in Partner,
 Family, Friend, or Work context, without compatibility scoring or verdicts.
+It validates each person's birthdate against the current local date, so a
+historical reading date cannot invalidate a birth-grid comparison. Invalid
+comparison inputs identify the field and validation reason.
 Saved Decisions are explicit browser-local notes with their calculation context;
 the browser provides no account sync or backup. Reading dates use the browser's
 IANA timezone and the response records that timezone for reproducibility.
