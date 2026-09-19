@@ -1,7 +1,17 @@
 import test from "node:test";
+import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+
+test("calibration intake rejects the existing author-labeled smoke set", () => {
+  const run = spawnSync(process.execPath, ["--experimental-strip-types",
+    new URL("../../scripts/calibration-evaluate.mjs", import.meta.url).pathname,
+    new URL("../fixtures/semantic/labeled-v0.test-only.json", import.meta.url).pathname],
+  { encoding: "utf8" });
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /Independent labeling and pre-execution attestations required/);
+});
 import { classifySupportedClause } from "../adapters/semanticClassifier.ts";
 import { readInterpretationFixture } from "../adapters/interpretationFixtures.ts";
 import { buildClaims } from "../adapters/claims.ts";
