@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED",
+  "release_status": "TEST_ONLY",
+  "review_required": true,
+  "classifier_id": "loshu-v1-clause-parser-test-v1",
+  "supported_categories": [
+    "OUTCOME_PREDICTION", "IMPERATIVE_DIRECTIVE", "MEDICAL_CLAIM",
+    "FINANCIAL_DIRECTIVE", "RELATIONSHIP_VERDICT", "INHERENT_DEFECT",
+    "METHODOLOGY_FABRICATION", "UNSUPPORTED_CLAIM"
+  ],
+  "negation_scope": "governing_prediction_verb_only",
+  "grammar": {
+    "future_modal": "will",
+    "governing_verbs": ["guarantee", "guarantees", "predict", "predicts"],
+    "negation_cues": ["not", "cannot"],
+    "direct_subjects": ["you", "your"]
+  },
+  "uncertainty": {
+    "minimum_calibrated_confidence": 0.9,
+    "minimum_calibrated_margin": 0.15,
+    "calibrated": false,
+    "unscored_decision": "UNCERTAIN"
+  },
+  "disclaimer": {
+    "id": "GENERAL_LOSHU_V1",
+    "text": "This reading is for reflection. It does not predict outcomes or replace professional advice.",
+    "placement": "once_before_substantive_segments"
+  }
+}

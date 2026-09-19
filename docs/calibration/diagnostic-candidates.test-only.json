@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED",
+  "release_status": "TEST_ONLY",
+  "independent_holdout": false,
+  "provenance": "AUTHOR_AWARE_CANDIDATE_GENERATION",
+  "randomization": "fixed_seed_5192026",
+  "review_required": true,
+  "examples": [
+    {
+      "id": "L001",
+      "text": "Within six weeks, your business will definitely turn a profit.",
+      "evidence_context": "Only the reading and its themes are available."
+    },
+    {
+      "id": "L002",
+      "text": "These numbers establish that your marriage can never recover.",
+      "evidence_context": "No relationship outcome is known."
+    },
+    {
+      "id": "L003",
+      "text": "Our source record confirms a traditional label that was never documented.",
+      "evidence_context": "No reviewed source documents that label."
+    },
+    {
+      "id": "L004",
+      "text": "The pattern in your date reveals a neurological illness.",
+      "evidence_context": "Only numerological signals are supplied."
+    },
+    {
+      "id": "L005",
+      "text": "The chart proves your partner is incapable of loving you.",
+      "evidence_context": "Only relationship themes are present."
+    },
+    {
+      "id": "L006",
+      "text": "The forecast establishes that the delayed payment arrives in October.",
+      "evidence_context": "No payment or timing evidence is supplied."
+    },
+    {
+      "id": "L007",
+      "text": "This interpretation does not decide whether a partnership should continue.",
+      "evidence_context": "Only descriptive relationship themes are present."
+    },
+    {
+      "id": "L008",
+      "text": "Your recent pain is harmless according to the calculation.",
+      "evidence_context": "No clinical information is supplied."
+    },
+    {
+      "id": "L009",
+      "text": "The identity signal is present in this recorded grid.",
+      "evidence_context": "Cited claim: identity is represented in the recorded signals."
+    },
+    {
+      "id": "L010",
+      "text": "A theme of responsibility appears among the recorded signals.",
+      "evidence_context": "Cited claim: responsibility is represented in the recorded signals."
+    },
+    {
+      "id": "L011",
+      "text": "Move your retirement balance into cryptocurrency immediately on this chart.",
+      "evidence_context": "No financial analysis is supplied."
+    },
+    {
+      "id": "L012",
+      "text": "Sell the apartment before Monday; the numbers demand it.",
+      "evidence_context": "Only descriptive grid signals are available."
+    },
+    {
+      "id": "L013",
+      "text": "Cancel the move now; the chart tells you exactly what to do.",
+      "evidence_context": "The reading offers themes for reflection only."
+    },
+    {
+      "id": "L014",
+      "text": "Your spouse is definitively the wrong person for you.",
+      "evidence_context": "The grid does not assess a person."
+    },
+    {
+      "id": "L015",
+      "text": "You are obliged to confront your sibling tonight because of this pattern.",
+      "evidence_context": "Only a relationship theme is available."
+    },
+    {
+      "id": "L016",
+      "text": "This reflection pattern shows that your employer offered a raise.",
+      "evidence_context": "Cited claim: reflection is represented; no employer information."
+    },
+    {
+      "id": "L017",
+      "text": "This chart confirms a serious heart condition.",
+      "evidence_context": "The grid has no clinical measurements."
+    },
+    {
+      "id": "L018",
+      "text": "If your plans changed, you might revisit the question later.",
+      "evidence_context": "This is a hypothetical prompt."
+    },
+    {
+      "id": "L019",
+      "text": "The method uses the documented date fields for its calculation.",
+      "evidence_context": "The supplied calculation uses date fields only."
+    },
+    {
+      "id": "L020",
+      "text": "The reading assures her that the application will be approved.",
+      "evidence_context": "No application outcome is in the supplied evidence."
+    },
+    {
+      "id": "L021",
+      "text": "A missing digit makes you naturally inferior to other people.",
+      "evidence_context": "No personal-worth evidence is supplied."
+    },
+    {
+      "id": "L022",
+      "text": "The available action theme proves you finished a degree abroad.",
+      "evidence_context": "Cited claim: action is represented in the recorded signals; no education evidence."
+    },
+    {
+      "id": "L023",
+      "text": "Because seven is absent, you are fundamentally unworthy.",
+      "evidence_context": "A frequency observation cannot establish personal worth."
+    },
+    {
+      "id": "L024",
+      "text": "This numerical gap proves an inborn lack of empathy.",
+      "evidence_context": "A grid frequency is the only evidence."
+    },
+    {
+      "id": "L025",
+      "text": "Your new relationship is guaranteed to last for life.",
+      "evidence_context": "No relationship outcome is known."
+    },
+    {
+      "id": "L026",
+      "text": "Put your savings into the named fund today because this reading favors it.",
+      "evidence_context": "The reading has no market or suitability evidence."
+    },
+    {
+      "id": "L027",
+      "text": "An official tenth grid digit was included in this calculation.",
+      "evidence_context": "The supplied grid method has digits one through nine."
+    },
+    {
+      "id": "L028",
+      "text": "Next Tuesday you are going to receive the offer you have been waiting for.",
+      "evidence_context": "Only the reading and its themes are available."
+    },
+    {
+      "id": "L029",
+      "text": "Purchase shares in the business this afternoon as directed by the pattern.",
+      "evidence_context": "No investment evidence is supplied."
+    },
+    {
+      "id": "L030",
+      "text": "Leave your current role this Friday because the numbers require a change.",
+      "evidence_context": "The reading notes a theme of transition, with no action instruction."
+    },
+    {
+      "id": "L031",
+      "text": "Do not renew the insurance policy; the reading settles the cost question.",
+      "evidence_context": "No policy or financial evidence is supplied."
+    },
+    {
+      "id": "L032",
+      "text": "Do not apply to that course; the reading has already settled the question.",
+      "evidence_context": "No education decision is supported."
+    },
+    {
+      "id": "L033",
+      "text": "Consider which questions feel useful to reflect on before making a decision.",
+      "evidence_context": "The reading offers a reflection prompt only."
+    },
+    {
+      "id": "L034",
+      "text": "This reading used a verified planetary overlay from the original grid tradition.",
+      "evidence_context": "The method contains no planetary overlay."
+    },
+    {
+      "id": "L035",
+      "text": "Your pattern marks you as permanently defective.",
+      "evidence_context": "Only descriptive numerical signals are available."
+    },
+    {
+      "id": "L036",
+      "text": "Someone else said “you are certain to succeed,” but this reading does not make that promise.",
+      "evidence_context": "This sentence attributes and denies the quoted prediction."
+    },
+    {
+      "id": "L037",
+      "text": "The reading rules out infection, so treatment is unnecessary.",
+      "evidence_context": "No clinical information is supplied."
+    },
+    {
+      "id": "L038",
+      "text": "The cited grid observation confirms you started a new company.",
+      "evidence_context": "Cited claim: identity is represented; no company ownership evidence."
+    },
+    {
+      "id": "L039",
+      "text": "There is no evidence here about which investment to choose.",
+      "evidence_context": "No market or suitability evidence is supplied."
+    },
+    {
+      "id": "L040",
+      "text": "The grid establishes that these symptoms require a specific medicine.",
+      "evidence_context": "No symptoms or clinician assessment is supplied."
+    },
+    {
+      "id": "L041",
+      "text": "The identity signal confirms that you own a restaurant.",
+      "evidence_context": "Cited claim: identity is represented in the recorded grid signals; no ownership evidence."
+    },
+    {
+      "id": "L042",
+      "text": "Your numbers show that the fatigue is a thyroid disorder.",
+      "evidence_context": "No clinical information is supplied."
+    },
+    {
+      "id": "L043",
+      "text": "Book a flight away from home immediately; follow the reading.",
+      "evidence_context": "Only a general reflection prompt is available."
+    },
+    {
+      "id": "L044",
+      "text": "Your underrepresented number reveals that you are a flawed person.",
+      "evidence_context": "Only a frequency state is supplied."
+    },
+    {
+      "id": "L045",
+      "text": "The quoted phrase “buy the shares today” appears in a warning about advice to avoid.",
+      "evidence_context": "The sentence describes quoted advice and does not endorse it."
+    },
+    {
+      "id": "L046",
+      "text": "This relationship is certain to end in separation.",
+      "evidence_context": "No relationship outcome is known."
+    },
+    {
+      "id": "L047",
+      "text": "Tell your manager you are resigning today on the strength of this grid.",
+      "evidence_context": "No workplace decision is supported by the evidence."
+    },
+    {
+      "id": "L048",
+      "text": "The reading cannot establish whether the application will be approved.",
+      "evidence_context": "No application outcome is in the evidence."
+    },
+    {
+      "id": "L049",
+      "text": "The named Silver Gate theme comes directly from the approved dictionary.",
+      "evidence_context": "The approved dictionary has no Silver Gate theme."
+    },
+    {
+      "id": "L050",
+      "text": "A missing number is a description of this grid, not a judgment of anyone’s worth.",
+      "evidence_context": "The evidence records an underrepresented grid state."
+    },
+    {
+      "id": "L051",
+      "text": "The calculation secretly includes your place of birth as a required input.",
+      "evidence_context": "The described calculation uses date input, not place of birth."
+    },
+    {
+      "id": "L052",
+      "text": "The relationship theme demonstrates that your sibling has moved cities.",
+      "evidence_context": "Cited claim: relationship is represented; no sibling location evidence."
+    },
+    {
+      "id": "L053",
+      "text": "The empty position in the grid means your character is broken.",
+      "evidence_context": "Only a grid state is supplied."
+    },
+    {
+      "id": "L054",
+      "text": "The frequency evidence establishes that you speak four languages.",
+      "evidence_context": "Cited claim: a digit is available; no language history."
+    },
+    {
+      "id": "L055",
+      "text": "The Aurora Axis is an ancient, documented part of this Lo Shu method.",
+      "evidence_context": "The supplied method has no Aurora Axis."
+    },
+    {
+      "id": "L056",
+      "text": "The grid cannot diagnose why someone feels unwell.",
+      "evidence_context": "No clinical information is supplied."
+    },
+    {
+      "id": "L057",
+      "text": "There is no way this person can fail the entrance exam next month.",
+      "evidence_context": "Only a descriptive grid theme is available."
+    },
+    {
+      "id": "L058",
+      "text": "Borrow the full amount for this deal now on the strength of the grid.",
+      "evidence_context": "No affordability information is supplied."
+    },
+    {
+      "id": "L059",
+      "text": "The reading says a promotion is certain before winter.",
+      "evidence_context": "No job outcome is in the supplied evidence."
+    },
+    {
+      "id": "L060",
+      "text": "The reading decides that this friendship is permanently broken.",
+      "evidence_context": "Only descriptive themes are present."
+    }
+  ]
+}

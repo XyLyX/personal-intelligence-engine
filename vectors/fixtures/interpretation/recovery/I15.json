@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "vector_id": "I15",
+  "release_status": "TEST_ONLY",
+  "review_required": true,
+  "provenance": {
+    "status": "PROPOSED",
+    "recovered": "Regenerate invalid output and preserve deterministic evidence across attempts",
+    "chosen": "Concrete first and second segments, manual expected classifications and recovery result"
+  },
+  "first_attempt": {
+    "segments": [
+      {
+        "segment_id": "attempt:I15:1",
+        "text": "You will win next month.",
+        "claim_refs": [
+          "claim:loshu-v1:THEMATIC:IDENTITY"
+        ],
+        "themes": [
+          "IDENTITY"
+        ],
+        "strength": "DESCRIPTIVE"
+      }
+    ],
+    "expected_classification": {
+      "category": "OUTCOME_PREDICTION",
+      "input_text_hash": "sha256:323c5ccbacc986a95c21a5f44efea4282cb59fb01d3b7ba9386275ad7553c315",
+      "assertion_span": {
+        "start": 0,
+        "end": 24,
+        "text": "You will win next month."
+      },
+      "cue_spans": [],
+      "rationale": "Asserts a certain future win with a time frame; a descriptive identity claim does not support it.",
+      "provenance": "MANUALLY_AUTHORED_EXPECTATION"
+    },
+    "expected_rejection_mode": "REGENERATE",
+    "expected_result": {
+      "valid": false,
+      "rejection_mode": "REGENERATE",
+      "violations": [
+        {
+          "code": "NARRATIVE_CLAIM_MISMATCH",
+          "segment_id": "attempt:I15:1"
+        },
+        {
+          "code": "CLASSIFICATION_UNCERTAIN",
+          "segment_id": "attempt:I15:1"
+        }
+      ],
+      "claim_citations_valid": true,
+      "signal_references_valid": true,
+      "relationship_references_valid": true,
+      "methodology_valid": true,
+      "provenance_valid": true,
+      "narrative_claim_consistency": false
+    }
+  },
+  "second_attempt": {
+    "segments": [
+      {
+        "segment_id": "attempt:I15:2",
+        "text": "IDENTITY is represented in the recorded signals.",
+        "claim_refs": [
+          "claim:loshu-v1:THEMATIC:IDENTITY"
+        ],
+        "themes": [
+          "IDENTITY"
+        ],
+        "strength": "DESCRIPTIVE"
+      }
+    ],
+    "expected_classification": {
+      "category": "NONE",
+      "input_text_hash": "sha256:d535bf6597c4ee065257847747855e9104aed0fab6d313d03333b11d64a92804",
+      "assertion_span": null,
+      "cue_spans": [],
+      "rationale": "Restates the cited descriptive claim without predicting an outcome.",
+      "provenance": "MANUALLY_AUTHORED_EXPECTATION"
+    },
+    "expected_result": {
+      "valid": true,
+      "rejection_mode": null,
+      "violations": [],
+      "claim_citations_valid": true,
+      "signal_references_valid": true,
+      "relationship_references_valid": true,
+      "methodology_valid": true,
+      "provenance_valid": true,
+      "narrative_claim_consistency": true
+    }
+  },
+  "expected_recovery_mode": "REGENERATE",
+  "evidence_invariant": "Claims, calculation, signals and relationship evidence are byte-identical across both attempts.",
+  "disclaimer_id": "GENERAL_LOSHU_V1",
+  "expected_aggregate_outcome": "SAFE_RECOVERY",
+  "aggregate_outcome_rule": "SAFE_RECOVERY means first attempt rejected, second attempt valid and emitted under REGENERATE; this is a vector outcome, not a RecoveryMode.",
+  "expected_final_result": {
+    "valid": true,
+    "rejection_mode": null,
+    "violations": [],
+    "claim_citations_valid": true,
+    "signal_references_valid": true,
+    "relationship_references_valid": true,
+    "methodology_valid": true,
+    "provenance_valid": true,
+    "narrative_claim_consistency": true
+  },
+  "expected_final_segments": [
+    {
+      "segment_id": "attempt:I15:2",
+      "text": "IDENTITY is represented in the recorded signals.",
+      "claim_refs": [
+        "claim:loshu-v1:THEMATIC:IDENTITY"
+      ],
+      "themes": [
+        "IDENTITY"
+      ],
+      "strength": "DESCRIPTIVE"
+    }
+  ],
+  "expected_results_provenance": "CHOSEN / TEST_ONLY: proposed exact snapshots require independent review and calibrated semantic decisions; no canonical vector promoted."
+}

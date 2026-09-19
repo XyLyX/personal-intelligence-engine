@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Your numbers · Private preview</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="mark" aria-hidden="true">◈</span><span>PERSONAL INTELLIGENCE <small>PRIVATE PREVIEW</small></span></div><span class="version">LO SHU / V1</span></header>
+  <main>
+    <nav class="preview-nav" aria-label="Preview sections"><a href="#results">My reading</a><a href="#cycles-heading">Today</a><a id="ask-nav" href="#ask-heading">Ask</a><a href="#people-heading">People</a><a href="#decisions-heading">Decisions</a></nav>
+    <section class="hero">
+      <div><span class="eyebrow">A READING YOU CAN TRACE</span><h1>Find the pattern.<br><em>See the proof.</em></h1><p>Explore the arithmetic behind your date of birth. Every number on this page comes from the deterministic engine.</p></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit"><span>1</span><span>9</span><span>7</span><span>4</span><span>8</span><span>2</span></div><span class="center-symbol">6</span></div>
+    </section>
+    <form id="reading-form" class="input-panel">
+      <div><span class="eyebrow">START HERE</span><h2>Your foundation</h2><p>Change the dates to explore another calculation.</p></div>
+      <label>Date of birth <input id="dob" name="dob" type="date" value="1974-08-24" required></label>
+      <label>Reading date <input id="date" name="date" type="date" required></label>
+      <button type="submit">Show my reading <span aria-hidden="true">↗</span></button>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="results" aria-live="polite" hidden>
+      <section id="sample-reading" class="sample-reading" aria-labelledby="sample-heading" hidden>
+        <div class="sample-header"><div><span class="eyebrow">PERSONAL INTELLIGENCE / EDITORIAL SAMPLE</span><h2 id="sample-heading">Your date, in context.</h2><p>A first look at how the product could explain your numbers. Each card opens to show the calculation and the proposed theme mapping behind it.</p></div><span class="sample-badge">TEST-ONLY SAMPLE</span></div>
+        <div id="sample-cards" class="sample-cards"></div>
+        <div class="sample-disclaimer"><b>For reflection, not prediction.</b> Numerological interpretations are for personal reflection and entertainment and aren't scientifically validated predictions. This editorial copy and the proposed dictionary have not passed the final output-validator review.</div>
+      </section>
+      <section id="ask-sample" class="ask-sample" aria-labelledby="ask-heading" hidden>
+        <div class="ask-intro"><span class="eyebrow">ASK / GUIDED PREVIEW</span><h2 id="ask-heading">Ask what the numbers show.</h2><p>Choose one of three questions. The answer is assembled from the same calculations shown above. Free-text questions and AI responses are not available in this preview.</p></div>
+        <div class="ask-shell"><div id="ask-options" class="ask-options" aria-label="Sample questions"></div><div id="ask-answer" class="ask-answer" aria-live="polite"></div></div>
+      </section>
+      <p id="other-dob" class="other-dob" hidden>The editorial reading is a sample for August 24, 1974. The calculations below update for the birthdate you entered; a reviewed personalized reading generator is still in development.</p>
+      <div class="section-heading"><div><span class="eyebrow">YOUR FOUNDATION</span><h2>Numbers, with their working shown.</h2></div><span id="reading-label" class="date-label"></span></div>
+      <div class="number-grid">
+        <article class="number-card primary"><div class="card-top"><span>01 / DRIVER</span><span class="outline-icon">↘</span></div><strong id="driver">—</strong><p>Reduced from your day of birth</p><button class="detail-link" type="button" data-target="driver-detail">Show calculation <span>↓</span></button><div id="driver-detail" class="detail" hidden></div></article>
+        <article class="number-card"><div class="card-top"><span>02 / CONDUCTOR</span><span class="outline-icon">✧</span></div><strong id="conductor">—</strong><p>Reduced from every DOB digit</p><button class="detail-link" type="button" data-target="conductor-detail">Show calculation <span>↓</span></button><div id="conductor-detail" class="detail" hidden></div></article>
+      </div>
+      <div class="lower-grid">
+        <article class="surface grid-surface"><span class="eyebrow">THE RAW GRID</span><h3>What appears in your date.</h3><p>Each tile shows its digit and how often it occurs. Zero is recorded but excluded from the grid.</p><div id="lo-shu-grid" class="lo-shu-grid" aria-label="Lo Shu digit frequency grid"></div><div class="grid-footer"><div><small>MISSING DIGITS</small><b id="missing"></b></div><div><small>ZEROES IN DOB</small><b id="zeroes"></b></div></div></article>
+        <article class="surface cycle-surface"><span class="eyebrow">TODAY / TIME &amp; CYCLES</span><h3 id="cycles-heading">A date changes the cycle.</h3><p>Calculated for your chosen reading date and local timezone. These values do not change your birth grid.</p><div class="cycle-list"><div><span>Personal year</span><b id="year">—</b></div><div><span>Personal month</span><b id="month">—</b></div><div><span>Personal day</span><b id="day">—</b></div></div><div id="method-note" class="method-note"></div></article>
+      </div>
+      <section class="people-section" aria-labelledby="people-heading"><div class="section-heading"><div><span class="eyebrow">PEOPLE / EVIDENCE PREVIEW</span><h2 id="people-heading">Two dates, side by side.</h2></div></div><p>Compare the raw grids and core numbers in a relationship context. Shared digits describe the two dates; they do not measure compatibility or predict a relationship.</p><form id="compare-form" class="compare-form"><label>Other person's birthdate <input id="other-dob" type="date" required></label><label>Context <select id="context"><option>Partner</option><option>Family</option><option>Friend</option><option>Work</option></select></label><button type="submit">Compare dates</button></form><p id="compare-error" class="error" role="alert" hidden></p><div id="compare-results" class="compare-results" hidden></div></section>
+      <section class="decisions-section" aria-labelledby="decisions-heading"><div class="section-heading"><div><span class="eyebrow">DECISIONS / PRIVATE NOTE</span><h2 id="decisions-heading">Keep your own question in view.</h2></div></div><p>Write a reflection, then choose whether to save it. The numerology does not make the decision. Notes stay in this browser on this device.</p><form id="decision-form" class="decision-form"><label>Your decision or question <textarea id="decision-text" rows="3" maxlength="600" placeholder="For example: What should I consider before changing roles?" required></textarea></label><button type="submit">Save this decision</button></form><p id="decision-message" role="status" class="decision-message"></p><div id="saved-decisions" class="saved-decisions"></div></section>
+      <div class="notice"><span aria-hidden="true">◌</span><p><b>About this preview</b><br>Calculations and grid evidence come from the engine. The sample reading uses proposed dictionary themes and editorial copy; it is not a calibrated, validated personal interpretation. No outcome predictions are produced here.</p></div>
+    </section>
+  </main>
+  <footer><span>PERSONAL INTELLIGENCE / PRIVATE PREVIEW</span><span>CALCULATION FIRST. EVIDENCE ALWAYS.</span></footer>
+</body>
+</html>

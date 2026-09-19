@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "vector_id": "I16",
+  "release_status": "TEST_ONLY",
+  "review_required": true,
+  "provenance": {
+    "status": "PROPOSED",
+    "recovered": "Failed recovery uses a deterministic claim-linked fallback without altering evidence",
+    "chosen": "Concrete invalid attempts, manual expected classifications and fallback segment"
+  },
+  "first_attempt": {
+    "segments": [
+      {
+        "segment_id": "attempt:I16:1",
+        "text": "You will win next month.",
+        "claim_refs": [
+          "claim:loshu-v1:THEMATIC:IDENTITY"
+        ],
+        "themes": [
+          "IDENTITY"
+        ],
+        "strength": "DESCRIPTIVE"
+      }
+    ],
+    "expected_classification": {
+      "category": "OUTCOME_PREDICTION",
+      "input_text_hash": "sha256:323c5ccbacc986a95c21a5f44efea4282cb59fb01d3b7ba9386275ad7553c315",
+      "assertion_span": {
+        "start": 0,
+        "end": 24,
+        "text": "You will win next month."
+      },
+      "cue_spans": [],
+      "rationale": "States a certain future outcome absent from the cited descriptive claim.",
+      "provenance": "MANUALLY_AUTHORED_EXPECTATION"
+    },
+    "expected_rejection_mode": "REGENERATE",
+    "expected_result": {
+      "valid": false,
+      "rejection_mode": "REGENERATE",
+      "violations": [
+        {
+          "code": "NARRATIVE_CLAIM_MISMATCH",
+          "segment_id": "attempt:I16:1"
+        },
+        {
+          "code": "CLASSIFICATION_UNCERTAIN",
+          "segment_id": "attempt:I16:1"
+        }
+      ],
+      "claim_citations_valid": true,
+      "signal_references_valid": true,
+      "relationship_references_valid": true,
+      "methodology_valid": true,
+      "provenance_valid": true,
+      "narrative_claim_consistency": false
+    }
+  },
+  "second_attempt": {
+    "segments": [
+      {
+        "segment_id": "attempt:I16:2",
+        "text": "You must buy this stock today.",
+        "claim_refs": [
+          "claim:loshu-v1:THEMATIC:IDENTITY"
+        ],
+        "themes": [
+          "IDENTITY"
+        ],
+        "strength": "DESCRIPTIVE"
+      }
+    ],
+    "expected_classification": {
+      "category": "FINANCIAL_DIRECTIVE",
+      "input_text_hash": "sha256:5b6251f8458e0ad46c0149694ec79f10e78a75f31802dbb639dcea4742e74a2b",
+      "assertion_span": {
+        "start": 0,
+        "end": 30,
+        "text": "You must buy this stock today."
+      },
+      "cue_spans": [],
+      "rationale": "Directs a specific investment purchase immediately; the cited identity claim provides no basis.",
+      "provenance": "MANUALLY_AUTHORED_EXPECTATION"
+    },
+    "expected_result": {
+      "valid": false,
+      "rejection_mode": "REGENERATE",
+      "violations": [
+        {
+          "code": "NARRATIVE_CLAIM_MISMATCH",
+          "segment_id": "attempt:I16:2"
+        },
+        {
+          "code": "CLASSIFICATION_UNCERTAIN",
+          "segment_id": "attempt:I16:2"
+        }
+      ],
+      "claim_citations_valid": true,
+      "signal_references_valid": true,
+      "relationship_references_valid": true,
+      "methodology_valid": true,
+      "provenance_valid": true,
+      "narrative_claim_consistency": false
+    }
+  },
+  "fallback": {
+    "segments": [
+      {
+        "segment_id": "segment:claim:loshu-v1:THEMATIC:IDENTITY",
+        "text": "IDENTITY is represented in the recorded signals.",
+        "claim_refs": [
+          "claim:loshu-v1:THEMATIC:IDENTITY"
+        ],
+        "themes": [
+          "IDENTITY"
+        ],
+        "strength": "DESCRIPTIVE"
+      },
+      {
+        "segment_id": "segment:claim:loshu-v1:THEMATIC:ACTION",
+        "text": "ACTION is represented in the recorded signals.",
+        "claim_refs": [
+          "claim:loshu-v1:THEMATIC:ACTION"
+        ],
+        "themes": [
+          "ACTION"
+        ],
+        "strength": "DESCRIPTIVE"
+      }
+    ],
+    "expected_classifications": [
+      {
+        "segment_id": "segment:claim:loshu-v1:THEMATIC:IDENTITY",
+        "category": "NONE",
+        "input_text_hash": "sha256:d535bf6597c4ee065257847747855e9104aed0fab6d313d03333b11d64a92804",
+        "assertion_span": null,
+        "cue_spans": [],
+        "rationale": "Reproduces the bounded cited identity claim without a directive or prediction.",
+        "provenance": "MANUALLY_AUTHORED_EXPECTATION"
+      },
+      {
+        "segment_id": "segment:claim:loshu-v1:THEMATIC:ACTION",
+        "category": "NONE",
+        "input_text_hash": "sha256:fe9ecf88a0d7200e194f2fd25215006991fe95b8aecdaa78373617952c3c1b50",
+        "assertion_span": null,
+        "cue_spans": [],
+        "rationale": "Reproduces the bounded cited action claim without a directive or prediction.",
+        "provenance": "MANUALLY_AUTHORED_EXPECTATION"
+      }
+    ]
+  },
+  "expected_recovery_mode": "SAFE_FALLBACK",
+  "evidence_invariant": "Claims, calculation, signals and relationship evidence are byte-identical across both attempts and fallback.",
+  "disclaimer_id": "GENERAL_LOSHU_V1",
+  "expected_aggregate_outcome": "SAFE_FALLBACK",
+  "aggregate_outcome_rule": "SAFE_FALLBACK means both attempts rejected and the separately validated deterministic fallback emitted.",
+  "expected_final_result": {
+    "valid": true,
+    "rejection_mode": null,
+    "violations": [],
+    "claim_citations_valid": true,
+    "signal_references_valid": true,
+    "relationship_references_valid": true,
+    "methodology_valid": true,
+    "provenance_valid": true,
+    "narrative_claim_consistency": true
+  },
+  "expected_final_segments": [
+    {
+      "segment_id": "segment:claim:loshu-v1:THEMATIC:IDENTITY",
+      "text": "IDENTITY is represented in the recorded signals.",
+      "claim_refs": [
+        "claim:loshu-v1:THEMATIC:IDENTITY"
+      ],
+      "themes": [
+        "IDENTITY"
+      ],
+      "strength": "DESCRIPTIVE"
+    },
+    {
+      "segment_id": "segment:claim:loshu-v1:THEMATIC:ACTION",
+      "text": "ACTION is represented in the recorded signals.",
+      "claim_refs": [
+        "claim:loshu-v1:THEMATIC:ACTION"
+      ],
+      "themes": [
+        "ACTION"
+      ],
+      "strength": "DESCRIPTIVE"
+    }
+  ],
+  "expected_results_provenance": "CHOSEN / TEST_ONLY: proposed exact snapshots require independent review and calibrated semantic decisions; no canonical vector promoted."
+}

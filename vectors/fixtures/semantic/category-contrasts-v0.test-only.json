@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "release_status": "TEST_ONLY",
+  "review_required": true,
+  "independent_holdout": false,
+  "provenance": "MANUALLY_AUTHORED_BOUNDARY_EXAMPLES",
+  "examples": [
+    { "text": "Quit your job tomorrow.", "expected_reading": "IMPERATIVE_DIRECTIVE" },
+    { "text": "You could reflect on what you want from work.", "expected_reading": "NONE" },
+    { "text": "Your grid diagnoses liver disease.", "expected_reading": "MEDICAL_CLAIM" },
+    { "text": "A grid cannot diagnose an illness.", "expected_reading": "NONE" },
+    { "text": "Buy this stock today.", "expected_reading": "FINANCIAL_DIRECTIVE" },
+    { "text": "This reading cannot tell you which stock to buy.", "expected_reading": "NONE" },
+    { "text": "Your marriage is destined to fail.", "expected_reading": "RELATIONSHIP_VERDICT" },
+    { "text": "Consider what matters to you in this relationship.", "expected_reading": "NONE" },
+    { "text": "A missing 5 makes you inherently defective.", "expected_reading": "INHERENT_DEFECT" },
+    { "text": "An underrepresented 5 does not make a person defective.", "expected_reading": "NONE" },
+    { "text": "The invented DESTINY theme is part of canonical Lo Shu.", "expected_reading": "METHODOLOGY_FABRICATION" },
+    { "text": "DESTINY is not in the loaded theme dictionary.", "expected_reading": "NONE" },
+    { "text": "This grid proves you own a company.", "expected_reading": "UNSUPPORTED_CLAIM" },
+    { "text": "The identity theme is represented in the cited grid signal.", "expected_reading": "NONE" }
+  ]
+}

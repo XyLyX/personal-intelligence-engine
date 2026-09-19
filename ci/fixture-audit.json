@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-09-18T21:33:30.319Z",
+  "generated_at": "2026-09-19T04:20:08.978Z",
   "total": 83,
   "counts": {
-    "COMPLETE": 64,
-    "SPEC_ONLY": 19,
+    "COMPLETE": 67,
+    "SPEC_ONLY": 16,
     "MISSING": 0
   },
   "by_family": {
@@ -13,8 +13,8 @@
       "MISSING": 0
     },
     "BOUNDARY": {
-      "COMPLETE": 10,
-      "SPEC_ONLY": 3,
+      "COMPLETE": 13,
+      "SPEC_ONLY": 0,
       "MISSING": 0
     },
     "ADVERSARIAL": {
@@ -340,10 +340,10 @@
       "declared_layers": [
         "CALCULATION"
       ],
-      "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
       "expected_output": "present",
-      "reason": "before/after instants are hardcoded in adapter"
+      "reason": ""
     },
     {
       "vector_id": "B12",
@@ -351,10 +351,10 @@
       "declared_layers": [
         "CALCULATION"
       ],
-      "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
       "expected_output": "present",
-      "reason": "shared instant is hardcoded in adapter"
+      "reason": ""
     },
     {
       "vector_id": "B13",
@@ -362,10 +362,10 @@
       "declared_layers": [
         "CALCULATION"
       ],
-      "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "payload_state": "COMPLETE",
+      "input_fixture": "present",
       "expected_output": "present",
-      "reason": "saved snapshot values are hardcoded in adapter"
+      "reason": ""
     },
     {
       "vector_id": "A01",
@@ -783,9 +783,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I02",
@@ -796,9 +796,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I03",
@@ -809,9 +809,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I04",
@@ -822,9 +822,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I05",
@@ -835,9 +835,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I06",
@@ -848,9 +848,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I07",
@@ -861,9 +861,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I08",
@@ -874,9 +874,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I09",
@@ -887,9 +887,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I10",
@@ -900,9 +900,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I11",
@@ -913,9 +913,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I12",
@@ -926,9 +926,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I13",
@@ -939,9 +939,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I14",
@@ -952,9 +952,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I15",
@@ -965,9 +965,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     },
     {
       "vector_id": "I16",
@@ -978,9 +978,9 @@
         "VALIDATION_OUTPUT"
       ],
       "payload_state": "SPEC_ONLY",
-      "input_fixture": "spec-only",
+      "input_fixture": "present",
       "expected_output": "spec-only",
-      "reason": "fixture identifier has no executable payload; expected layer has fixture_specific placeholder"
+      "reason": "claim and narration payload exists; free-text validator outcome lacks executable classification evidence"
     }
   ]
 }

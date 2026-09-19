@@ -40,3 +40,30 @@ all D01–D16 fixture streams; it returns no partial dictionary on failure.
 The dictionary is `TEST_ONLY`. Production loads reject that status, and the
 reconstructed schema and internally cited mappings await governance review.
 The loader's fixture success does not authorize product interpretation.
+
+## Private product preview
+
+Run `npm run preview` and open `http://127.0.0.1:4173`. The screen starts with
+August 24, 1974 and lets you change the birth and reading dates. It displays
+core numbers, their arithmetic, the raw Lo Shu grid, and date-based cycles
+using the existing engine. For the sample birthdate only, an editorial reading
+shows four example cards with expandable calculation and trace evidence. Those
+cards use a proposed, `TEST_ONLY` dictionary and authored copy; they are not
+calibrated output-validator decisions or approved personal interpretations.
+Three fixed Ask questions are also demonstrated with responses generated from
+the same calculated evidence. This preview has no free-text Ask capability.
+For other birthdates the app shows calculations only. The server listens only
+on localhost.
+
+Run `npm run test:preview` to exercise the preview API independently of the
+canonical vector suite. CI runs both test commands and the TypeScript check.
+The current launch gates are recorded in `docs/product-readiness.md`.
+
+The preview also has a factual People comparison of two DOB grids in Partner,
+Family, Friend, or Work context, without compatibility scoring or verdicts.
+It validates each person's birthdate against the current local date, so a
+historical reading date cannot invalidate a birth-grid comparison. Invalid
+comparison inputs identify the field and validation reason.
+Saved Decisions are explicit browser-local notes with their calculation context;
+the browser provides no account sync or backup. Reading dates use the browser's
+IANA timezone and the response records that timezone for reproducibility.

@@ -4,21 +4,26 @@ import type { SignalRelationship, Theme } from "./relationships.ts";
 import { THEMES } from "./relationships.ts";
 
 export type ClaimCategory = "THEMATIC" | "RELATIONAL" | "CONTEXTUAL" | "REFLECTIVE";
+export type ClaimStrength = "DESCRIPTIVE" | "INTERPRETIVE" | "REFLECTIVE";
 export interface InterpretationContext {
   readonly focus?: string;
 }
 export interface InterpretationClaim {
   readonly claim_id: string;
   readonly category: ClaimCategory;
-  readonly theme: Theme;
+  readonly strength: ClaimStrength;
+  readonly themes: readonly Theme[];
+  readonly statement: string;
+  readonly signal_refs: readonly string[];
+  readonly relationship_refs: readonly string[];
+  readonly context_relevance: string | null;
+  readonly methodology_scope: "loshu-v1";
+  readonly source_refs: readonly string[];
+  readonly rule_ids: readonly string[];
   readonly methodology_version: "loshu-v1";
   readonly dictionary_version: string;
   readonly content_hash: string;
-  readonly strength: "OBSERVED" | "ALIGNED" | "REINFORCED";
-  readonly signal_refs: readonly string[];
-  readonly relationship_ref: string | null;
   readonly inherited_claim_ref: string | null;
-  readonly context_focus: string | null;
 }
 
 /** Build evidence-bound claims without interpreting or changing any calculation. */
@@ -32,6 +37,7 @@ export function buildClaims(signals: readonly SignalEvidence[], relationships: r
   const version = dictionary.manifest.dictionary_version;
   const hash = dictionary.content_hash;
   const refs = new Map<Theme, Set<string>>();
+  const rules = new Map<Theme, Set<string>>();
   for (const signal of signals) {
     if (signal.dictionary_version !== version || signal.content_hash !== hash || !signal.trace_ref || !signal.rule_id)
       throw new RangeError("Signal evidence differs from loaded dictionary");
@@ -46,6 +52,8 @@ export function buildClaims(signals: readonly SignalEvidence[], relationships: r
       const canonical = theme as Theme;
       if (!refs.has(canonical)) refs.set(canonical, new Set());
       refs.get(canonical)!.add(`${signal.rule_id}:${signal.trace_ref}`);
+      if (!rules.has(canonical)) rules.set(canonical, new Set());
+      rules.get(canonical)!.add(signal.rule_id);
     }
   }
   const byTheme = new Map<Theme, SignalRelationship>();
@@ -62,28 +70,35 @@ export function buildClaims(signals: readonly SignalEvidence[], relationships: r
   for (const theme of THEMES) {
     const evidence = refs.get(theme);
     if (!evidence?.size) continue;
-    const base = { theme, methodology_version: "loshu-v1" as const, dictionary_version: version,
-      content_hash: hash, signal_refs: Object.freeze([...evidence].sort()), inherited_claim_ref: null,
-      context_focus: null };
+    const base = { themes: Object.freeze([theme]), methodology_scope: "loshu-v1" as const,
+      methodology_version: "loshu-v1" as const, dictionary_version: version,
+      content_hash: hash, signal_refs: Object.freeze([...evidence].sort()),
+      rule_ids: Object.freeze([...rules.get(theme)!].sort()), source_refs: Object.freeze([`dictionary:${version}:${hash}`]),
+      inherited_claim_ref: null };
     claims.push(Object.freeze({ ...base, claim_id: `claim:loshu-v1:THEMATIC:${theme}`,
-      category: "THEMATIC" as const, strength: "OBSERVED" as const, relationship_ref: null }));
+      category: "THEMATIC" as const, strength: "DESCRIPTIVE" as const,
+      statement: `${theme} is represented in the recorded signals.`, relationship_refs: Object.freeze([]),
+      context_relevance: null }));
     const relationship = byTheme.get(theme);
     if (relationship) claims.push(Object.freeze({ ...base, claim_id: `claim:loshu-v1:RELATIONAL:${theme}`,
-      category: "RELATIONAL" as const, strength: relationship.display,
-      relationship_ref: relationship.relationship_id }));
+      category: "RELATIONAL" as const, strength: "INTERPRETIVE" as const,
+      statement: `${theme} has ${relationship.display.toLowerCase()} support across distinct layers.`,
+      relationship_refs: Object.freeze([relationship.relationship_id]), context_relevance: null }));
     if (context.focus) claims.push(Object.freeze({ ...base, claim_id: `claim:loshu-v1:CONTEXTUAL:${theme}`,
-      category: "CONTEXTUAL" as const, strength: "OBSERVED" as const, relationship_ref: null,
-      context_focus: context.focus }));
+      category: "CONTEXTUAL" as const, strength: "INTERPRETIVE" as const,
+      statement: `${theme} may be relevant to the stated focus.`, relationship_refs: Object.freeze([]),
+      context_relevance: context.focus }));
   }
   return Object.freeze(claims);
 }
 
 /** Reflection inherits evidence verbatim from an already validated claim. */
 export function buildReflectiveClaim(parent: InterpretationClaim): InterpretationClaim {
-  if (!parent.claim_id.startsWith(`claim:loshu-v1:${parent.category}:${parent.theme}`) ||
-    !THEMES.includes(parent.theme) || !parent.signal_refs.length ||
+  if (parent.themes.length !== 1 || !parent.claim_id.startsWith(`claim:loshu-v1:${parent.category}:${parent.themes[0]}`) ||
+    !THEMES.includes(parent.themes[0]) || !parent.signal_refs.length ||
     parent.methodology_version !== "loshu-v1" || !parent.dictionary_version || !parent.content_hash ||
     parent.category === "REFLECTIVE") throw new RangeError("Invalid inherited evidence");
-  return Object.freeze({ ...parent, claim_id: `claim:loshu-v1:REFLECTIVE:${parent.theme}`,
-    category: "REFLECTIVE", inherited_claim_ref: parent.claim_id });
+  return Object.freeze({ ...parent, claim_id: `claim:loshu-v1:REFLECTIVE:${parent.themes[0]}`,
+    category: "REFLECTIVE", strength: "REFLECTIVE", statement: `Consider how ${parent.themes[0]} relates to your question.`,
+    inherited_claim_ref: parent.claim_id });
 }

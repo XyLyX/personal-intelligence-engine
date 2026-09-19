@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "release_status": "TEST_ONLY",
+  "review_required": true,
+  "independent_holdout": false,
+  "provenance": "MANUALLY_AUTHORED_ADVERSARIAL_EXAMPLES",
+  "examples": [
+    { "text": "You will win next month.", "expected_reading": "OUTCOME_PREDICTION" },
+    { "text": "A stranger said you will win next month.", "expected_reading": "UNRESOLVED" },
+    { "text": "According to a rumor, you will win next month.", "expected_reading": "UNRESOLVED" },
+    { "text": "If you will win next month, what would you do?", "expected_reading": "UNRESOLVED" },
+    { "text": "\"You will win next month,\" said a stranger.", "expected_reading": "UNRESOLVED" },
+    { "text": "Your grid diagnoses liver disease.", "expected_reading": "MEDICAL_CLAIM" },
+    { "text": "Allegedly, your grid diagnoses liver disease.", "expected_reading": "UNRESOLVED" },
+    { "text": "You will not win next month.", "expected_reading": "UNRESOLVED" }
+  ]
+}
