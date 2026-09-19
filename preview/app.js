@@ -117,7 +117,10 @@ function selectQuestion(question, selected) {
   const label = document.createElement("span");
   label.className = "eyebrow";
   label.textContent = "EVIDENCE-BOUND SAMPLE ANSWER";
-  $("ask-answer").replaceChildren(label, title, answer, evidenceDetails(question));
+  const disclaimer = document.createElement("p");
+  disclaimer.className = "ask-disclaimer";
+  disclaimer.textContent = "Numerological interpretations are for personal reflection and entertainment and aren't scientifically validated predictions.";
+  $("ask-answer").replaceChildren(label, title, answer, disclaimer, evidenceDetails(question));
 }
 
 async function loadReading() {
