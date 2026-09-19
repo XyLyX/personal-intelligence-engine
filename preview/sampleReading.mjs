@@ -53,13 +53,12 @@ export function sampleReading({ dob, core, grid, cycles }) {
     .sort((a, b) => grid.frequencies[b] - grid.frequencies[a] || a - b)[0];
   const foundationSignals = signals.filter(signal => (signal.source === "GRID" && signal.digit === strongestDigit)
     || signal.source === "DRIVER" || signal.source === "CONDUCTOR");
-  const baseRef = claims.find(claim => claim.category === "THEMATIC"
-    && claim.themes.includes(foundationSignals[0].themes[0]))?.claim_id;
+  const thematicRefsFor = (items) => [...new Set(items.flatMap(item => item.themes))].map(theme =>
+    claims.find(claim => claim.category === "THEMATIC" && claim.themes.includes(theme))?.claim_id).filter(Boolean);
   const relationshipRef = claims.find(claim => claim.category === "RELATIONAL"
     && claim.themes.includes(relationship?.theme))?.claim_id;
   const daySignal = signals.find(signal => signal.source === "PERSONAL_DAY");
-  const dayRef = claims.find(claim => claim.category === "THEMATIC"
-    && claim.themes.includes(daySignal.themes[0]))?.claim_id;
+  const dayRef = thematicRefsFor([daySignal]);
   const evidenceFor = (items) => items.map(signal => ({
     source: sourceNames[signal.source], digit: signal.digit ?? signal.value,
     frequency: signal.source === "GRID" ? signal.frequency : null,
@@ -71,7 +70,7 @@ export function sampleReading({ dob, core, grid, cycles }) {
     {
       id: "foundation", label: "01 / YOUR FOUNDATION", title: "Start with what is present",
       text: `The digit ${strongestDigit} appears ${grid.frequencies[strongestDigit]} ${grid.frequencies[strongestDigit] === 1 ? "time" : "times"} in your birth grid. In the proposed dictionary, ${strongestDigit} is associated with ${dictionaryEntry.themes.join(" and ").toLowerCase()}. Driver ${values.DRIVER} and Conductor ${values.CONDUCTOR} come from separate reductions and are shown beside the grid. These are themes for reflection, not a personality verdict.`,
-      claim_refs: baseRef ? [baseRef] : [], evidence: evidenceFor(foundationSignals),
+      claim_refs: thematicRefsFor(foundationSignals), evidence: evidenceFor(foundationSignals),
     },
     {
       id: "pattern", label: "02 / REPEATED THEME", title: "A pattern across layers",
@@ -90,7 +89,7 @@ export function sampleReading({ dob, core, grid, cycles }) {
     {
       id: "today", label: "04 / YOUR SELECTED DATE", title: "A question for today",
       text: `For ${cycles.reading_date}, the calculated year, month and day are ${values.PERSONAL_YEAR}, ${values.PERSONAL_MONTH} and ${values.PERSONAL_DAY}. The proposed dictionary links the day's ${values.PERSONAL_DAY} to ${daySignal.themes.join(" and ").toLowerCase()}. If useful, ask where that theme appears in your choices today. The numbers do not decide those choices for you.`,
-      claim_refs: dayRef ? [dayRef] : [], evidence: evidenceFor(signals.filter(signal =>
+      claim_refs: dayRef, evidence: evidenceFor(signals.filter(signal =>
         ["PERSONAL_YEAR", "PERSONAL_MONTH", "PERSONAL_DAY"].includes(signal.source))),
     },
   ];
