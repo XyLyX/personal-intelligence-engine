@@ -19,10 +19,16 @@
       <div><span class="eyebrow">START HERE</span><h2>Your foundation</h2><p>Change the dates to explore another calculation.</p></div>
       <label>Date of birth <input id="dob" name="dob" type="date" value="1974-08-24" required></label>
       <label>Reading date <input id="date" name="date" type="date" required></label>
-      <button type="submit">Show my numbers <span aria-hidden="true">↗</span></button>
+      <button type="submit">Show my reading <span aria-hidden="true">↗</span></button>
     </form>
     <p id="error" class="error" role="alert" hidden></p>
     <section id="results" aria-live="polite" hidden>
+      <section id="sample-reading" class="sample-reading" aria-labelledby="sample-heading" hidden>
+        <div class="sample-header"><div><span class="eyebrow">PERSONAL INTELLIGENCE / EDITORIAL SAMPLE</span><h2 id="sample-heading">Your date, in context.</h2><p>A first look at how the product could explain your numbers. Each card opens to show the calculation and the proposed theme mapping behind it.</p></div><span class="sample-badge">TEST-ONLY SAMPLE</span></div>
+        <div id="sample-cards" class="sample-cards"></div>
+        <div class="sample-disclaimer"><b>For reflection, not prediction.</b> Numerological interpretations are for personal reflection and entertainment and aren't scientifically validated predictions. This editorial copy and the proposed dictionary have not passed the final output-validator review.</div>
+      </section>
+      <p id="other-dob" class="other-dob" hidden>The editorial reading is a sample for August 24, 1974. The calculations below update for the birthdate you entered; a reviewed personalized reading generator is still in development.</p>
       <div class="section-heading"><div><span class="eyebrow">YOUR FOUNDATION</span><h2>Numbers, with their working shown.</h2></div><span id="reading-label" class="date-label"></span></div>
       <div class="number-grid">
         <article class="number-card primary"><div class="card-top"><span>01 / DRIVER</span><span class="outline-icon">↘</span></div><strong id="driver">—</strong><p>Reduced from your day of birth</p><button class="detail-link" type="button" data-target="driver-detail">Show calculation <span>↓</span></button><div id="driver-detail" class="detail" hidden></div></article>
@@ -32,7 +38,7 @@
         <article class="surface grid-surface"><span class="eyebrow">THE RAW GRID</span><h3>What appears in your date.</h3><p>Each tile shows its digit and how often it occurs. Zero is recorded but excluded from the grid.</p><div id="lo-shu-grid" class="lo-shu-grid" aria-label="Lo Shu digit frequency grid"></div><div class="grid-footer"><div><small>MISSING DIGITS</small><b id="missing"></b></div><div><small>ZEROES IN DOB</small><b id="zeroes"></b></div></div></article>
         <article class="surface cycle-surface"><span class="eyebrow">TIME &amp; CYCLES</span><h3>A date changes the cycle.</h3><p>Calculated for the chosen reading date in Asia/Dubai. These values do not change your birth grid.</p><div class="cycle-list"><div><span>Personal year</span><b id="year">—</b></div><div><span>Personal month</span><b id="month">—</b></div><div><span>Personal day</span><b id="day">—</b></div></div><div class="method-note">Methodology: loshu-v1 · Time zone: Asia/Dubai</div></article>
       </div>
-      <div class="notice"><span aria-hidden="true">◌</span><p><b>About this preview</b><br>This screen shows verified calculations and grid evidence. Interpretive dictionary content and personalized narration remain test-only pending review. No outcome predictions are produced here.</p></div>
+      <div class="notice"><span aria-hidden="true">◌</span><p><b>About this preview</b><br>Calculations and grid evidence come from the engine. The sample reading uses proposed dictionary themes and editorial copy; it is not a calibrated, validated personal interpretation. No outcome predictions are produced here.</p></div>
     </section>
   </main>
   <footer><span>PERSONAL INTELLIGENCE / PRIVATE PREVIEW</span><span>CALCULATION FIRST. EVIDENCE ALWAYS.</span></footer>

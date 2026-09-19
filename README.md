@@ -46,5 +46,9 @@ The loader's fixture success does not authorize product interpretation.
 Run `npm run preview` and open `http://127.0.0.1:4173`. The screen starts with
 August 24, 1974 and lets you change the birth and reading dates. It displays
 core numbers, their arithmetic, the raw Lo Shu grid, and date-based cycles
-using the existing engine. The server listens only on localhost. Dictionary
-interpretations and narration are withheld while their contracts are test-only.
+using the existing engine. For the sample birthdate only, an editorial reading
+shows four example cards with expandable calculation and trace evidence. Those
+cards use a proposed, `TEST_ONLY` dictionary and authored copy; they are not
+calibrated output-validator decisions or approved personal interpretations.
+For other birthdates the app shows calculations only. The server listens only
+on localhost.

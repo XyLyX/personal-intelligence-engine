@@ -18,6 +18,7 @@ for (const button of document.querySelectorAll(".detail-link")) {
 }
 
 function render(data) {
+  renderSample(data.sample);
   $("driver").textContent = data.core.driver.operational;
   $("conductor").textContent = data.core.conductor.operational;
   $("driver-detail").textContent = `Day ${Number(data.dob.slice(-2))} → ${data.core.driver.steps.join(" → ")}`;
@@ -43,6 +44,51 @@ function render(data) {
     grid.append(cell);
   }
   $("results").hidden = false;
+}
+
+function renderSample(sample) {
+  $("sample-reading").hidden = !sample;
+  $("other-dob").hidden = Boolean(sample);
+  const container = $("sample-cards");
+  container.replaceChildren();
+  if (!sample) return;
+  for (const card of sample.cards) {
+    const article = document.createElement("article");
+    article.className = `sample-card sample-${card.id}`;
+    const label = document.createElement("span");
+    label.className = "eyebrow";
+    label.textContent = card.label;
+    const title = document.createElement("h3");
+    title.textContent = card.title;
+    const paragraph = document.createElement("p");
+    paragraph.textContent = card.text;
+    const details = document.createElement("details");
+    details.className = "sample-evidence";
+    const summary = document.createElement("summary");
+    summary.textContent = "Why am I seeing this?";
+    const explanation = document.createElement("div");
+    explanation.className = "evidence-content";
+    const intro = document.createElement("p");
+    intro.textContent = card.claim_refs.length
+      ? `Proposed claim: ${card.claim_refs.join(", ")}${card.relationship_ref ? ` · ${card.relationship_ref}` : ""}`
+      : "This is a direct observation of the birth grid, with no interpretive claim.";
+    explanation.append(intro);
+    const list = document.createElement("ul");
+    for (const item of card.evidence) {
+      const row = document.createElement("li");
+      row.textContent = `${item.source}: ${item.digit}${item.frequency === null ? "" : ` (${item.frequency} in birthdate)`} · ${item.layer}${item.frequency === 0 ? " · absent, not a negative judgment" : ` · proposed themes: ${item.themes.join(", ").toLowerCase()}`} · ${item.trace_ref}`;
+      list.append(row);
+    }
+    explanation.append(list);
+    if (card.line_states) {
+      const lineStates = document.createElement("p");
+      lineStates.textContent = `Grid lines: ${Object.entries(card.line_states).map(([line, state]) => `${line.replace("row_", "").replace("col_", "").replace("diag_", "")} ${state.toLowerCase().replace("_", " ")}`).join(" · ")}`;
+      explanation.append(lineStates);
+    }
+    details.append(summary, explanation);
+    article.append(label, title, paragraph, details);
+    container.append(article);
+  }
 }
 
 async function loadReading() {

@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
+import { sampleReading } from "./sampleReading.mjs";
 import { calculateCoreNumbers } from "../vectors/adapters/coreNumbers.ts";
 import { buildGrid } from "../vectors/adapters/grid.ts";
 import { calculateCycles } from "../vectors/adapters/cycles.ts";
@@ -39,7 +39,9 @@ const server = createServer(async (req, res) => {
         grid: buildGrid(validated.normalized),
         cycles: calculateCycles(validated.normalized, date, timezone),
       };
-      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify(payload));
+      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify({
+        ...payload, sample: sampleReading(payload),
+      }));
     } catch {
       res.writeHead(400, { "Content-Type": "application/json" }).end(JSON.stringify({ error: "Invalid reading date or timezone" }));
     }
