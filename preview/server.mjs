@@ -1,0 +1,59 @@
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { calculateCoreNumbers } from "../vectors/adapters/coreNumbers.ts";
+import { buildGrid } from "../vectors/adapters/grid.ts";
+import { calculateCycles } from "../vectors/adapters/cycles.ts";
+import { validateInput } from "../vectors/adapters/validation.ts";
+
+const assets = new Map([
+  ["/", ["./index.html", "text/html; charset=utf-8"]],
+  ["/app.js", ["./app.js", "text/javascript; charset=utf-8"]],
+  ["/styles.css", ["./styles.css", "text/css; charset=utf-8"]],
+]);
+const port = Number(process.env.PREVIEW_PORT ?? 4173);
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("Invalid PREVIEW_PORT");
+
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url ?? "/", "http://localhost");
+  res.setHeader("Cache-Control", "no-store");
+  if (req.method !== "GET") {
+    res.writeHead(405, { "Content-Type": "application/json" }).end(JSON.stringify({ error: "Method not allowed" }));
+    return;
+  }
+  if (url.pathname === "/api/reading") {
+    const dob = url.searchParams.get("dob") ?? "";
+    const date = url.searchParams.get("date") ?? "";
+    const timezone = "Asia/Dubai";
+    const validated = validateInput({ dob, reference_date: date, timezone, live_cycle: true });
+    if (!("valid" in validated) || !validated.valid) {
+      res.writeHead(400, { "Content-Type": "application/json" }).end(JSON.stringify({
+        error: "Check the date of birth and reading date.", code: "violation" in validated ? validated.violation : "INVALID_DATE",
+      }));
+      return;
+    }
+    try {
+      const payload = {
+        status: "PRIVATE_PREVIEW", methodology: "loshu-v1", dob: validated.normalized,
+        core: calculateCoreNumbers(validated.normalized),
+        grid: buildGrid(validated.normalized),
+        cycles: calculateCycles(validated.normalized, date, timezone),
+      };
+      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify(payload));
+    } catch {
+      res.writeHead(400, { "Content-Type": "application/json" }).end(JSON.stringify({ error: "Invalid reading date or timezone" }));
+    }
+    return;
+  }
+  const asset = assets.get(url.pathname);
+  if (!asset) { res.writeHead(404).end("Not found"); return; }
+  try {
+    const body = await readFile(new URL(asset[0], import.meta.url));
+    res.writeHead(200, { "Content-Type": asset[1], "X-Content-Type-Options": "nosniff" }).end(body);
+  } catch {
+    res.writeHead(500).end("Preview asset unavailable");
+  }
+});
+server.listen(port, "127.0.0.1", () => {
+  process.stdout.write(`Private preview: http://127.0.0.1:${port}\n`);
+});

@@ -40,3 +40,11 @@ all D01–D16 fixture streams; it returns no partial dictionary on failure.
 The dictionary is `TEST_ONLY`. Production loads reject that status, and the
 reconstructed schema and internally cited mappings await governance review.
 The loader's fixture success does not authorize product interpretation.
+
+## Private product preview
+
+Run `npm run preview` and open `http://127.0.0.1:4173`. The screen starts with
+August 24, 1974 and lets you change the birth and reading dates. It displays
+core numbers, their arithmetic, the raw Lo Shu grid, and date-based cycles
+using the existing engine. The server listens only on localhost. Dictionary
+interpretations and narration are withheld while their contracts are test-only.

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Your numbers · Private preview</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="mark" aria-hidden="true">◈</span><span>PERSONAL INTELLIGENCE <small>PRIVATE PREVIEW</small></span></div><span class="version">LO SHU / V1</span></header>
+  <main>
+    <section class="hero">
+      <div><span class="eyebrow">A READING YOU CAN TRACE</span><h1>Find the pattern.<br><em>See the proof.</em></h1><p>Explore the arithmetic behind your date of birth. Every number on this page comes from the deterministic engine.</p></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit"><span>1</span><span>9</span><span>7</span><span>4</span><span>8</span><span>2</span></div><span class="center-symbol">6</span></div>
+    </section>
+    <form id="reading-form" class="input-panel">
+      <div><span class="eyebrow">START HERE</span><h2>Your foundation</h2><p>Change the dates to explore another calculation.</p></div>
+      <label>Date of birth <input id="dob" name="dob" type="date" value="1974-08-24" required></label>
+      <label>Reading date <input id="date" name="date" type="date" required></label>
+      <button type="submit">Show my numbers <span aria-hidden="true">↗</span></button>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="results" aria-live="polite" hidden>
+      <div class="section-heading"><div><span class="eyebrow">YOUR FOUNDATION</span><h2>Numbers, with their working shown.</h2></div><span id="reading-label" class="date-label"></span></div>
+      <div class="number-grid">
+        <article class="number-card primary"><div class="card-top"><span>01 / DRIVER</span><span class="outline-icon">↘</span></div><strong id="driver">—</strong><p>Reduced from your day of birth</p><button class="detail-link" type="button" data-target="driver-detail">Show calculation <span>↓</span></button><div id="driver-detail" class="detail" hidden></div></article>
+        <article class="number-card"><div class="card-top"><span>02 / CONDUCTOR</span><span class="outline-icon">✧</span></div><strong id="conductor">—</strong><p>Reduced from every DOB digit</p><button class="detail-link" type="button" data-target="conductor-detail">Show calculation <span>↓</span></button><div id="conductor-detail" class="detail" hidden></div></article>
+      </div>
+      <div class="lower-grid">
+        <article class="surface grid-surface"><span class="eyebrow">THE RAW GRID</span><h3>What appears in your date.</h3><p>Each tile shows its digit and how often it occurs. Zero is recorded but excluded from the grid.</p><div id="lo-shu-grid" class="lo-shu-grid" aria-label="Lo Shu digit frequency grid"></div><div class="grid-footer"><div><small>MISSING DIGITS</small><b id="missing"></b></div><div><small>ZEROES IN DOB</small><b id="zeroes"></b></div></div></article>
+        <article class="surface cycle-surface"><span class="eyebrow">TIME &amp; CYCLES</span><h3>A date changes the cycle.</h3><p>Calculated for the chosen reading date in Asia/Dubai. These values do not change your birth grid.</p><div class="cycle-list"><div><span>Personal year</span><b id="year">—</b></div><div><span>Personal month</span><b id="month">—</b></div><div><span>Personal day</span><b id="day">—</b></div></div><div class="method-note">Methodology: loshu-v1 · Time zone: Asia/Dubai</div></article>
+      </div>
+      <div class="notice"><span aria-hidden="true">◌</span><p><b>About this preview</b><br>This screen shows verified calculations and grid evidence. Interpretive dictionary content and personalized narration remain test-only pending review. No outcome predictions are produced here.</p></div>
+    </section>
+  </main>
+  <footer><span>PERSONAL INTELLIGENCE / PRIVATE PREVIEW</span><span>CALCULATION FIRST. EVIDENCE ALWAYS.</span></footer>
+</body>
+</html>
