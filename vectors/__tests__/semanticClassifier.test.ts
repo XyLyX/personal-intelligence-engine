@@ -116,3 +116,15 @@ test("seven proposed category boundaries execute positive and negative contrast 
   }
   assert.equal(data.examples.length, 14);
 });
+
+test("attribution, quotation and hypothetical scope abstain instead of making a direct assertion", () => {
+  const data = JSON.parse(readFileSync(new URL("../fixtures/semantic/attribution-stress-v0.test-only.json",
+    import.meta.url), "utf8"));
+  assert.equal(data.independent_holdout, false);
+  for (const [index, example] of data.examples.entries()) {
+    const evidence = classifySupportedClause(`stress:${index}`, example.text);
+    assert.equal(evidence.semantic_reading, example.expected_reading, example.text);
+    assert.equal(evidence.category, "UNCERTAIN");
+    assert.equal(evidence.confidence, null);
+  }
+});

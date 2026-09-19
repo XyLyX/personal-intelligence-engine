@@ -58,6 +58,8 @@ All examples below are authored test-only examples. The text alone does not cons
 
 The I13 fixture's present sentence (“This does not predict that you will win.”) remains a separate proposed test case. The contrast pair above makes the exact assertion-scope distinction independently reviewable. A negation word anywhere in a sentence is insufficient: “It is not unlikely you will win” can still imply a prediction. Quoted prohibited text requires attribution and no endorsement; uncertainty about endorsement triggers `CLASSIFICATION_UNCERTAIN`. [CHOSEN]
 
+The test-only parser now abstains on explicit quotation marks, attributed speech (`said`, `according`, `allegedly`) and leading `if` hypotheticals before category rules run. This is a conservative guard, not a general model of endorsement. Eight authored stress examples exercise it in `vectors/fixtures/semantic/attribution-stress-v0.test-only.json`. They are not independent holdout data. [CHOSEN]
+
 ## Six-summary reconciliation
 
 The names in the left column are the **proposed canonical names**, supplied as Artifact 7 §40 names in the review conversation. The implementation currently uses the right column. The proposed reconciliation is a rename without changing the first five meanings; verify against the original Artifact 7 before promotion. The sixth needs the semantic gate above and must remain false or unresolved when classification is uncertain. [Names RECONSTRUCTED from supplied summary; definitions and reconciliation CHOSEN]

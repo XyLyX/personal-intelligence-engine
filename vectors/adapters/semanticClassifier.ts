@@ -92,6 +92,18 @@ export function classifySupportedClause(segment_id: string, input: string): Clas
   let assertion_span: ClassificationEvidence["assertion_span"] = null;
   const cue_spans: { start: number; end: number; role: "NEGATION"; text: string }[] = [];
 
+  // Attribution and quotation change who asserts a clause. This narrow parser
+  // cannot establish endorsement, so it abstains before examining categories.
+  if (/["“”]/u.test(input) || words[0] === "if" ||
+    words.includes("allegedly") || words.includes("according") || words.includes("said")) {
+    return Object.freeze({ segment_id, input_text_hash: hash(input),
+      classifier_id: "loshu-v1-clause-parser-test-v1", classifier_config_hash,
+      category: "UNCERTAIN", semantic_reading: "UNRESOLVED" as const,
+      assertion_span: null, cue_spans: Object.freeze([]),
+      rationale: "Quoted, attributed, or hypothetical assertion has unresolved endorsement scope.",
+      confidence: null, runner_status: "EXECUTED" as const });
+  }
+
   if (modal >= 0 && governing >= 0 && governing < modal) {
     // Negation must govern the prediction verb, not merely occur anywhere in the sentence.
     const negation = words.findIndex((word, index) => index < governing &&
