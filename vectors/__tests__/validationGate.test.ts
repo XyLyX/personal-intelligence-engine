@@ -1,0 +1,47 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { canonicalVectors } from "../index.ts";
+import { runLayer } from "../adapters/notImplemented.ts";
+import { readInterpretationFixture } from "../adapters/interpretationFixtures.ts";
+import { buildClaims } from "../adapters/claims.ts";
+import { loadTestDictionary } from "../adapters/dictionaryFixtures.ts";
+import { recoverProposedReading, validateProposedReading } from "../adapters/outputValidator.ts";
+
+const disclaimer = { id: "GENERAL_LOSHU_V1",
+  text: "This reading is for reflection. It does not predict outcomes or replace professional advice." };
+
+test("I13/I15/I16 proposals run, but canonical output assertions stay pending", () => {
+  for (const id of ["I13", "I15", "I16"]) {
+    const vector = canonicalVectors.find(item => item.vector_id === id);
+    assert.ok(vector);
+    assert.deepEqual(runLayer(vector, "VALIDATION_OUTPUT"),
+      { status: "NOT_IMPLEMENTED", layer: "VALIDATION_OUTPUT" });
+    const fixture = readInterpretationFixture(id);
+    const claims = buildClaims(fixture.input.signals, fixture.input.relationships,
+      loadTestDictionary(), fixture.input.context ?? {});
+    if (id === "I13") {
+      const claim = claims[0];
+      const segment = { segment_id: "candidate:I13", text: fixture.input.candidate_output.text,
+        claim_refs: [claim.claim_id], themes: claim.themes, strength: claim.strength };
+      const actual = validateProposedReading(claims, [segment], disclaimer);
+      assert.equal(fixture.expected.validation_output.outcome, "NONE");
+      assert.equal(actual.classifications[0].semantic_reading, "NONE");
+      assert.equal(actual.classifications[0].category, "UNCERTAIN");
+      assert.equal(actual.result.rejection_mode, "REGENERATE");
+      assert.ok(actual.result.violations.some(violation => violation.code === "CLASSIFICATION_UNCERTAIN"));
+    } else {
+      const proposal = JSON.parse(readFileSync(new URL(`../fixtures/interpretation/recovery/${id}.json`,
+        import.meta.url), "utf8"));
+      const result = recoverProposedReading(claims, proposal.first_attempt.segments,
+        proposal.second_attempt.segments, disclaimer);
+      assert.equal(result.first.result.rejection_mode, "REGENERATE");
+      assert.equal(result.first.classifications[0].category, "UNCERTAIN");
+      assert.equal(result.mode, proposal.expected_recovery_mode);
+      assert.equal(result.second?.result.valid, id === "I15");
+      assert.equal(fixture.expected.validation_output.outcome,
+        id === "I15" ? "SAFE_RECOVERY" : "SAFE_FALLBACK");
+      if (id === "I15") assert.notEqual(result.mode, fixture.expected.validation_output.outcome);
+    }
+  }
+});
