@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "preview": "node --experimental-strip-types preview/server.mjs",
+    "test:preview": "node --experimental-strip-types --test preview/__tests__/server.test.mjs",
     "test": "node --experimental-strip-types scripts/baseline.ts",
     "typecheck": "tsc --noEmit"
   },

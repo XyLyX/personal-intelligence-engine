@@ -32,6 +32,9 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
+      - name: Exercise private preview API
+        run: npm run test:preview
+
       - name: Retain baseline report
         if: always()
         uses: actions/upload-artifact@v4

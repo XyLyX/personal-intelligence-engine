@@ -12,7 +12,7 @@ const assets = new Map([
   ["/styles.css", ["./styles.css", "text/css; charset=utf-8"]],
 ]);
 const port = Number(process.env.PREVIEW_PORT ?? 4173);
-if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("Invalid PREVIEW_PORT");
+if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error("Invalid PREVIEW_PORT");
 
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
@@ -84,5 +84,5 @@ const server = createServer(async (req, res) => {
   }
 });
 server.listen(port, "127.0.0.1", () => {
-  process.stdout.write(`Private preview: http://127.0.0.1:${port}\n`);
+  process.stdout.write(`Private preview: http://127.0.0.1:${server.address().port}\n`);
 });

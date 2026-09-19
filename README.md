@@ -55,6 +55,10 @@ the same calculated evidence. This preview has no free-text Ask capability.
 For other birthdates the app shows calculations only. The server listens only
 on localhost.
 
+Run `npm run test:preview` to exercise the preview API independently of the
+canonical vector suite. CI runs both test commands and the TypeScript check.
+The current launch gates are recorded in `docs/product-readiness.md`.
+
 The preview also has a factual People comparison of two DOB grids in Partner,
 Family, Friend, or Work context, without compatibility scoring or verdicts.
 Saved Decisions are explicit browser-local notes with their calculation context;
