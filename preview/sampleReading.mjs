@@ -93,9 +93,31 @@ export function sampleReading({ dob, core, grid, cycles }) {
         ["PERSONAL_YEAR", "PERSONAL_MONTH", "PERSONAL_DAY"].includes(signal.source))),
     },
   ];
+  const structureSignals = signals.filter(signal => signal.themes.includes("STRUCTURE")
+    && signal.state !== "UNDERREPRESENTED" && signal.layer === "FOUNDATION");
+  const questions = [
+    {
+      id: "structure", question: "Why does structure appear in my reading?",
+      answer: `The proposed dictionary links grid digit 4 to structure, and 4 occurs ${grid.frequencies[4]} times in your birthdate. Conductor ${values.CONDUCTOR} ${structureSignals.some(signal => signal.source === "CONDUCTOR") ? "also carries that theme" : "is a separate number with its own proposed themes"}. The grid and Conductor are separate calculations; this describes the evidence behind a theme, not a fixed trait.`,
+      claim_refs: thematicRefsFor(structureSignals), evidence: evidenceFor(structureSignals),
+    },
+    {
+      id: "cycles", question: "What changes when I choose another reading date?",
+      answer: `Your birth grid, Driver ${values.DRIVER}, and Conductor ${values.CONDUCTOR} stay fixed. For ${cycles.reading_date}, the calculated personal year is ${values.PERSONAL_YEAR}, month is ${values.PERSONAL_MONTH}, and day is ${values.PERSONAL_DAY}. Changing the reading date can change these three cycle values and the proposed themes associated with them. It does not change your birthdate or predict events.`,
+      claim_refs: thematicRefsFor(signals.filter(signal => signal.layer !== "FOUNDATION")),
+      evidence: evidenceFor(signals.filter(signal => signal.layer !== "FOUNDATION")),
+    },
+    {
+      id: "missing", question: "Do missing digits mean something is wrong with me?",
+      answer: `${grid.missing.length ? `Digits ${grid.missing.join(", ")} do not appear in your birth grid.` : "No digits from 1 to 9 are missing from your birth grid."} A missing grid digit is a frequency observation, not a defect or a measure of ability. Your Driver ${values.DRIVER} ${grid.missing.includes(values.DRIVER) ? "is one example of a number that appears separately even though it is absent from the birth grid" : "is calculated separately from the grid"}.`,
+      claim_refs: [], evidence: evidenceFor(signals.filter(signal => signal.source === "GRID"
+        && grid.missing.includes(signal.digit))),
+    },
+  ];
   return {
     status: "EDITORIAL_SAMPLE_TEST_ONLY", dob, reading_date: cycles.reading_date,
     dictionary_version: dictionary.manifest.dictionary_version, dictionary_hash: dictionary.content_hash,
-    cards, narrative_segments: segments.filter(segment => cards.some(card => card.claim_refs.includes(segment.claim_refs[0]))),
+    cards, questions, narrative_segments: segments.filter(segment => [...cards, ...questions].some(card =>
+      card.claim_refs.includes(segment.claim_refs[0]))),
   };
 }

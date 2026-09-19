@@ -50,5 +50,7 @@ using the existing engine. For the sample birthdate only, an editorial reading
 shows four example cards with expandable calculation and trace evidence. Those
 cards use a proposed, `TEST_ONLY` dictionary and authored copy; they are not
 calibrated output-validator decisions or approved personal interpretations.
+Three fixed Ask questions are also demonstrated with responses generated from
+the same calculated evidence. This preview has no free-text Ask capability.
 For other birthdates the app shows calculations only. The server listens only
 on localhost.

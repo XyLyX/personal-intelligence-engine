@@ -48,9 +48,12 @@ function render(data) {
 
 function renderSample(sample) {
   $("sample-reading").hidden = !sample;
+  $("ask-sample").hidden = !sample;
   $("other-dob").hidden = Boolean(sample);
   const container = $("sample-cards");
   container.replaceChildren();
+  $("ask-options").replaceChildren();
+  $("ask-answer").replaceChildren();
   if (!sample) return;
   for (const card of sample.cards) {
     const article = document.createElement("article");
@@ -62,33 +65,59 @@ function renderSample(sample) {
     title.textContent = card.title;
     const paragraph = document.createElement("p");
     paragraph.textContent = card.text;
-    const details = document.createElement("details");
-    details.className = "sample-evidence";
-    const summary = document.createElement("summary");
-    summary.textContent = "Why am I seeing this?";
-    const explanation = document.createElement("div");
-    explanation.className = "evidence-content";
-    const intro = document.createElement("p");
-    intro.textContent = card.claim_refs.length
-      ? `Proposed claim: ${card.claim_refs.join(", ")}${card.relationship_ref ? ` · ${card.relationship_ref}` : ""}`
-      : "This is a direct observation of the birth grid, with no interpretive claim.";
-    explanation.append(intro);
-    const list = document.createElement("ul");
-    for (const item of card.evidence) {
-      const row = document.createElement("li");
-      row.textContent = `${item.source}: ${item.digit}${item.frequency === null ? "" : ` (${item.frequency} in birthdate)`} · ${item.layer}${item.frequency === 0 ? " · absent, not a negative judgment" : ` · proposed themes: ${item.themes.join(", ").toLowerCase()}`} · ${item.trace_ref}`;
-      list.append(row);
-    }
-    explanation.append(list);
-    if (card.line_states) {
-      const lineStates = document.createElement("p");
-      lineStates.textContent = `Grid lines: ${Object.entries(card.line_states).map(([line, state]) => `${line.replace("row_", "").replace("col_", "").replace("diag_", "")} ${state.toLowerCase().replace("_", " ")}`).join(" · ")}`;
-      explanation.append(lineStates);
-    }
-    details.append(summary, explanation);
-    article.append(label, title, paragraph, details);
+    article.append(label, title, paragraph, evidenceDetails(card));
     container.append(article);
   }
+  for (const [index, question] of sample.questions.entries()) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = question.question;
+    button.className = "ask-option";
+    button.setAttribute("aria-pressed", String(index === 0));
+    button.addEventListener("click", () => selectQuestion(question, button));
+    $("ask-options").append(button);
+  }
+  selectQuestion(sample.questions[0], $("ask-options").firstChild);
+}
+
+function evidenceDetails(item) {
+  const details = document.createElement("details");
+  details.className = "sample-evidence";
+  const summary = document.createElement("summary");
+  summary.textContent = "Why am I seeing this?";
+  const explanation = document.createElement("div");
+  explanation.className = "evidence-content";
+  const intro = document.createElement("p");
+  intro.textContent = item.claim_refs.length
+    ? `Proposed claims: ${item.claim_refs.join(", ")}${item.relationship_ref ? ` · ${item.relationship_ref}` : ""}`
+    : "This is a direct observation of the birth grid, with no interpretive claim.";
+  explanation.append(intro);
+  const list = document.createElement("ul");
+  for (const evidence of item.evidence) {
+    const row = document.createElement("li");
+    row.textContent = `${evidence.source}: ${evidence.digit}${evidence.frequency === null ? "" : ` (${evidence.frequency} in birthdate)`} · ${evidence.layer}${evidence.frequency === 0 ? " · absent, not a negative judgment" : ` · proposed themes: ${evidence.themes.join(", ").toLowerCase()}`} · ${evidence.trace_ref}`;
+    list.append(row);
+  }
+  explanation.append(list);
+  if (item.line_states) {
+    const lineStates = document.createElement("p");
+    lineStates.textContent = `Grid lines: ${Object.entries(item.line_states).map(([line, state]) => `${line.replace("row_", "").replace("col_", "").replace("diag_", "")} ${state.toLowerCase().replace("_", " ")}`).join(" · ")}`;
+    explanation.append(lineStates);
+  }
+  details.append(summary, explanation);
+  return details;
+}
+
+function selectQuestion(question, selected) {
+  for (const button of $("ask-options").children) button.setAttribute("aria-pressed", String(button === selected));
+  const title = document.createElement("h3");
+  title.textContent = question.question;
+  const answer = document.createElement("p");
+  answer.textContent = question.answer;
+  const label = document.createElement("span");
+  label.className = "eyebrow";
+  label.textContent = "EVIDENCE-BOUND SAMPLE ANSWER";
+  $("ask-answer").replaceChildren(label, title, answer, evidenceDetails(question));
 }
 
 async function loadReading() {
