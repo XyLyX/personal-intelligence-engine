@@ -1,3 +1,5 @@
+import { renderDeterministic, DISCLAIMER } from "./narration.ts";
+import { validateProposal, type ProposalResult } from "./structuredValidation.ts";
 import { buildClaims } from "./claims.ts";
 import type { CanonicalVector, VectorLayer } from "../types.ts";
 import { validateInput, type ValidationValue } from "./validation.ts";
@@ -12,6 +14,8 @@ import { countFrequencyTrace, deriveGridSignal, deriveValueSignal, relationshipG
 import { detectRelationships, THEMES, type RelationshipSignal, type Theme } from "./relationships.ts";
 export type AdapterResult =
   | { status: "NOT_IMPLEMENTED"; layer: VectorLayer }
+  | { status: "PASS"; layer: "NARRATION"; value: { segment_count: number; disclaimer_present: boolean } }
+  | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { outcome: ProposalResult["outcome"] } }
   | { status: "PASS"; layer: "CLAIMS"; value: { claim_ids: readonly string[] } }
   | { status: "PASS"; layer: "VALIDATION"; value: ValidationValue }
   | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { readonly outcome: "load" | "reject" | "same_hash" | "immutable" | "blocked" } }
@@ -76,7 +80,7 @@ export function canonicalSignals(vector: CanonicalVector): readonly SignalEviden
   ];
 }
 export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterResult {
-  if (layer === "CLAIMS" && vector.family === "INTERPRETATION_CONTRACT" &&
+  if ((layer === "CLAIMS" || layer === "NARRATION" || layer === "VALIDATION_OUTPUT") && vector.family === "INTERPRETATION_CONTRACT" &&
       ["I01","I02","I03","I04"].includes(vector.vector_id)) {
     const digit = vector.input.digit as number;
     const frequency = vector.input.frequency as number;
@@ -84,7 +88,12 @@ export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterRe
     const signal = deriveGridSignal(digit, frequency, dictionary,
       countFrequencyTrace({ [digit]: frequency }, `trace:fixture:${vector.vector_id}`));
     const claims = buildClaims([signal], [], dictionary);
-    return { status: "PASS", layer, value: { claim_ids: claims.map(c => c.claim_id) } };
+    if (layer === "CLAIMS") return { status: "PASS", layer, value: { claim_ids: claims.map(c => c.claim_id) } };
+    if (layer === "NARRATION") {
+      const narrative = renderDeterministic(claims);
+      return { status: "PASS", layer, value: { segment_count: narrative.segments.length, disclaimer_present: narrative.disclaimer === DISCLAIMER } };
+    }
+    return { status: "PASS", layer, value: { outcome: validateProposal(claims, vector.input.proposal).outcome } };
   }
   if (layer === "RELATIONSHIPS" && vector.vector_id === "C01") {
     const result = detectRelationships(canonicalSignals(vector));
