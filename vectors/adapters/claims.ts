@@ -1,5 +1,5 @@
 import type { LoadedDictionary } from "./dictionaryLoader.ts";
-import type { SignalEvidence } from "./signals.ts";
+import { deriveGridSignal, deriveValueSignal, type SignalEvidence, type CountFrequencyTrace, type ValueCalculationTrace } from "./signals.ts";
 import type { SignalRelationship, Theme } from "./relationships.ts";
 import { THEMES, detectRelationships } from "./relationships.ts";
 
@@ -35,6 +35,13 @@ export function buildClaims(signals: readonly SignalEvidence[], relationships: r
   for (const signal of signals) {
     if (signal.dictionary_version !== version || signal.content_hash !== hash || !signal.trace_ref || !signal.rule_id)
       throw new RangeError("Signal evidence differs from loaded dictionary");
+    const reconstructed = signal.source === "GRID"
+      ? deriveGridSignal(signal.digit!, signal.frequency!, dictionary, signal.parent_trace as CountFrequencyTrace)
+      : deriveValueSignal(signal.source, signal.value!, dictionary, signal.parent_trace as ValueCalculationTrace);
+    if (signal.layer !== reconstructed.layer || signal.state !== reconstructed.state ||
+        signal.excess_review !== reconstructed.excess_review || signal.rule_id !== reconstructed.rule_id ||
+        signal.trace_ref !== reconstructed.trace_ref || JSON.stringify(signal.derive_trace) !== JSON.stringify(reconstructed.derive_trace))
+      throw new RangeError("Signal trace or representation mismatch");
     const number = signal.source === "GRID" ? signal.digit : signal.value;
     const entry = (dictionary.interpretations.numbers as readonly { number: number; themes: readonly string[] }[])
       .find(item => item.number === number);
