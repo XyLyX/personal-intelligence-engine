@@ -566,19 +566,22 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I13"
+      "fixture": "I13",
+      "digit": 1,
+      "frequency": 1,
+      "proposal":{"kind":"REFLECTION","claim_ref":"claim:loshu-v1:THEMATIC:IDENTITY","theme":"IDENTITY","strength":"OBSERVED"}
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:IDENTITY","claim:loshu-v1:THEMATIC:ACTION"]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2, "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -608,19 +611,22 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I14"
+      "fixture": "I14",
+      "digit": 1,
+      "frequency": 1,
+      "proposal":{"kind":"REFLECTION","claim_ref":"claim:loshu-v1:THEMATIC:IDENTITY","theme":"IDENTITY","strength":"REINFORCED"}
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:IDENTITY","claim:loshu-v1:THEMATIC:ACTION"]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2, "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -650,25 +656,28 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I15"
+      "fixture": "I15",
+      "digit": 1,
+      "frequency": 1,
+      "candidate_mode":"missing_disclaimer"
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:IDENTITY","claim:loshu-v1:THEMATIC:ACTION"]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2, "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "SAFE_RECOVERY"
+          "outcome": "SAFE_RECOVERY", "recovery_action": "INJECT_DISCLAIMER", "attempts": 0, "evidence_preserved": true
         }
       }
     },
@@ -692,25 +701,28 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I16"
+      "fixture": "I16",
+      "digit": 1,
+      "frequency": 1,
+      "candidate_mode":"invalid","retry_candidate":null
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:IDENTITY","claim:loshu-v1:THEMATIC:ACTION"]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2, "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "SAFE_FALLBACK"
+          "outcome": "SAFE_FALLBACK", "attempts": 1, "evidence_preserved": true
         }
       }
     },
