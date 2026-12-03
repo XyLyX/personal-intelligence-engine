@@ -122,3 +122,8 @@ const fixtureAudit = spawnSync(process.execPath, ["--experimental-strip-types", 
 process.stdout.write(fixtureAudit.stdout ?? "");
 process.stderr.write(fixtureAudit.stderr ?? "");
 if (fixtureAudit.error || fixtureAudit.status !== 0) process.exitCode = 1;
+
+const prototypeSmoke = spawnSync(process.execPath, ["prototype/smoke.mjs"], { encoding: "utf8", timeout: 20000 });
+process.stdout.write(prototypeSmoke.stdout ?? "");
+process.stderr.write(prototypeSmoke.stderr ?? "");
+if (prototypeSmoke.error || prototypeSmoke.status !== 0) process.exitCode = 1;
