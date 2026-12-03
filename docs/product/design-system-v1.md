@@ -1,0 +1,7 @@
+# Design system v1 — supplied direction, pending final visual approval
+
+Warm paper #FAF7F2; charcoal #1F1B16; deep teal #2F5D62; ochre #C98A3E; grey #6B7280. Teal primary buttons with white text; ochre selection and missing-cell outlines. Three grid visual states, exact counts and all four engine representation states retained. Missing is not deficiency; repeated is not superiority. No unreviewed plane interpretations.
+
+Question-first homepage: minimal wordmark/header, six concern cards (three columns desktop, one mobile), DOB entry after selection, grid hero on result, collapsed calculation transparency, evidence-linked interpretation. Proposed typography Fraunces headings and Inter body, 16–18px body, 1.6 line height. Square grid cells, minimum 24px digits, reduced-motion-aware staggered reveal. Native accessible date entry, no horizontal scrolling. Mobile sticky premium CTA only after commercial release gate; ₹99 experiment, not live checkout. Sign-in only when functional. No default dark mode, zodiac stock imagery or purple gradients. Verify WCAG AA, keyboard access, reduced motion, mobile daylight legibility and Hindi-ready layout before approval.
+
+Prototype remains TEST_ONLY. This record does not authorize deployment, payment activation or methodology changes. Proposed implementation choices: teal CTA, defer sign-in and paid CTA, omit plane labels pending provenance, use explicit text alongside colour states.
