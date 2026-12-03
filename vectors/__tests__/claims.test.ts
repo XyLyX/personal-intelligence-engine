@@ -222,7 +222,7 @@ test("I08 derived: planetary overlay cannot be relabelled classical Lo Shu", () 
 test("claim boundary rejects duplicated themes and forged signal traces", () => {
   const dictionary = loadTestDictionary();
   const signals = canonicalSignals(baseline);
-  const signal = signals[0];
+  const signal = signals.find(s => s.source === "GRID")!;
   assert.throws(() => buildClaims([{ ...signal, themes: [signal.themes[0], signal.themes[0]] }], [], dictionary), RangeError);
   assert.throws(() => buildClaims([{ ...signal, trace_ref: "forged" }], [], dictionary), RangeError);
   assert.throws(() => buildClaims([{ ...signal, layer: "LONG_CYCLE" }], [], dictionary), RangeError);
