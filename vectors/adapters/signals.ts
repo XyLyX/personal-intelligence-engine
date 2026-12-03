@@ -25,6 +25,7 @@ export interface DeriveSignalTrace {
   readonly content_hash: string;
 }
 export interface SignalEvidence {
+  readonly signal_id: string;
   readonly source: "GRID" | ValueSource;
   readonly layer: SignalLayer;
   readonly themes: readonly string[];
@@ -79,7 +80,7 @@ export function deriveGridSignal(
       parent_trace.frequencies[digit] !== frequency) throw new RangeError("COUNT_FREQUENCY trace mismatch");
   const themes = themesFor(digit, dictionary);
   const rule_id = "loshu-v1:GRID_FREQUENCY";
-  return Object.freeze({ source: "GRID", layer: "FOUNDATION", digit, frequency, themes,
+  return Object.freeze({ signal_id: JSON.stringify(["loshu-v1", parent_trace.trace_id, "GRID", digit]), source: "GRID", layer: "FOUNDATION", digit, frequency, themes,
     ...representationState(frequency), rule_id, trace_ref: parent_trace.trace_id, parent_trace,
     ...identity(dictionary), derive_trace: Object.freeze({ operation: "DERIVE_SIGNAL",
       rule_id, parent_trace_ids: Object.freeze([parent_trace.trace_id]) as readonly [string], ...identity(dictionary) }) });
@@ -93,7 +94,7 @@ export function deriveValueSignal(
   if (!layer) throw new RangeError("Invalid value signal source");
   const themes = themesFor(value, dictionary);
   const rule_id = `loshu-v1:${source}`;
-  return Object.freeze({ source, layer, value, themes, rule_id, trace_ref: parent_trace.trace_id,
+  return Object.freeze({ signal_id: JSON.stringify(["loshu-v1", parent_trace.trace_id, source, value]), source, layer, value, themes, rule_id, trace_ref: parent_trace.trace_id,
     parent_trace, ...identity(dictionary), derive_trace: Object.freeze({ operation: "DERIVE_SIGNAL",
       rule_id, parent_trace_ids: Object.freeze([parent_trace.trace_id]) as readonly [string], ...identity(dictionary) }) });
 }
