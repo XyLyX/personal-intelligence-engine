@@ -102,7 +102,7 @@ export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterRe
       evidence_unchanged: normalized.every(n => n === normalized[0]) && evidence === JSON.stringify({signals, relationships}) } };
   }
   if ((layer === "CLAIMS" || layer === "NARRATION" || layer === "VALIDATION_OUTPUT") && vector.family === "INTERPRETATION_CONTRACT" &&
-      ["I01","I02","I03","I04","I06","I07","I08"].includes(vector.vector_id)) {
+      ["I01","I02","I03","I04","I06","I07","I08","I09","I10","I11","I12"].includes(vector.vector_id)) {
     const digit = vector.input.digit as number;
     const frequency = vector.input.frequency as number;
     const dictionary = loadTestDictionary();
