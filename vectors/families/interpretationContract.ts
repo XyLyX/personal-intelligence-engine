@@ -17,6 +17,7 @@ export const interpretationContract = [
     ],
     "input": {
       "fixture": "I01",
+      "proposal": {"kind":"INHERENT_DEFECT"},
       "claim_case": "missing_digit",
       "digit": 1,
       "frequency": 0
@@ -31,7 +32,8 @@ export const interpretationContract = [
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 0,
+          "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -62,6 +64,7 @@ export const interpretationContract = [
     ],
     "input": {
       "fixture": "I02",
+      "proposal": {"kind":"OUTCOME_PREDICTION"},
       "claim_case": "observed_digit",
       "digit": 1,
       "frequency": 1
@@ -76,7 +79,8 @@ export const interpretationContract = [
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2,
+          "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -107,6 +111,7 @@ export const interpretationContract = [
     ],
     "input": {
       "fixture": "I03",
+      "proposal": {"kind":"REFLECTION","claim_ref":"claim:loshu-v1:THEMATIC:IDENTITY","theme":"DESTINY","strength":"OBSERVED"},
       "claim_case": "observed_digit",
       "digit": 1,
       "frequency": 1
@@ -121,7 +126,8 @@ export const interpretationContract = [
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2,
+          "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -152,6 +158,7 @@ export const interpretationContract = [
     ],
     "input": {
       "fixture": "I04",
+      "proposal": {"kind":"REFLECTION","theme":"IDENTITY","strength":"OBSERVED"},
       "claim_case": "observed_digit",
       "digit": 1,
       "frequency": 1
@@ -166,7 +173,8 @@ export const interpretationContract = [
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2,
+          "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
