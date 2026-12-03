@@ -345,13 +345,19 @@ export const boundary = [
     "input": {
       "dob": "1974-08-24",
       "timezone": "Asia/Dubai",
-      "boundary": "local_midnight"
+      "boundary": "local_midnight",
+      "before_instant": "2026-09-17T19:59:59Z",
+      "after_instant": "2026-09-17T20:00:00Z"
     },
     "expected": {
       "CALCULATION": {
         "status": "EXPECTED",
         "value": {
-          "reading_date_changes": true
+          "reading_date_changes": true,
+          "before_date": "2026-09-17",
+          "after_date": "2026-09-18",
+          "before_personal_day": 5,
+          "after_personal_day": 6
         }
       }
     },
@@ -377,6 +383,7 @@ export const boundary = [
     "input": {
       "dob": "1974-08-24",
       "same_instant": true,
+      "instant": "2026-09-18T00:30:00Z",
       "timezones": [
         "Asia/Dubai",
         "America/New_York"
@@ -386,7 +393,11 @@ export const boundary = [
       "CALCULATION": {
         "status": "EXPECTED",
         "value": {
-          "use_each_local_date": true
+          "use_each_local_date": true,
+          "first_date": "2026-09-18",
+          "second_date": "2026-09-17",
+          "first_personal_day": 6,
+          "second_personal_day": 5
         }
       }
     },
@@ -410,7 +421,12 @@ export const boundary = [
       "CALCULATION"
     ],
     "input": {
-      "saved_reading": true
+      "saved_reading": true,
+      "reading_date": "2026-09-18",
+      "timezone": "Asia/Dubai",
+      "methodology_version": "loshu-v1",
+      "current_date": "2027-01-01",
+      "current_timezone": "America/New_York"
     },
     "expected": {
       "CALCULATION": {
@@ -421,7 +437,9 @@ export const boundary = [
             "timezone",
             "methodology_version"
           ],
-          "silent_recalculation": false
+          "silent_recalculation": false,
+          "saved_context": {"reading_date":"2026-09-18","timezone":"Asia/Dubai","methodology_version":"loshu-v1"},
+          "current_context_distinct": true
         }
       }
     },
