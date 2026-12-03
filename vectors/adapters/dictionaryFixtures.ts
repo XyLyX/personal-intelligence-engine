@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { parseDictionaryStream, loadDictionary, semanticHash, type LoadedDictionary } from "./dictionaryLoader.ts";
 
+import { testDictionaryStream } from "./testDictionaryData.ts";
 const expectedVersion = "interpretation-dictionary-v1.0.0-test";
 /** Only the canonical fixture adapter may opt into test-only dictionary data. */
 export function loadTestDictionary(): LoadedDictionary {
-  const stream = readFileSync(new URL("../fixtures/dictionary/D01.yaml", import.meta.url), "utf8");
+  const stream = testDictionaryStream;
   const [manifest, interpretations, sources] = parseDictionaryStream(stream);
   const result = loadDictionary(manifest, interpretations, sources,
     { expectedVersion, engineVersion: "loshu-v1", allowTestOnly: true });
