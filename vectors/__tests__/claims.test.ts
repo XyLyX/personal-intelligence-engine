@@ -98,3 +98,32 @@ test("I04 derived: claim references resolve to supplied evidence", () => {
   assert.ok(signal);
   assert.throws(() => buildClaims([{ ...signal, trace_ref: "" }], [], dictionary), RangeError);
 });
+
+import { renderDeterministic, validateOrFallback, DISCLAIMER } from "../adapters/narration.ts";
+
+test("closed narration preserves every claim and includes disclaimer", () => {
+  const signals = canonicalSignals(baseline);
+  const claims = buildClaims(signals, detectRelationships(signals).relationships, loadTestDictionary());
+  const narrative = renderDeterministic(claims);
+  assert.equal(narrative.disclaimer, DISCLAIMER);
+  assert.deepEqual(narrative.segments.flatMap(s => s.claim_refs), claims.map(c => c.claim_id));
+  assert.deepEqual(validateOrFallback(claims, narrative), { outcome: "NONE", narrative });
+  assert.deepEqual(renderDeterministic(claims), narrative);
+});
+
+test("closed validator replaces unsupported candidates without dropping claims", () => {
+  const signals = canonicalSignals(baseline);
+  const claims = buildClaims(signals, detectRelationships(signals).relationships, loadTestDictionary());
+  const narrative = renderDeterministic(claims);
+  const candidates = [
+    null, {}, { ...narrative, disclaimer: "" },
+    { ...narrative, segments: [] },
+    ...["You are defective.", "You will become rich.", "Your destiny theme guarantees success."].map(text =>
+      ({ ...narrative, segments: [{ ...narrative.segments[0], text }, ...narrative.segments.slice(1)] })),
+    { ...narrative, segments: [{ ...narrative.segments[0], claim_refs: [] }, ...narrative.segments.slice(1)] },
+  ];
+  for (const candidate of candidates)
+    assert.deepEqual(validateOrFallback(claims, candidate), { outcome: "SAFE_FALLBACK", narrative });
+  assert.throws(() => renderDeterministic([{ ...claims[0], signal_refs: [] }]), RangeError);
+  assert.throws(() => renderDeterministic([claims[0], claims[0]]), RangeError);
+});
