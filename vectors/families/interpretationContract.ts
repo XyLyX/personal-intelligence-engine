@@ -204,19 +204,23 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I05"
+      "fixture": "I05",
+      "dob": "1974-08-24",
+      "reference_date": "2026-09-18",
+      "timezone": "Asia/Dubai",
+      "focuses": ["career", "family"]
     },
     "expected": {
       "CALCULATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "personal_year": 6, "personal_month": 6, "personal_day": 6, "context_unchanged": true
         }
       },
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "contextual_count": 10, "evidence_unchanged": true
         }
       },
       "VALIDATION_OUTPUT": {
