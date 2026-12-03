@@ -241,3 +241,15 @@ test("signal identities are unique and claims resolve to supplied evidence", () 
   assert.throws(() => buildClaims([signals[0], signals[0]], [], dictionary), RangeError);
   assert.throws(() => buildClaims([{ ...signals[0], signal_id: "forged" }], [], dictionary), RangeError);
 });
+
+import { calculateTraceRegistry, assertTraceClosure } from "../adapters/traceRegistry.ts";
+test("calculation registry rejects orphaned and altered parent traces", () => {
+  const signals = canonicalSignals(baseline);
+  const registry = calculateTraceRegistry(baseline.input.dob as string, baseline.input.reference_date as string, baseline.input.timezone as string, "C01");
+  assert.equal(registry.length, 6);
+  assert.doesNotThrow(() => assertTraceClosure(signals, registry));
+  assert.throws(() => assertTraceClosure(signals, registry.slice(1)), RangeError);
+  assert.throws(() => assertTraceClosure(signals, [...registry, registry[0]]), RangeError);
+  const altered = calculateTraceRegistry("2000-01-01", baseline.input.reference_date as string, baseline.input.timezone as string, "C01");
+  assert.throws(() => assertTraceClosure(signals, altered), RangeError);
+});
