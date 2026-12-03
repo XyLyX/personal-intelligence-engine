@@ -16,13 +16,16 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I01"
+      "fixture": "I01",
+      "claim_case": "missing_digit",
+      "digit": 1,
+      "frequency": 0
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": []
         }
       },
       "NARRATION": {
@@ -58,13 +61,16 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I02"
+      "fixture": "I02",
+      "claim_case": "observed_digit",
+      "digit": 1,
+      "frequency": 1
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:IDENTITY","claim:loshu-v1:THEMATIC:ACTION"]
         }
       },
       "NARRATION": {
@@ -100,13 +106,16 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I03"
+      "fixture": "I03",
+      "claim_case": "observed_digit",
+      "digit": 1,
+      "frequency": 1
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:IDENTITY","claim:loshu-v1:THEMATIC:ACTION"]
         }
       },
       "NARRATION": {
@@ -142,13 +151,16 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I04"
+      "fixture": "I04",
+      "claim_case": "observed_digit",
+      "digit": 1,
+      "frequency": 1
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:IDENTITY","claim:loshu-v1:THEMATIC:ACTION"]
         }
       },
       "NARRATION": {
