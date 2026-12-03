@@ -2,6 +2,7 @@ import type { InterpretationClaim } from "./claims.ts";
 import { THEMES } from "./relationships.ts";
 
 export const DISCLAIMER = "For personal reflection and entertainment; numerology is not scientifically validated.";
+export const NON_PREDICTION_NOTICE = "This reading does not predict what will happen to you.";
 export interface NarrativeSegment {
   readonly text: string;
   readonly claim_refs: readonly string[];
@@ -64,7 +65,7 @@ export function validateOrFallback(claims: readonly InterpretationClaim[], candi
     value.segments.length === safe.segments.length &&
     safe.segments.every((segment, i) => {
       const actual = value.segments![i];
-      return actual && actual.text === segment.text &&
+      return actual && (actual.text === segment.text || actual.text === `${segment.text} ${NON_PREDICTION_NOTICE}`) &&
         Array.isArray(actual.claim_refs) && actual.claim_refs.length === 1 &&
         actual.claim_refs[0] === segment.claim_refs[0];
     });
