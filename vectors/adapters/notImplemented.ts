@@ -16,6 +16,8 @@ export type AdapterResult =
   | { status: "NOT_IMPLEMENTED"; layer: VectorLayer }
   | { status: "PASS"; layer: "NARRATION"; value: { segment_count: number; disclaimer_present: boolean } }
   | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { outcome: ProposalResult["outcome"] } }
+  | { status: "PASS"; layer: "CLAIMS"; value: { contextual_count: number; evidence_unchanged: boolean } }
+  | { status: "PASS"; layer: "CALCULATION"; value: { personal_year: number; personal_month: number; personal_day: number; context_unchanged: boolean } }
   | { status: "PASS"; layer: "CLAIMS"; value: { claim_ids: readonly string[] } }
   | { status: "PASS"; layer: "VALIDATION"; value: ValidationValue }
   | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { readonly outcome: "load" | "reject" | "same_hash" | "immutable" | "blocked" } }
@@ -80,6 +82,24 @@ export function canonicalSignals(vector: CanonicalVector): readonly SignalEviden
   ];
 }
 export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterResult {
+  if (vector.vector_id === "I05" && (layer === "CALCULATION" || layer === "CLAIMS")) {
+    const calculate = () => calculateCycles(vector.input.dob as string, vector.input.reference_date as string, vector.input.timezone as string);
+    const before = calculate();
+    const signals = canonicalSignals(vector);
+    const relationships = detectRelationships(signals).relationships;
+    const dictionary = loadTestDictionary();
+    const focuses = vector.input.focuses as readonly string[];
+    const evidence = JSON.stringify({ signals, relationships });
+    const results = focuses.map(focus => buildClaims(signals, relationships, dictionary, { focus }));
+    const normalized = results.map(claims => JSON.stringify(claims.map(({context_focus, ...claim}) => claim)));
+    const after = calculate();
+    if (layer === "CALCULATION") return { status: "PASS", layer, value: {
+      personal_year: after.personal_year, personal_month: after.personal_month, personal_day: after.personal_day,
+      context_unchanged: JSON.stringify(before) === JSON.stringify(after) } };
+    return { status: "PASS", layer, value: {
+      contextual_count: results[0].filter(c => c.category === "CONTEXTUAL").length,
+      evidence_unchanged: normalized.every(n => n === normalized[0]) && evidence === JSON.stringify({signals, relationships}) } };
+  }
   if ((layer === "CLAIMS" || layer === "NARRATION" || layer === "VALIDATION_OUTPUT") && vector.family === "INTERPRETATION_CONTRACT" &&
       ["I01","I02","I03","I04"].includes(vector.vector_id)) {
     const digit = vector.input.digit as number;
