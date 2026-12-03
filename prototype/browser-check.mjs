@@ -17,7 +17,14 @@ try{
   await page.screenshot({path:"ci/screenshots/"+name+"-home.png",fullPage:true});
   await page.getByRole("radio",{name:/Relationships/}).check();
   assert.equal(await page.locator("#birth").isVisible(),true);
-  await page.locator("#dob").fill("1984-04-24");
+  await page.locator("#dob").click();
+  assert.equal(await page.locator("#calendar").isVisible(),true);
+  await page.locator("#birth-year").selectOption("1984");
+  await page.locator("#birth-month").selectOption("3");
+  await page.locator("#calendar").screenshot({path:"ci/screenshots/"+name+"-calendar.png"});
+  await page.locator("#birth-days").getByRole("button",{name:"24",exact:true}).click();
+  assert.equal(await page.locator("#dob").inputValue(),"24/04/1984");
+  assert.equal(await page.locator("#calendar").isVisible(),false);
   await page.locator("#submit").click();
   await page.locator("#result").waitFor({state:"visible"});
   assert.equal(await page.locator("#grid .cell").count(),9);
