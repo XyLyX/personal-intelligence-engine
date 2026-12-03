@@ -16,7 +16,13 @@ function audit(): Row[] {
       const id = vector.input.fixture;
       const path = vector.family === "DICTIONARY" && typeof id === "string"
         ? `vectors/fixtures/dictionary/${id}.yaml` : null;
-      if (!path || !existsSync(path)) {
+      if (vector.family === "INTERPRETATION_CONTRACT") {
+        const required = id === "I05" ? ["dob","reference_date","timezone","focuses","proposal"] :
+          id === "I15" || id === "I16" ? ["digit","frequency","candidate_mode"] : ["digit","frequency","proposal"];
+        if (!required.every(key => Object.hasOwn(vector.input, key)) || (id === "I16" && !Object.hasOwn(vector.input,"retry_candidate"))) {
+          input = "spec-only"; reasons.push("required inline interpretation payload absent");
+        }
+      } else if (!path || !existsSync(path)) {
         input = vector.family === "INTERPRETATION_CONTRACT" ? "spec-only" : "missing";
         reasons.push(path ? `referenced file absent: ${path}` : "fixture identifier has no executable payload");
       }
@@ -67,8 +73,8 @@ const table = ["# Fixture payload audit", "", "This audits executable fixture pa
   "| Vector | Family | Declared layers | Input fixture | Expected output | Payload state | Reason |",
   "| --- | --- | --- | --- | --- | --- | --- |",
   ...rows.map(row => `| ${row.vector_id} | ${row.family} | ${row.declared_layers.join(", ")} | ${row.input_fixture} | ${row.expected_output} | ${row.payload_state} | ${row.reason || "—"} |`),
-  "", "## Action", "", "B11–B13 and I01–I16 require a coordinated Tier 3 payload reconstruction and review.",
-  "The current 67/83 behavior count measures adapter assertions and does not certify fixture payload completeness.", ""];
+  "", "## Action", "", "B11–B13 and I01–I16 contain derived inline payloads; completeness does not certify original provenance or semantic adequacy.",
+  "Behavior verification is reported separately by the canonical baseline; specification review remains mandatory.", ""];
 mkdirSync("ci", { recursive: true });
 writeFileSync("ci/fixture-audit.json", JSON.stringify({ generated_at: new Date().toISOString(), total: rows.length,
   counts, by_family, rows }, null, 2) + "\n");
