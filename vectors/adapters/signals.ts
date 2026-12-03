@@ -8,47 +8,47 @@ export const SIGNAL_LAYER_BY_SOURCE: Readonly<Record<ValueSource, SignalLayer>> 
   PERSONAL_MONTH: "MEDIUM_CYCLE", PERSONAL_DAY: "IMMEDIATE_CYCLE",
 });
 export interface CountFrequencyTrace {
+  readonly rule_version: "loshu-v1";
   readonly trace_id: string;
   readonly operation: "COUNT_FREQUENCY";
   readonly frequencies: Readonly<Record<number, number>>;
 }
 export interface ValueCalculationTrace {
+  readonly rule_version: "loshu-v1";
   readonly trace_id: string;
   readonly operation: `CALCULATE_${ValueSource}`;
   readonly output: number;
 }
 export interface DeriveSignalTrace {
+  readonly rule_version: "loshu-v1";
   readonly operation: "DERIVE_SIGNAL";
   readonly rule_id: string;
   readonly parent_trace_ids: readonly [string];
   readonly dictionary_version: string;
   readonly content_hash: string;
 }
-export interface SignalEvidence {
+interface SignalBase {
   readonly signal_id: string;
-  readonly source: "GRID" | ValueSource;
   readonly layer: SignalLayer;
   readonly themes: readonly string[];
   readonly rule_id: string;
   readonly trace_ref: string;
   readonly dictionary_version: string;
   readonly content_hash: string;
-  readonly parent_trace: CountFrequencyTrace | ValueCalculationTrace;
   readonly derive_trace: DeriveSignalTrace;
-  readonly digit?: number;
-  readonly frequency?: number;
-  readonly state?: RepresentationState;
-  readonly excess_review?: boolean;
-  readonly value?: number;
 }
+export type SignalEvidence = SignalBase & (
+  | { readonly source: "GRID"; readonly digit: number; readonly frequency: number; readonly state: RepresentationState; readonly excess_review: boolean; readonly value?: never; readonly parent_trace: CountFrequencyTrace }
+  | { readonly source: ValueSource; readonly value: number; readonly digit?: never; readonly frequency?: never; readonly state?: never; readonly excess_review?: never; readonly parent_trace: ValueCalculationTrace }
+);
 
 export function countFrequencyTrace(frequencies: Readonly<Record<number, number>>, trace_id: string): CountFrequencyTrace {
   if (!trace_id) throw new RangeError("Missing COUNT_FREQUENCY trace ID");
-  return Object.freeze({ trace_id, operation: "COUNT_FREQUENCY", frequencies: Object.freeze({ ...frequencies }) });
+  return Object.freeze({ rule_version: "loshu-v1" as const, trace_id, operation: "COUNT_FREQUENCY", frequencies: Object.freeze({ ...frequencies }) });
 }
 export function valueCalculationTrace(source: ValueSource, output: number, trace_id: string): ValueCalculationTrace {
   if (!trace_id || !SIGNAL_LAYER_BY_SOURCE[source]) throw new RangeError("Invalid calculation trace");
-  return Object.freeze({ trace_id, operation: `CALCULATE_${source}` as const, output });
+  return Object.freeze({ rule_version: "loshu-v1" as const, trace_id, operation: `CALCULATE_${source}` as const, output });
 }
 
 export function representationState(frequency: number): { state: RepresentationState; excess_review: boolean } {
@@ -76,26 +76,26 @@ function identity(dictionary: LoadedDictionary) {
 export function deriveGridSignal(
   digit: number, frequency: number, dictionary: LoadedDictionary, parent_trace: CountFrequencyTrace,
 ): SignalEvidence {
-  if (parent_trace?.operation !== "COUNT_FREQUENCY" || !parent_trace.trace_id ||
+  if (parent_trace?.rule_version !== "loshu-v1" || parent_trace?.operation !== "COUNT_FREQUENCY" || !parent_trace.trace_id ||
       parent_trace.frequencies[digit] !== frequency) throw new RangeError("COUNT_FREQUENCY trace mismatch");
   const themes = themesFor(digit, dictionary);
   const rule_id = "loshu-v1:GRID_FREQUENCY";
   return Object.freeze({ signal_id: JSON.stringify(["loshu-v1", parent_trace.trace_id, "GRID", digit]), source: "GRID", layer: "FOUNDATION", digit, frequency, themes,
     ...representationState(frequency), rule_id, trace_ref: parent_trace.trace_id, parent_trace,
-    ...identity(dictionary), derive_trace: Object.freeze({ operation: "DERIVE_SIGNAL",
+    ...identity(dictionary), derive_trace: Object.freeze({ rule_version: "loshu-v1" as const, operation: "DERIVE_SIGNAL",
       rule_id, parent_trace_ids: Object.freeze([parent_trace.trace_id]) as readonly [string], ...identity(dictionary) }) });
 }
 export function deriveValueSignal(
   source: ValueSource, value: number, dictionary: LoadedDictionary, parent_trace: ValueCalculationTrace,
 ): SignalEvidence {
-  if (parent_trace?.operation !== `CALCULATE_${source}` || !parent_trace.trace_id || parent_trace.output !== value)
+  if (parent_trace?.rule_version !== "loshu-v1" || parent_trace?.operation !== `CALCULATE_${source}` || !parent_trace.trace_id || parent_trace.output !== value)
     throw new RangeError("Calculation trace mismatch");
   const layer = SIGNAL_LAYER_BY_SOURCE[source];
   if (!layer) throw new RangeError("Invalid value signal source");
   const themes = themesFor(value, dictionary);
   const rule_id = `loshu-v1:${source}`;
   return Object.freeze({ signal_id: JSON.stringify(["loshu-v1", parent_trace.trace_id, source, value]), source, layer, value, themes, rule_id, trace_ref: parent_trace.trace_id,
-    parent_trace, ...identity(dictionary), derive_trace: Object.freeze({ operation: "DERIVE_SIGNAL",
+    parent_trace, ...identity(dictionary), derive_trace: Object.freeze({ rule_version: "loshu-v1" as const, operation: "DERIVE_SIGNAL",
       rule_id, parent_trace_ids: Object.freeze([parent_trace.trace_id]) as readonly [string], ...identity(dictionary) }) });
 }
 
