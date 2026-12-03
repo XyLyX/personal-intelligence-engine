@@ -253,3 +253,17 @@ test("calculation registry rejects orphaned and altered parent traces", () => {
   const altered = calculateTraceRegistry("2000-01-01", baseline.input.reference_date as string, baseline.input.timezone as string, "C01");
   assert.throws(() => assertTraceClosure(signals, altered), RangeError);
 });
+
+test("strip only surplus unreferenced narration while preserving all deterministic claims", () => {
+  const dictionary = loadTestDictionary();
+  const signals = canonicalSignals(baseline);
+  const claims = buildClaims(signals, detectRelationships(signals).relationships, dictionary);
+  const safe = renderDeterministic(claims);
+  const extra = { text: "Unsupported assertion", claim_refs: [] };
+  const stripped = recoverNarrative(claims, { ...safe, segments: [...safe.segments, extra] });
+  assert.equal(stripped.outcome, "STRIP_SEGMENT");
+  assert.equal(stripped.attempts, 0);
+  assert.deepEqual(stripped.narrative, safe);
+  assert.equal(recoverNarrative(claims, { ...safe, segments: [...safe.segments.slice(1), extra] }).outcome, "SAFE_FALLBACK");
+  assert.equal(recoverNarrative(claims, { ...safe, segments: [...safe.segments, { ...extra, claim_refs: ["forged"] }] }).outcome, "SAFE_FALLBACK");
+});
