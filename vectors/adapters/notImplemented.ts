@@ -1,3 +1,4 @@
+import { recoverNarrative } from "./recovery.ts";
 import { renderDeterministic, DISCLAIMER } from "./narration.ts";
 import { validateProposal, type ProposalResult } from "./structuredValidation.ts";
 import { buildClaims } from "./claims.ts";
@@ -14,6 +15,7 @@ import { countFrequencyTrace, deriveGridSignal, deriveValueSignal, relationshipG
 import { detectRelationships, THEMES, type RelationshipSignal, type Theme } from "./relationships.ts";
 export type AdapterResult =
   | { status: "NOT_IMPLEMENTED"; layer: VectorLayer }
+  | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { outcome: string; recovery_action?: string; attempts: number; evidence_preserved: boolean } }
   | { status: "PASS"; layer: "NARRATION"; value: { segment_count: number; disclaimer_present: boolean } }
   | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { outcome: ProposalResult["outcome"] } }
   | { status: "PASS"; layer: "CLAIMS"; value: { contextual_count: number; evidence_unchanged: boolean } }
@@ -102,7 +104,7 @@ export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterRe
       evidence_unchanged: normalized.every(n => n === normalized[0]) && evidence === JSON.stringify({signals, relationships}) } };
   }
   if ((layer === "CLAIMS" || layer === "NARRATION" || layer === "VALIDATION_OUTPUT") && vector.family === "INTERPRETATION_CONTRACT" &&
-      ["I01","I02","I03","I04","I06","I07","I08","I09","I10","I11","I12"].includes(vector.vector_id)) {
+      ["I01","I02","I03","I04","I06","I07","I08","I09","I10","I11","I12","I13","I14","I15","I16"].includes(vector.vector_id)) {
     const digit = vector.input.digit as number;
     const frequency = vector.input.frequency as number;
     const dictionary = loadTestDictionary();
@@ -113,6 +115,16 @@ export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterRe
     if (layer === "NARRATION") {
       const narrative = renderDeterministic(claims);
       return { status: "PASS", layer, value: { segment_count: narrative.segments.length, disclaimer_present: narrative.disclaimer === DISCLAIMER } };
+    }
+    if (vector.input.candidate_mode) {
+      const safe = renderDeterministic(claims);
+      const recovered = vector.input.candidate_mode === "missing_disclaimer"
+        ? recoverNarrative(claims, { segments: safe.segments })
+        : recoverNarrative(claims, null, () => vector.input.retry_candidate);
+      return { status: "PASS", layer, value: {
+        outcome: recovered.outcome === "INJECT_DISCLAIMER" ? "SAFE_RECOVERY" : recovered.outcome,
+        recovery_action: recovered.outcome, attempts: recovered.attempts,
+        evidence_preserved: JSON.stringify(recovered.narrative) === JSON.stringify(safe) } };
     }
     return { status: "PASS", layer, value: { outcome: validateProposal(claims, vector.input.proposal).outcome } };
   }
