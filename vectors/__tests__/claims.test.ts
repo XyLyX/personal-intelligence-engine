@@ -129,3 +129,15 @@ test("closed validator replaces unsupported candidates without dropping claims",
   assert.throws(() => renderDeterministic([{ ...claims[0], signal_refs: [] }]), RangeError);
   assert.throws(() => renderDeterministic([claims[0], claims[0]]), RangeError);
 });
+
+test("derived I06/I14: fabricated relationship and inflated strength fail closed", () => {
+  const dictionary = loadTestDictionary();
+  const signals = canonicalSignals(baseline);
+  const relationships = detectRelationships(signals).relationships;
+  assert.ok(relationships.length > 0);
+  const relationship = relationships[0];
+  const foundation = signals.filter(s => s.layer === "FOUNDATION");
+  assert.throws(() => buildClaims(foundation, [relationship], dictionary), RangeError);
+  assert.throws(() => buildClaims(signals, [{ ...relationship,
+    display: relationship.display === "ALIGNED" ? "REINFORCED" : "ALIGNED" }], dictionary), RangeError);
+});
