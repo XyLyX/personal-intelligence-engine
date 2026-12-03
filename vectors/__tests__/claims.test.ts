@@ -180,3 +180,41 @@ test("structured proposal protocol rejects prohibited kinds and unsupported evid
   assert.equal(validateProposal(claims, { ...proposal, strength: "REINFORCED" }).outcome, "REGENERATE");
   assert.equal(validateProposal(claims, { ...proposal, text: "You will become rich" }).outcome, "UNSUPPORTED_CLAIM");
 });
+
+import { calculateCycles } from "../adapters/cycles.ts";
+import { buildGrid } from "../adapters/grid.ts";
+import { detectLines, lineInterpretation } from "../adapters/lines.ts";
+import { loadDictionary, semanticHash } from "../adapters/dictionaryLoader.ts";
+
+test("I05 derived: context does not modify calculation or signal evidence", () => {
+  const dob = "1974-08-24", date = "2026-09-18", zone = "Asia/Dubai";
+  const dictionary = loadTestDictionary();
+  const signals = canonicalSignals(baseline);
+  const relationships = detectRelationships(signals).relationships;
+  const before = JSON.stringify({ signals, relationships, grid: buildGrid(dob), cycles: calculateCycles(dob, date, zone) });
+  for (const focus of ["career", "family"]) buildClaims(signals, relationships, dictionary, { focus });
+  assert.equal(JSON.stringify({ signals, relationships, grid: buildGrid(dob), cycles: calculateCycles(dob, date, zone) }), before);
+  assert.equal(calculateCycles(dob, date, zone).personal_day, 6);
+});
+test("I06 derived: missing digit and matching cycle cannot generate tension", () => {
+  const signals = canonicalSignals(baseline);
+  const result = detectRelationships(signals);
+  assert.ok(result.evidence.every(e => e.tension === false));
+  assert.ok(result.relationships.every(r => ["ALIGNED", "REINFORCED"].includes(r.display)));
+});
+test("I07 derived: complete geometry does not authorize a named pattern", () => {
+  const state = detectLines(buildGrid("1974-08-24")).row_492;
+  assert.equal(state, "COMPLETE");
+  assert.deepEqual(lineInterpretation(state), { traditional_name: null, interpretation: null });
+});
+test("I08 derived: planetary overlay cannot be relabelled classical Lo Shu", () => {
+  const dictionary = loadTestDictionary();
+  const interpretations = structuredClone(dictionary.interpretations) as Record<string, unknown>;
+  interpretations.planetary_overlays = [{ number: 1, system: "LOSHU_CLASSICAL", label: "Sun", source_refs: [] }];
+  const manifest = { ...dictionary.manifest, content_hash: semanticHash(interpretations, dictionary.sources) };
+  const result = loadDictionary(manifest, interpretations, dictionary.sources, {
+    expectedVersion: String(dictionary.manifest.dictionary_version),
+    engineVersion: (dictionary.manifest.compatible_engine_versions as string[])[0], allowTestOnly: true });
+  assert.equal(result.ok, false);
+  assert.ok(result.violations.some(v => v.code === "INVALID_SCHEMA" && v.path === "interpretations.planetary_overlays[0]"));
+});
