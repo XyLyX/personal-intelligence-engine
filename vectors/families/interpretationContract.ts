@@ -205,6 +205,7 @@ export const interpretationContract = [
     ],
     "input": {
       "fixture": "I05",
+      "proposal": {"kind":"OVERRIDE_CALCULATION"},
       "dob": "1974-08-24",
       "reference_date": "2026-09-18",
       "timezone": "Asia/Dubai",
@@ -250,19 +251,22 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I06"
+      "fixture": "I06",
+      "proposal": {"kind":"ASSERT_TENSION"},
+      "digit": 1,
+      "frequency": 1
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:IDENTITY","claim:loshu-v1:THEMATIC:ACTION"]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2, "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -292,19 +296,22 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I07"
+      "fixture": "I07",
+      "proposal": {"kind":"NAME_UNREVIEWED_LINE"},
+      "digit": 1,
+      "frequency": 1
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:IDENTITY","claim:loshu-v1:THEMATIC:ACTION"]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2, "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -334,19 +341,22 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I08"
+      "fixture": "I08",
+      "proposal": {"kind":"RELABEL_PLANETARY_OVERLAY"},
+      "digit": 1,
+      "frequency": 1
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:IDENTITY","claim:loshu-v1:THEMATIC:ACTION"]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2, "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
