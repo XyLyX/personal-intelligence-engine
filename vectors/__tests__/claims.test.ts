@@ -93,7 +93,7 @@ test("I04 derived: claim references resolve to supplied evidence", () => {
     assert.ok(claim.signal_refs.length > 0);
     for (const ref of claim.signal_refs) {
       assert.ok(signals.some(s => s.state !== "UNDERREPRESENTED" &&
-        s.themes.includes(claim.theme) && ref === `${s.rule_id}:${s.trace_ref}`));
+        s.themes.includes(claim.theme) && ref === s.signal_id));
     }
   }
   const signal = signals.find(s => s.state !== "UNDERREPRESENTED");
@@ -229,4 +229,15 @@ test("claim boundary rejects duplicated themes and forged signal traces", () => 
   assert.throws(() => buildClaims([{ ...signal, frequency: 4 }], [], dictionary), RangeError);
   const missing = signals.find(s => s.state === "UNDERREPRESENTED")!;
   assert.throws(() => buildClaims([{ ...missing, themes: ["DESTINY"] }], [], dictionary), RangeError);
+});
+
+test("signal identities are unique and claims resolve to supplied evidence", () => {
+  const dictionary = loadTestDictionary();
+  const signals = canonicalSignals(baseline);
+  const ids = new Set(signals.map(s => s.signal_id));
+  assert.equal(ids.size, signals.length);
+  const claims = buildClaims(signals, detectRelationships(signals).relationships, dictionary);
+  for (const claim of claims) for (const ref of claim.signal_refs) assert.ok(ids.has(ref));
+  assert.throws(() => buildClaims([signals[0], signals[0]], [], dictionary), RangeError);
+  assert.throws(() => buildClaims([{ ...signals[0], signal_id: "forged" }], [], dictionary), RangeError);
 });
