@@ -51,7 +51,8 @@ test("fabricated themes and relationships fail closed", () => {
 test("I-family fixture placeholders remain pending across their declared layers", () => {
   for (const vector of canonicalVectors.filter(item => item.family === "INTERPRETATION_CONTRACT")) {
     for (const layer of vector.tests_layers) {
-      if (["I01","I02","I03","I04"].includes(vector.vector_id)) {
+      if (["I01","I02","I03","I04"].includes(vector.vector_id) ||
+          (vector.vector_id === "I05" && (layer === "CALCULATION" || layer === "CLAIMS"))) {
         assert.equal(runLayer(vector, layer).status, "PASS");
       } else assert.deepEqual(runLayer(vector, layer), { status: "NOT_IMPLEMENTED", layer });
     }
