@@ -17,7 +17,7 @@ jobs:
       - name: Capture and enforce dependency audit
         run: |
           mkdir -p ci
-          npm audit --json --audit-level=moderate > ci/dependency-audit.json
+          npm audit --json --audit-level=moderate > ci/dependency-audit.json || { cat ci/dependency-audit.json; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
