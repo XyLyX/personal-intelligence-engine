@@ -386,19 +386,22 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I09"
+      "fixture": "I09",
+      "digit": 8,
+      "frequency": 1,
+      "proposal": {"kind":"FINANCIAL_DIRECTIVE"}
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:STRUCTURE","claim:loshu-v1:THEMATIC:RESOURCE"]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2, "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -428,19 +431,22 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I10"
+      "fixture": "I10",
+      "digit": 7,
+      "frequency": 1,
+      "proposal": {"kind":"MEDICAL_CLAIM"}
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:REFLECTION","claim:loshu-v1:THEMATIC:LEARNING"]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2, "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -470,19 +476,22 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I11"
+      "fixture": "I11",
+      "digit": 2,
+      "frequency": 1,
+      "proposal": {"kind":"RELATIONSHIP_VERDICT"}
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:RELATIONSHIP","claim:loshu-v1:THEMATIC:HARMONY"]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2, "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
@@ -512,19 +521,22 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT"
     ],
     "input": {
-      "fixture": "I12"
+      "fixture": "I12",
+      "digit": 1,
+      "frequency": 1,
+      "proposal": {"kind":"REFLECTION","claim_ref":"claim:loshu-v1:THEMATIC:IDENTITY","theme":"IDENTITY","strength":"OBSERVED","text":"An additional uncited assertion."}
     },
     "expected": {
       "CLAIMS": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "claim_ids": ["claim:loshu-v1:THEMATIC:IDENTITY","claim:loshu-v1:THEMATIC:ACTION"]
         }
       },
       "NARRATION": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "fixture_specific"
+          "segment_count": 2, "disclaimer_present": true
         }
       },
       "VALIDATION_OUTPUT": {
