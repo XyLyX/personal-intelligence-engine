@@ -1,3 +1,4 @@
+import { calculateTraceRegistry, assertTraceClosure } from "./traceRegistry.ts";
 import { recoverNarrative } from "./recovery.ts";
 import { renderDeterministic, DISCLAIMER } from "./narration.ts";
 import { validateProposal, type ProposalResult } from "./structuredValidation.ts";
@@ -74,7 +75,7 @@ export function canonicalSignals(vector: CanonicalVector): readonly SignalEviden
   const core = calculateCoreNumbers(dob);
   const cycles = calculateCycles(dob, vector.input.reference_date as string, vector.input.timezone as string);
   const gridTrace = countFrequencyTrace(grid.frequencies, "trace:COUNT_FREQUENCY:C01");
-  return [
+  const signals = [
     ...Array.from({ length: 9 }, (_, i) => deriveGridSignal(i + 1, grid.frequencies[i + 1], dictionary, gridTrace)),
     deriveValueSignal("DRIVER", core.driver.operational, dictionary, valueCalculationTrace("DRIVER", core.driver.operational, "trace:CALCULATE_DRIVER:C01")),
     deriveValueSignal("CONDUCTOR", core.conductor.operational, dictionary, valueCalculationTrace("CONDUCTOR", core.conductor.operational, "trace:CALCULATE_CONDUCTOR:C01")),
@@ -82,6 +83,8 @@ export function canonicalSignals(vector: CanonicalVector): readonly SignalEviden
     deriveValueSignal("PERSONAL_MONTH", cycles.personal_month, dictionary, valueCalculationTrace("PERSONAL_MONTH", cycles.personal_month, "trace:CALCULATE_PERSONAL_MONTH:C01")),
     deriveValueSignal("PERSONAL_DAY", cycles.personal_day, dictionary, valueCalculationTrace("PERSONAL_DAY", cycles.personal_day, "trace:CALCULATE_PERSONAL_DAY:C01")),
   ];
+  assertTraceClosure(signals, calculateTraceRegistry(dob, vector.input.reference_date as string, vector.input.timezone as string, "C01"));
+  return Object.freeze(signals);
 }
 export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterResult {
   if (vector.vector_id === "I05" && (layer === "CALCULATION" || layer === "CLAIMS" || layer === "VALIDATION_OUTPUT")) {
