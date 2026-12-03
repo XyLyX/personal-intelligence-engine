@@ -36,6 +36,9 @@ export type AdapterResult =
     calendar_year_method?: boolean;
     personal_month_changes?: boolean;
     reading_date_changes?: boolean;
+    before_date?: string; after_date?: string; before_personal_day?: number; after_personal_day?: number;
+    first_date?: string; second_date?: string; first_personal_day?: number; second_personal_day?: number;
+    saved_context?: object; current_context_distinct?: boolean;
     use_each_local_date?: boolean;
     retain?: readonly string[];
     silent_recalculation?: boolean;
@@ -181,26 +184,34 @@ export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterRe
   }
   if (layer === "CALCULATION" && vector.vector_id === "B11") {
     const timezone = vector.input.timezone as string;
-    const before = localReadingDate("2026-09-17T19:59:59Z", timezone);
-    const after = localReadingDate("2026-09-17T20:00:00Z", timezone);
-    return { status: "PASS", layer, value: { reading_date_changes: before !== after } };
+    const before = localReadingDate(vector.input.before_instant as string, timezone);
+    const after = localReadingDate(vector.input.after_instant as string, timezone);
+    return { status: "PASS", layer, value: { reading_date_changes: before !== after, before_date: before, after_date: after,
+      before_personal_day: calculateCycles(vector.input.dob as string, before, timezone).personal_day,
+      after_personal_day: calculateCycles(vector.input.dob as string, after, timezone).personal_day } };
   }
   if (layer === "CALCULATION" && vector.vector_id === "B12") {
     const [first, second] = vector.input.timezones as [string, string];
-    const instant = "2026-09-18T00:30:00Z";
+    const instant = vector.input.instant as string;
     const firstDate = localReadingDate(instant, first);
     const secondDate = localReadingDate(instant, second);
     return { status: "PASS", layer, value: {
+      first_date: firstDate, second_date: secondDate,
+      first_personal_day: calculateCycles(vector.input.dob as string, firstDate, first).personal_day,
+      second_personal_day: calculateCycles(vector.input.dob as string, secondDate, second).personal_day,
       use_each_local_date: firstDate !== secondDate &&
         calculateCycles(vector.input.dob as string, firstDate, first).reading_date === firstDate &&
         calculateCycles(vector.input.dob as string, secondDate, second).reading_date === secondDate,
     } };
   }
   if (layer === "CALCULATION" && vector.vector_id === "B13") {
-    const snapshot = saveReadingContext("2026-09-18", "Asia/Dubai");
+    const snapshot = saveReadingContext(vector.input.reading_date as string, vector.input.timezone as string);
+    if (snapshot.methodology_version !== vector.input.methodology_version) throw new RangeError("Fixture methodology mismatch");
+    const current = saveReadingContext(vector.input.current_date as string, vector.input.current_timezone as string);
     const retained = readSavedContext(snapshot);
     return { status: "PASS", layer, value: {
       retain: Object.keys(retained), silent_recalculation: retained !== snapshot,
+      saved_context: retained, current_context_distinct: current.reading_date !== retained.reading_date && current.timezone !== retained.timezone,
     } };
   }
   if (layer === "CALCULATION" && vector.vector_id === "C01") {
