@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --experimental-strip-types scripts/baseline.ts",
     "typecheck": "tsc --noEmit",
-    "audit:fixtures": "node --experimental-strip-types scripts/fixture-audit.ts"
+    "audit:fixtures": "node --experimental-strip-types scripts/fixture-audit.ts",
+    "prototype": "node --experimental-strip-types prototype/server.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.18.6",
