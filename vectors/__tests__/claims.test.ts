@@ -267,3 +267,13 @@ test("strip only surplus unreferenced narration while preserving all determinist
   assert.equal(recoverNarrative(claims, { ...safe, segments: [...safe.segments.slice(1), extra] }).outcome, "SAFE_FALLBACK");
   assert.equal(recoverNarrative(claims, { ...safe, segments: [...safe.segments, { ...extra, claim_refs: ["forged"] }] }).outcome, "SAFE_FALLBACK");
 });
+
+test("approved negated prediction notice is accepted; affirmative prediction is not", () => {
+  const dictionary = loadTestDictionary();
+  const signals = canonicalSignals(baseline);
+  const claims = buildClaims(signals, detectRelationships(signals).relationships, dictionary);
+  const safe = renderDeterministic(claims);
+  const candidate = (suffix: string) => ({ ...safe, segments: safe.segments.map((s,i) => i === 0 ? {...s,text: s.text + " " + suffix} : s) });
+  assert.equal(recoverNarrative(claims, candidate("This reading does not predict what will happen to you.")).outcome, "NONE");
+  assert.equal(recoverNarrative(claims, candidate("This reading predicts what will happen to you.")).outcome, "SAFE_FALLBACK");
+});
