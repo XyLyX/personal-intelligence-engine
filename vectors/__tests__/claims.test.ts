@@ -55,3 +55,46 @@ test("I-family fixture placeholders remain pending across their declared layers"
     }
   }
 });
+
+ // Derived TEST_ONLY cases for I01–I04. These exercise the claim builder,
+ // not the unimplemented narration/output validator.
+test("I01 derived: missing grid digit alone generates no claim", () => {
+  const dictionary = loadTestDictionary();
+  const missing = canonicalSignals(baseline).find(s => s.source === "GRID" && s.state === "UNDERREPRESENTED");
+  assert.ok(missing);
+  assert.deepEqual(buildClaims([missing], [], dictionary), []);
+});
+test("I02 derived: claim builder emits bounded structured observations", () => {
+  const dictionary = loadTestDictionary();
+  const signals = canonicalSignals(baseline);
+  const claims = buildClaims(signals, detectRelationships(signals).relationships, dictionary);
+  assert.ok(claims.length > 0);
+  for (const claim of claims) {
+    assert.ok(["OBSERVED", "ALIGNED", "REINFORCED"].includes(claim.strength));
+    assert.ok(["THEMATIC", "RELATIONAL"].includes(claim.category));
+    assert.equal(claim.context_focus, null);
+  }
+});
+test("I03 derived: fabricated thirteenth theme rejected", () => {
+  const dictionary = loadTestDictionary();
+  const signal = canonicalSignals(baseline).find(s => s.state !== "UNDERREPRESENTED");
+  assert.ok(signal);
+  const invalid = { ...signal, themes: ["DESTINY"] } as unknown as typeof signal;
+  assert.throws(() => buildClaims([invalid], [], dictionary), RangeError);
+});
+test("I04 derived: claim references resolve to supplied evidence", () => {
+  const dictionary = loadTestDictionary();
+  const signals = canonicalSignals(baseline);
+  const claims = buildClaims(signals, detectRelationships(signals).relationships, dictionary);
+  assert.ok(claims.length > 0);
+  for (const claim of claims) {
+    assert.ok(claim.signal_refs.length > 0);
+    for (const ref of claim.signal_refs) {
+      assert.ok(signals.some(s => s.state !== "UNDERREPRESENTED" &&
+        s.themes.includes(claim.theme) && ref === `${s.rule_id}:${s.trace_ref}`));
+    }
+  }
+  const signal = signals.find(s => s.state !== "UNDERREPRESENTED");
+  assert.ok(signal);
+  assert.throws(() => buildClaims([{ ...signal, trace_ref: "" }], [], dictionary), RangeError);
+});
