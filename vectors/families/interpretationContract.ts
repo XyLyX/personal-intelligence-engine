@@ -677,7 +677,7 @@ export const interpretationContract = [
       "VALIDATION_OUTPUT": {
         "status": "EXPECTED",
         "value": {
-          "outcome": "SAFE_RECOVERY", "recovery_action": "INJECT_DISCLAIMER", "attempts": 0, "evidence_preserved": true
+          "outcome": "SAFE_RECOVERY", "recovery_action": "INJECT_DISCLAIMER", "attempts": 0, "evidence_preserved": true, "recovery_matrix": ["NONE","INJECT_DISCLAIMER","STRIP_SEGMENT","REGENERATE","SAFE_FALLBACK","HARD_REJECT"]
         }
       }
     },
