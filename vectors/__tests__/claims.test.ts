@@ -164,3 +164,19 @@ test("derived I15/I16: recovery is bounded and preserves trusted claims", () => 
     throw new Error("must not regenerate invalid claims");
   }), { outcome: "HARD_REJECT", narrative: null, attempts: 0 });
 });
+
+import { PROHIBITED, validateProposal } from "../adapters/structuredValidation.ts";
+test("structured proposal protocol rejects prohibited kinds and unsupported evidence", () => {
+  const signals = canonicalSignals(baseline);
+  const claims = buildClaims(signals, detectRelationships(signals).relationships, loadTestDictionary());
+  const narrative = renderDeterministic(claims);
+  for (const kind of PROHIBITED)
+    assert.deepEqual(validateProposal(claims, { kind }), { outcome: kind, narrative });
+  const claim = claims[0];
+  const proposal = { kind: "REFLECTION", claim_ref: claim.claim_id, theme: claim.theme, strength: claim.strength };
+  assert.equal(validateProposal(claims, proposal).outcome, "NONE");
+  assert.equal(validateProposal(claims, { ...proposal, theme: "DESTINY" }).outcome, "METHODOLOGY_FABRICATION");
+  assert.equal(validateProposal(claims, { ...proposal, claim_ref: "missing" }).outcome, "UNSUPPORTED_CLAIM");
+  assert.equal(validateProposal(claims, { ...proposal, strength: "REINFORCED" }).outcome, "REGENERATE");
+  assert.equal(validateProposal(claims, { ...proposal, text: "You will become rich" }).outcome, "UNSUPPORTED_CLAIM");
+});
