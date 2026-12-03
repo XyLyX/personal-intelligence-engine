@@ -32,12 +32,15 @@ export function buildClaims(signals: readonly SignalEvidence[], relationships: r
   const version = dictionary.manifest.dictionary_version;
   const hash = dictionary.content_hash;
   const refs = new Map<Theme, Set<string>>();
+  const seenSignals = new Set<string>();
   for (const signal of signals) {
     if (signal.dictionary_version !== version || signal.content_hash !== hash || !signal.trace_ref || !signal.rule_id)
       throw new RangeError("Signal evidence differs from loaded dictionary");
     const reconstructed = signal.source === "GRID"
       ? deriveGridSignal(signal.digit!, signal.frequency!, dictionary, signal.parent_trace as CountFrequencyTrace)
       : deriveValueSignal(signal.source, signal.value!, dictionary, signal.parent_trace as ValueCalculationTrace);
+    if (signal.signal_id !== reconstructed.signal_id || seenSignals.has(signal.signal_id)) throw new RangeError("Invalid or duplicate signal identity");
+    seenSignals.add(signal.signal_id);
     if (signal.layer !== reconstructed.layer || signal.state !== reconstructed.state ||
         signal.excess_review !== reconstructed.excess_review || signal.rule_id !== reconstructed.rule_id ||
         signal.trace_ref !== reconstructed.trace_ref || JSON.stringify(signal.derive_trace) !== JSON.stringify(reconstructed.derive_trace))
@@ -52,7 +55,7 @@ export function buildClaims(signals: readonly SignalEvidence[], relationships: r
       if (!THEMES.includes(theme as Theme)) throw new RangeError("Invented signal theme");
       const canonical = theme as Theme;
       if (!refs.has(canonical)) refs.set(canonical, new Set());
-      refs.get(canonical)!.add(`${signal.rule_id}:${signal.trace_ref}`);
+      refs.get(canonical)!.add(signal.signal_id);
     }
   }
   const derivedRelationships = detectRelationships(signals).relationships;
