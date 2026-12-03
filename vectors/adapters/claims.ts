@@ -1,7 +1,7 @@
 import type { LoadedDictionary } from "./dictionaryLoader.ts";
 import type { SignalEvidence } from "./signals.ts";
 import type { SignalRelationship, Theme } from "./relationships.ts";
-import { THEMES } from "./relationships.ts";
+import { THEMES, detectRelationships } from "./relationships.ts";
 
 export type ClaimCategory = "THEMATIC" | "RELATIONAL" | "CONTEXTUAL" | "REFLECTIVE";
 export interface InterpretationContext {
@@ -48,13 +48,16 @@ export function buildClaims(signals: readonly SignalEvidence[], relationships: r
       refs.get(canonical)!.add(`${signal.rule_id}:${signal.trace_ref}`);
     }
   }
+  const derivedRelationships = detectRelationships(signals).relationships;
   const byTheme = new Map<Theme, SignalRelationship>();
   for (const relationship of relationships) {
     if (!THEMES.includes(relationship.theme) || !refs.has(relationship.theme) ||
       relationship.dictionary_version !== version || relationship.content_hash !== hash ||
       relationship.relationship_id !== `rel:loshu-v1:${relationship.theme}` ||
       relationship.evidence_ref !== `evidence:loshu-v1:${relationship.theme}` ||
-      !["ALIGNED", "REINFORCED"].includes(relationship.display) || byTheme.has(relationship.theme))
+      !["ALIGNED", "REINFORCED"].includes(relationship.display) || byTheme.has(relationship.theme) ||
+      !derivedRelationships.some(derived => derived.relationship_id === relationship.relationship_id &&
+        derived.display === relationship.display && derived.evidence_ref === relationship.evidence_ref))
       throw new RangeError("Unsupported relationship evidence");
     byTheme.set(relationship.theme, relationship);
   }
