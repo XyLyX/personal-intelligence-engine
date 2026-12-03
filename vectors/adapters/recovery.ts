@@ -1,7 +1,7 @@
 import type { InterpretationClaim } from "./claims.ts";
 import { DISCLAIMER, renderDeterministic, validateOrFallback, type Narrative } from "./narration.ts";
 
-export type RecoveryOutcome = "NONE" | "INJECT_DISCLAIMER" | "REGENERATE" | "SAFE_FALLBACK" | "HARD_REJECT";
+export type RecoveryOutcome = "NONE" | "INJECT_DISCLAIMER" | "STRIP_SEGMENT" | "REGENERATE" | "SAFE_FALLBACK" | "HARD_REJECT";
 export type RecoveryResult =
   | { readonly outcome: "HARD_REJECT"; readonly narrative: null; readonly attempts: number }
   | { readonly outcome: Exclude<RecoveryOutcome, "HARD_REJECT">; readonly narrative: Narrative; readonly attempts: number };
@@ -19,6 +19,15 @@ export function recoverNarrative(claims: readonly InterpretationClaim[], candida
     if ((c.disclaimer === undefined || c.disclaimer === "") &&
       check({ disclaimer: DISCLAIMER, segments: c.segments }))
       return { outcome: "INJECT_DISCLAIMER", narrative: safe, attempts: 0 };
+  }
+  // Strip only unreferenced surplus segments, never a required claim segment.
+  if (candidate && typeof candidate === "object") {
+    const c = candidate as Partial<Narrative>;
+    if (c.disclaimer === DISCLAIMER && Array.isArray(c.segments)) {
+      const retained = c.segments.filter(segment => !(segment && Array.isArray(segment.claim_refs) && segment.claim_refs.length === 0));
+      if (retained.length < c.segments.length && check({ disclaimer: DISCLAIMER, segments: retained }))
+        return { outcome: "STRIP_SEGMENT", narrative: safe, attempts: 0 };
+    }
   }
   if (regenerate) {
     try {
