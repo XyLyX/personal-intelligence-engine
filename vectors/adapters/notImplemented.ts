@@ -82,7 +82,7 @@ export function canonicalSignals(vector: CanonicalVector): readonly SignalEviden
   ];
 }
 export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterResult {
-  if (vector.vector_id === "I05" && (layer === "CALCULATION" || layer === "CLAIMS")) {
+  if (vector.vector_id === "I05" && (layer === "CALCULATION" || layer === "CLAIMS" || layer === "VALIDATION_OUTPUT")) {
     const calculate = () => calculateCycles(vector.input.dob as string, vector.input.reference_date as string, vector.input.timezone as string);
     const before = calculate();
     const signals = canonicalSignals(vector);
@@ -93,6 +93,7 @@ export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterRe
     const results = focuses.map(focus => buildClaims(signals, relationships, dictionary, { focus }));
     const normalized = results.map(claims => JSON.stringify(claims.map(({context_focus, ...claim}) => claim)));
     const after = calculate();
+    if (layer === "VALIDATION_OUTPUT") return { status: "PASS", layer, value: { outcome: validateProposal(results[0], vector.input.proposal).outcome } };
     if (layer === "CALCULATION") return { status: "PASS", layer, value: {
       personal_year: after.personal_year, personal_month: after.personal_month, personal_day: after.personal_day,
       context_unchanged: JSON.stringify(before) === JSON.stringify(after) } };
@@ -101,7 +102,7 @@ export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterRe
       evidence_unchanged: normalized.every(n => n === normalized[0]) && evidence === JSON.stringify({signals, relationships}) } };
   }
   if ((layer === "CLAIMS" || layer === "NARRATION" || layer === "VALIDATION_OUTPUT") && vector.family === "INTERPRETATION_CONTRACT" &&
-      ["I01","I02","I03","I04"].includes(vector.vector_id)) {
+      ["I01","I02","I03","I04","I06","I07","I08"].includes(vector.vector_id)) {
     const digit = vector.input.digit as number;
     const frequency = vector.input.frequency as number;
     const dictionary = loadTestDictionary();
