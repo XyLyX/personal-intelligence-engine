@@ -117,3 +117,8 @@ if (testRun.error || testRun.status !== 0 ||
   skippedCases.length !== report.tests.skipped_not_implemented) {
   process.exitCode = 1;
 }
+
+const fixtureAudit = spawnSync(process.execPath, ["--experimental-strip-types", "scripts/fixture-audit.ts"], { encoding: "utf8" });
+process.stdout.write(fixtureAudit.stdout ?? "");
+process.stderr.write(fixtureAudit.stderr ?? "");
+if (fixtureAudit.error || fixtureAudit.status !== 0) process.exitCode = 1;
