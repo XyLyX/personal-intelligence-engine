@@ -35,12 +35,12 @@ export function buildClaims(signals: readonly SignalEvidence[], relationships: r
   for (const signal of signals) {
     if (signal.dictionary_version !== version || signal.content_hash !== hash || !signal.trace_ref || !signal.rule_id)
       throw new RangeError("Signal evidence differs from loaded dictionary");
-    if (signal.state === "UNDERREPRESENTED") continue;
     const number = signal.source === "GRID" ? signal.digit : signal.value;
     const entry = (dictionary.interpretations.numbers as readonly { number: number; themes: readonly string[] }[])
       .find(item => item.number === number);
-    if (!entry || signal.themes.length !== entry.themes.length ||
+    if (!entry || signal.themes.length !== entry.themes.length || new Set(signal.themes).size !== signal.themes.length ||
       signal.themes.some(theme => !entry.themes.includes(theme))) throw new RangeError("Signal theme not in dictionary mapping");
+    if (signal.state === "UNDERREPRESENTED") continue;
     for (const theme of signal.themes) {
       if (!THEMES.includes(theme as Theme)) throw new RangeError("Invented signal theme");
       const canonical = theme as Theme;
