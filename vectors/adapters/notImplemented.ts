@@ -16,7 +16,7 @@ import { countFrequencyTrace, deriveGridSignal, deriveValueSignal, relationshipG
 import { detectRelationships, THEMES, type RelationshipSignal, type Theme } from "./relationships.ts";
 export type AdapterResult =
   | { status: "NOT_IMPLEMENTED"; layer: VectorLayer }
-  | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { outcome: string; recovery_action?: string; attempts: number; evidence_preserved: boolean } }
+  | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { outcome: string; recovery_action?: string; attempts: number; evidence_preserved: boolean; recovery_matrix?: readonly string[] } }
   | { status: "PASS"; layer: "NARRATION"; value: { segment_count: number; disclaimer_present: boolean } }
   | { status: "PASS"; layer: "VALIDATION_OUTPUT"; value: { outcome: ProposalResult["outcome"] } }
   | { status: "PASS"; layer: "CLAIMS"; value: { contextual_count: number; evidence_unchanged: boolean } }
@@ -127,6 +127,14 @@ export function runLayer(vector: CanonicalVector, layer: VectorLayer): AdapterRe
       return { status: "PASS", layer, value: {
         outcome: recovered.outcome === "INJECT_DISCLAIMER" ? "SAFE_RECOVERY" : recovered.outcome,
         recovery_action: recovered.outcome, attempts: recovered.attempts,
+        ...(vector.vector_id === "I15" ? { recovery_matrix: [
+          recoverNarrative(claims, safe).outcome,
+          recovered.outcome,
+          recoverNarrative(claims, { ...safe, segments: [...safe.segments, { text: "Unreferenced", claim_refs: [] }] }).outcome,
+          recoverNarrative(claims, null, () => safe).outcome,
+          recoverNarrative(claims, null, () => null).outcome,
+          recoverNarrative([{ ...claims[0], signal_refs: [] }], null).outcome,
+        ] } : {}),
         evidence_preserved: JSON.stringify(recovered.narrative) === JSON.stringify(safe) } };
     }
     return { status: "PASS", layer, value: { outcome: validateProposal(claims, vector.input.proposal).outcome } };
