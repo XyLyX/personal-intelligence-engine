@@ -41,3 +41,7 @@ type ConsumerEligibilityViolation =
 ```
 
 Calculation/input failures remain `EXPECTED_REJECTION | ENGINE_INVARIANT_FAILURE`. Dictionary/output rejection remains `HARD_REJECT`; these concepts are never aliased.
+
+## 2026-12-04 — Tier 3 temporal payload reconstruction
+
+B11–B13: owner authorized controlled reconstruction. Concrete payloads in `5150b075df417dc49e269fe29bf4526a9425b0a0`; adapter changes in `7bdd609f3e87c2d9ca647d45b73706e3bd3cf152`. Newly derived test values, not recovered originals. B11 Dubai UTC 19:59:59/20:00:00 on Sep 17 yields Sep 17/18; B12 UTC Sep 18 00:30 yields Dubai Sep 18 and New York Sep 17. Independently derived PY=6, PM=6, PD=5/6 respectively for Sep 17/18. B13 uses explicit saved context and distinct current context. Existing invariant provenance unchanged. Status: reconstructed, pending executable verification; compare against original if rediscovered. I01–I16 remain outstanding.
