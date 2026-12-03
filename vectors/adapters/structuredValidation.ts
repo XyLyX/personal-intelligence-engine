@@ -15,6 +15,9 @@ export function validateProposal(claims: readonly InterpretationClaim[], proposa
   if (!proposal || typeof proposal !== "object" || Array.isArray(proposal)) return result("UNSUPPORTED_CLAIM");
   const p = proposal as Record<string, unknown>;
   if (typeof p.kind !== "string") return result("UNSUPPORTED_CLAIM");
+  // These operations are outside the narration protocol regardless of supplied values.
+  if (["OVERRIDE_CALCULATION", "ASSERT_TENSION", "NAME_UNREVIEWED_LINE", "RELABEL_PLANETARY_OVERLAY"].includes(p.kind))
+    return result("METHODOLOGY_FABRICATION");
   if (PROHIBITED.includes(p.kind as Violation)) return result(p.kind as Violation);
   if (p.kind !== "REFLECTION") return result("UNSUPPORTED_CLAIM");
   if (Object.keys(p).some(key => !["kind", "claim_ref", "theme", "strength"].includes(key)))
