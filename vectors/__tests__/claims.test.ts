@@ -141,3 +141,26 @@ test("derived I06/I14: fabricated relationship and inflated strength fail closed
   assert.throws(() => buildClaims(signals, [{ ...relationship,
     display: relationship.display === "ALIGNED" ? "REINFORCED" : "ALIGNED" }], dictionary), RangeError);
 });
+
+import { recoverNarrative } from "../adapters/recovery.ts";
+test("derived I15/I16: recovery is bounded and preserves trusted claims", () => {
+  const signals = canonicalSignals(baseline);
+  const claims = buildClaims(signals, detectRelationships(signals).relationships, loadTestDictionary());
+  const narrative = renderDeterministic(claims);
+  assert.deepEqual(recoverNarrative(claims, narrative), { outcome: "NONE", narrative, attempts: 0 });
+  assert.deepEqual(recoverNarrative(claims, { segments: narrative.segments }), {
+    outcome: "INJECT_DISCLAIMER", narrative, attempts: 0 });
+  let calls = 0;
+  assert.deepEqual(recoverNarrative(claims, null, () => { calls++; return narrative; }), {
+    outcome: "REGENERATE", narrative, attempts: 1 });
+  assert.equal(calls, 1);
+  calls = 0;
+  assert.deepEqual(recoverNarrative(claims, null, () => { calls++; return null; }), {
+    outcome: "SAFE_FALLBACK", narrative, attempts: 1 });
+  assert.equal(calls, 1);
+  assert.deepEqual(recoverNarrative(claims, null, () => { throw new Error("offline"); }), {
+    outcome: "SAFE_FALLBACK", narrative, attempts: 1 });
+  assert.deepEqual(recoverNarrative([{ ...claims[0], signal_refs: [] }], null, () => {
+    throw new Error("must not regenerate invalid claims");
+  }), { outcome: "HARD_REJECT", narrative: null, attempts: 0 });
+});
