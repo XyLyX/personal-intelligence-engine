@@ -9151,6 +9151,66 @@
         "question": "Which learning routine could you adjust while retaining its purpose?",
         "classification": "ORIGINAL_EDITORIAL_DRAFT",
         "provenance_status": "INCOMPLETE"
+      },
+      {
+        "when": {
+          "concern": "career-business",
+          "grid": {
+            "digit": 4,
+            "frequency": 0
+          },
+          "driver": 1,
+          "conductor": 3
+        },
+        "observation": "Grid 4 is absent; Driver 1 and Conductor 3 introduce ownership and learning as symbolic lenses, not compensation.",
+        "question": "Which successful informal process could a colleague learn from you without adding unnecessary approvals?",
+        "guidance": {
+          "context": "Consider transferring a working practice while keeping responsibility clear.",
+          "constructive": "Demonstrating a successful handoff can make tacit knowledge accessible.",
+          "tradeoff": "Documentation may add overhead if it does not help the recipient.",
+          "exercise": "Ask a colleague to reproduce one successful handoff using a short demonstration; note where clarification was needed.",
+          "classification": "ORIGINAL_EDITORIAL_GUIDANCE"
+        }
+      },
+      {
+        "when": {
+          "concern": "career-business",
+          "grid": {
+            "digit": 4,
+            "frequency": 1
+          },
+          "driver": 4,
+          "conductor": 6
+        },
+        "observation": "Grid 4 and Driver 4 share structure within the foundation; Conductor 6 introduces responsibility. No ability or reinforcement inferred.",
+        "question": "Which recurring delegated task needs a clearer process and sufficient authority?",
+        "guidance": {
+          "context": "Explore process design together with the responsibilities of the person performing it.",
+          "constructive": "A checklist paired with explicit authority can clarify a handoff.",
+          "tradeoff": "A checklist without authority can create another approval bottleneck.",
+          "exercise": "Choose a delegated task; agree on three essential steps and the decisions the recipient may make independently.",
+          "classification": "ORIGINAL_EDITORIAL_GUIDANCE"
+        }
+      },
+      {
+        "when": {
+          "concern": "career-business",
+          "grid": {
+            "digit": 4,
+            "frequency": 2
+          },
+          "driver": 4,
+          "conductor": 1
+        },
+        "observation": "Grid 4 occurs twice; Driver 4 and Conductor 1 share action as a foundation theme. Counts do not measure ability.",
+        "question": "Where could clearer decision authority improve execution without weakening accountability?",
+        "guidance": {
+          "context": "Examine the relationship between established processes and decision authority.",
+          "constructive": "Clear process ownership can support accountability.",
+          "tradeoff": "Unnecessary approvals can delay decisions without improving outcomes.",
+          "exercise": "Map a recurring decision, its owner, required approvals, waiting time and decisions that could be delegated.",
+          "classification": "ORIGINAL_EDITORIAL_GUIDANCE"
+        }
       }
     ]
   }
