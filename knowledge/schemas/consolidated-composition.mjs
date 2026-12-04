@@ -28,7 +28,7 @@ export function composeConsolidated(reading,catalogue,concern){
  for(const e of entries.filter(e=>Number(e.id.slice(1))<=9)){
   const n=e.number??e.applicability?.number;
   const ss=foundation.filter(s=>(s.digit??s.value)===n);
-  if(ss.length)original.push({...ref(e),signal_refs:ss.map(s=>s.signal_id),content:e.editorial_content,concern:e.concern??null});
+  if(ss.length)original.push({...ref(e),signal_refs:ss.map(s=>s.signal_id),content:scopedContent(e),concern:e.concern??null});
  }
  for(const m of applicable(reading)){
   const e=entries.find(e=>e.id===m.id);
