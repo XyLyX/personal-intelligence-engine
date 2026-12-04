@@ -62,6 +62,7 @@ export function composeConsolidated(reading,catalogue,concern){
   if(w.driver!==undefined){const s=core.find(s=>s.source==="DRIVER"&&s.value===w.driver);if(!s)continue;ss.push(s);}
   if(w.conductor!==undefined){const s=core.find(s=>s.source==="CONDUCTOR"&&s.value===w.conductor);if(!s)continue;ss.push(s);}
   const matched=observations.filter(o=>o.signal_refs.some(id=>ss.some(s=>s.signal_id===id)));
+  if(ss.length===1&&matched.some(o=>o.content.practical_exercise?.concern===concern))continue;
   worked.push({classification:"ORIGINAL_EDITORIAL_DRAFT",observation:ex.observation,question:ex.question,signal_refs:ss.map(s=>s.signal_id),entry_refs:matched.map(o=>({entry_id:o.entry_id,revision:o.revision,content_hash:o.content_hash})),example_hash:contentHash(ex),provenance_status:"INCOMPLETE",private_only:true});
  }
  // Compose existing concern atoms for core pairs without bespoke guidance.
@@ -93,8 +94,9 @@ export function composeConsolidated(reading,catalogue,concern){
   coreGuidance.components.splice(1,1);
  }
  const selected=[];
- const priorityQuestions=new Set(worked.map(w=>w.question));
+ const activeCore=worked.some(w=>core.every(s=>w.signal_refs.includes(s.signal_id)))?null:coreGuidance;
+ const priorityQuestions=new Set([...worked.map(w=>w.question),...(activeCore?.components.map(x=>x.question)??[]),...observations.filter(o=>o.content.practical_exercise?.concern===concern).map(o=>o.content.reflection_question)]);
  const prioritySignals=new Set(worked.flatMap(w=>w.signal_refs));
  for(const item of reflections){if(selected.length>=Math.max(0,3-worked.length))break;if(priorityQuestions.has(item.content.reflection_question)||item.signal_refs.some(id=>prioritySignals.has(id)))continue;const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length>=Math.max(0,3-worked.length))break;}
- return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,core_guidance:worked.some(w=>core.every(s=>w.signal_refs.includes(s.signal_id)))?null:coreGuidance,cycle_guidance:uniqueCycleGuidance.filter(g=>!priorityQuestions.has(g.question)&&!selected.some(s=>s.content.reflection_question===g.question)),reflections:selected,unavailable:!selected.length&&!worked.length};
+ return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,core_guidance:activeCore,cycle_guidance:uniqueCycleGuidance.filter(g=>!priorityQuestions.has(g.question)&&!selected.some(s=>s.content.reflection_question===g.question)),reflections:selected,unavailable:!selected.length&&!worked.length};
 }
