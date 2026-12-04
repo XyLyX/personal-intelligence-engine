@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -36,6 +37,8 @@ test_paths = [
     "knowledge/tests/temporal-v13.test.mjs",
     "knowledge/tests/v15-reading-evidence.test.mjs",
 ]
+if scope == "first-slot-unreviewed":
+    test_paths.append("knowledge/tests/first-slot-composition.test.mjs")
 test_output = subprocess.check_output([*node, "--test", "--test-reporter=tap", *test_paths], text=True)
 (OUT / "validation.tap").write_text(test_output)
 test_summary = [line for line in test_output.splitlines() if line.startswith(
@@ -113,6 +116,12 @@ evidence = {
     "synthetic_readings": generated["readings"],
 }
 if scope == "first-slot-unreviewed":
+    composition = json.loads(Path("ci/first-slot-composition-evidence.json").read_text())
+    if {e["id"]: {"revision": e["revision"], "release_content_hash": e["content_hash"]}
+        for e in composition["coverage"]} != pinned:
+        raise SystemExit("BLOCKED: composition results do not match the exact candidate identities")
+    del evidence["synthetic_readings"]
+    evidence["candidate_composition"] = composition
     evidence["author_attestations"] = attestations
     evidence["composition_results"] = (ROOT / "reviews/v15-first-slot-composition-results.md").read_text()
     evidence["provenance_crosswalk"] = (ROOT / "reviews/v15-founder-decision-packet.md").read_text().split("## Per-entry conditions")[0]
@@ -162,6 +171,10 @@ for i in range(0, len(review_entries), batch_size):
         lines = response_text.splitlines()
         if lines[0].strip().lower() in ("```json", "```") and lines[-1].strip() == "```":
             response_text = "\n".join(lines[1:-1]).strip()
+    if scope == "first-slot-unreviewed" and not response_text.startswith("{"):
+        blocks = re.findall(r"```(?:json)?\\s*(\\{.*?\\})\\s*```", response_text, re.DOTALL)
+        if len(blocks) == 1:
+            response_text = blocks[0]
     try:
         review = json.loads(response_text)
     except json.JSONDecodeError as exc:
