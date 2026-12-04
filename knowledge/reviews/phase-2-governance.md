@@ -31,3 +31,9 @@ Navvin approved the four-concern first beta: Relationships, Career and business,
 The release-path contradiction check covers all nine dictionary mappings and prompts selected by the approved beta catalogue and route. Held prompts have a held/outside-release disposition and no runtime eligibility. Their source material must not enter the dictionary's release source graph. Record exact evidence reviewed and exclusions in the independent verdict.
 
 [Updated BETA-02](../../docs/product/Beta.md) · [Updated acceptance criteria](../../docs/product/production-dictionary-review-acceptance.md) · [Decision and verdict record](../../docs/product/production-dictionary-review-decisions.md)
+
+## Amendment D01-D — 2026-12-05
+
+Navvin approved a first-beta fallback when no eligible contextual prompt matches. Passing fallback requires the Lo Shu grid, at least two distinct symbolic themes tied to represented grid-digit signals and the exact dictionary hash, approved methodology notes, and a clear no-match notice. Verify each theme against the exact mapping and signal evidence in the synthetic profile. Keep contextual coverage separate from fallback passes.
+
+The beta report must highlight the three known synthetic fallback cases by profile and concern, flag coverage as a launch priority and identify them as a minority of the test cohort. Report conversion and relevance with denominators for all enabled readings and for contextual readings alone. The independent dictionary review proceeds only after all 72 checks pass. No dictionary promotion or deployment is authorized.
