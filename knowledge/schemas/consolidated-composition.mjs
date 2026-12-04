@@ -30,7 +30,17 @@ export function composeConsolidated(reading,catalogue,concern){
   if(!e)throw Error("Missing relationship catalogue rule");
   interactions.push({...ref(e),rule:"IR04",theme:ev.theme,display:ev.display,evidence_ref:ev.evidence_id,qualifying_layers:ev.qualifying_layers,signal_refs:signals.filter(s=>represented(s)&&s.themes.includes(ev.theme)&&ev.qualifying_layers.includes(s.layer)).map(s=>s.signal_id)});
  }
+ const worked=[];
+ for(const ex of catalogue.interaction_rules.worked_examples){
+  const w=ex.when;if(w.concern!==concern)continue;
+  const ss=[];
+  if(w.grid){const s=grid.find(s=>s.digit===w.grid.digit&&s.frequency===w.grid.frequency);if(!s)continue;ss.push(s);}
+  if(w.driver!==undefined){const s=core.find(s=>s.source==="DRIVER"&&s.value===w.driver);if(!s)continue;ss.push(s);}
+  if(w.conductor!==undefined){const s=core.find(s=>s.source==="CONDUCTOR"&&s.value===w.conductor);if(!s)continue;ss.push(s);}
+  const matched=observations.filter(o=>o.signal_refs.some(id=>ss.some(s=>s.signal_id===id)));
+  worked.push({classification:"ORIGINAL_EDITORIAL_DRAFT",observation:ex.observation,question:ex.question,signal_refs:ss.map(s=>s.signal_id),entry_refs:matched.map(o=>({entry_id:o.entry_id,revision:o.revision,content_hash:o.content_hash})),example_hash:contentHash(ex),provenance_status:"INCOMPLETE",private_only:true});
+ }
  const selected=[];
  for(const item of reflections){const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length===3)break;}
- return {status:"TEST_ONLY",private_only:true,concern,observations,interactions,reflections:selected,unavailable:!selected.length};
+ return {status:"TEST_ONLY",private_only:true,concern,observations,interactions,worked_examples:worked,reflections:selected,unavailable:!selected.length};
 }
