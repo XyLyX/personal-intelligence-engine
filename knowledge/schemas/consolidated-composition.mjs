@@ -14,10 +14,15 @@ export function composeConsolidated(reading,catalogue,concern){
   const ss=foundation.filter(s=>(s.digit??s.value)===e.applicability.any_represented_grid_or_core);add(e,ss);
  }
  const observations=[];
+ const scopedContent=e=>{
+  const c=e.editorial_content;
+  if(!c.practical_exercise?.concern||c.practical_exercise.concern===concern)return c;
+  return {symbolic_association:c.symbolic_association,observation:c.observation,classification:c.classification,empirical_claim:false,contextual_relevance:null,interaction:null,reflection_question:null,practical_exercise:null};
+ };
  for(const e of entries.filter(e=>["GRID","DRIVER","CONDUCTOR","PERSONAL_YEAR","PERSONAL_MONTH","PERSONAL_DAY"].includes(e.kind))){
   const a=e.applicability;
   const ss=signals.filter(s=>s.source===a.source&&(s.source==="GRID"?s.digit===a.digit&&(a.frequency.eq!==undefined?s.frequency===a.frequency.eq:s.frequency>=a.frequency.min):s.value===a.value));
-  if(ss.length)observations.push({...ref(e),signal_refs:ss.map(s=>s.signal_id),content:e.editorial_content});
+  if(ss.length)observations.push({...ref(e),signal_refs:ss.map(s=>s.signal_id),content:scopedContent(e)});
  }
  const original=[];
  for(const e of entries.filter(e=>Number(e.id.slice(1))<=9)){
