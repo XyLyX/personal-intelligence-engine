@@ -1,3 +1,5 @@
+import catalogue from "../knowledge/interpretations/consolidated.v15.remediation-review.json" with {type:"json"};
+import {composeConsolidated} from "../knowledge/schemas/consolidated-composition.mjs";
 import { readingGuidance } from "../knowledge/schemas/reading-guidance.mjs";
 import { validateInput } from "../vectors/adapters/validation.ts";
 import { buildGrid } from "../vectors/adapters/grid.ts";
@@ -29,5 +31,6 @@ export function readProfile(body){
     const claims=buildClaims(signals,relationships,dictionary,{focus});
     const narrative=renderDeterministic(claims);
     const reading={focus,grid,core,cycles,signals,relationships,evidence,claims,narrative,methodology:"loshu-v1",status:"TEST_ONLY"};
-    return {...reading,guidance:readingGuidance(reading)};
+    const concern=focus.toLowerCase().replace(" and ","-").replaceAll(" ","-");
+    return {...reading,guidance:readingGuidance(reading),composition:composeConsolidated(reading,catalogue,concern)};
 }
