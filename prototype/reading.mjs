@@ -1,3 +1,4 @@
+import { readingGuidance } from "../knowledge/schemas/reading-guidance.mjs";
 import { validateInput } from "../vectors/adapters/validation.ts";
 import { buildGrid } from "../vectors/adapters/grid.ts";
 import { calculateCoreNumbers } from "../vectors/adapters/coreNumbers.ts";
@@ -27,5 +28,6 @@ export function readProfile(body){
     const {relationships,evidence}=detectRelationships(signals);
     const claims=buildClaims(signals,relationships,dictionary,{focus});
     const narrative=renderDeterministic(claims);
-    return {focus,grid,core,cycles,signals,relationships,evidence,claims,narrative,methodology:"loshu-v1",status:"TEST_ONLY"};
+    const reading={focus,grid,core,cycles,signals,relationships,evidence,claims,narrative,methodology:"loshu-v1",status:"TEST_ONLY"};
+    return {...reading,guidance:readingGuidance(reading)};
 }
