@@ -52,10 +52,13 @@ export function createReleasedReader({dictionaryStream,dictionaryVersion,entries
     const trustedLedger=structuredClone(ledger);
     const approved=releasedEntries(entries,trustedLedger,founderId);
     if(!approved.length)throw Error("No released entries");
+    const methodologyNotes=approved.filter(entry=>entry.entry_type==="methodology").map(entry=>({
+        entry_id:entry.id,revision:entry.revision,content_hash:entry.content_hash,text:entry.observation,
+    }));
 
     return body=>{
         const {focus,concern,grid,core,cycles,methodology,claims}=calculateReading(body,result.dictionary,"release");
         const approvedGuidance=compose(approved,claims,concern,trustedLedger,founderId);
-        return {focus,grid,core,cycles,methodology,status:"RELEASED",approvedGuidance};
+        return {focus,grid,core,cycles,methodology,status:"RELEASED",approvedGuidance,methodologyNotes};
     };
 }
