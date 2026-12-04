@@ -13,6 +13,8 @@ for(const [dob,id] of [["1990-01-01","K043"],["1990-01-04","K044"],["1994-01-04"
  assert.ok(matches[0].signal_refs.every(ref=>reading.signals.some(s=>s.signal_id===ref)));
  assert.ok(matches[0].content_hash);
  assert.equal(result.status,"TEST_ONLY");
+ console.log("PILOT_READING "+JSON.stringify({dob,observation:matches[0],worked:result.worked_examples,core:result.core_guidance,cycles:result.cycle_guidance,reflections:result.reflections}));
+
  });
 }
 
