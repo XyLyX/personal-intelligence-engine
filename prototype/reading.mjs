@@ -57,9 +57,24 @@ export function createReleasedReader({dictionaryStream,dictionaryVersion,entries
     }));
 
     return body=>{
-        const {focus,concern,grid,core,cycles,methodology,claims}=calculateReading(body,result.dictionary,"release");
+        const {focus,concern,grid,core,cycles,methodology,claims,signals}=calculateReading(body,result.dictionary,"release");
         const approvedGuidance=compose(approved,claims,concern,trustedLedger,founderId);
+        const gridThemes = new Map();
+        if (!approvedGuidance.length) {
+            for (const signal of signals) {
+                if (signal.source!=="GRID" || signal.frequency<1) continue;
+                for (const theme of signal.themes) {
+                    if (!gridThemes.has(theme)) gridThemes.set(theme,{
+                        theme,digit:signal.digit,frequency:signal.frequency,signal_ref:signal.signal_id,
+                        dictionary_hash:signal.content_hash,
+                    });
+                }
+            }
+        }
         return {focus,grid,core,cycles,methodology,status:"RELEASED",dictionaryVersion:result.dictionary.manifest.dictionary_version,
-            dictionaryHash:result.dictionary.content_hash,approvedGuidance,methodologyNotes};
+            dictionaryHash:result.dictionary.content_hash,approvedGuidance,methodologyNotes,
+            fallback:approvedGuidance.length ? null : {
+                notice:"No contextual prompt matched this reading.",themes:[...gridThemes.values()],
+            }};
     };
 }
