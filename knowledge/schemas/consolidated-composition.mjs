@@ -1,5 +1,6 @@
 import {contentHash} from "./catalogue.mjs";
 import {detectRelationships} from "../../vectors/adapters/relationships.ts";
+import {detectLines,lineGeometry} from "../../vectors/adapters/lines.ts";
 const represented=s=>s.source!=="GRID"||s.frequency>0;
 export function composeConsolidated(reading,catalogue,concern){
  if(reading.status!=="TEST_ONLY"||reading.methodology!=="loshu-v1"||catalogue.release_status!=="TEST_ONLY"||catalogue.entries.some(e=>e.status!=="DRAFT"))throw Error("Private catalogue only");
@@ -17,6 +18,12 @@ export function composeConsolidated(reading,catalogue,concern){
   const ss=signals.filter(s=>s.source===a.source&&(s.source==="GRID"?s.digit===a.digit&&(a.frequency.eq!==undefined?s.frequency===a.frequency.eq:s.frequency>=a.frequency.min):s.value===a.value));
   if(ss.length)observations.push({...ref(e),signal_refs:ss.map(s=>s.signal_id),content:e.editorial_content});
  }
+ const patterns=Object.entries(detectLines(reading.grid)).map(([line,state])=>{
+  const e=entries.find(e=>e.kind==="LINE"&&e.applicability.line===line.replace("_","")&&e.applicability.state===state);
+  const ss=grid.filter(s=>lineGeometry[line].includes(s.digit));
+  if(!e||ss.length!==3)throw Error("Missing pattern evidence");
+  return {...ref(e),line,state,signal_refs:ss.map(s=>s.signal_id),content:e.editorial_content,traditional_name:null,interpretation:null};
+ });
  const pair=entries.find(e=>e.kind==="CORE_PAIR");
  if(core.length!==2||!pair)throw Error("Missing core evidence");
  const shared=core[0].themes.filter(t=>core[1].themes.includes(t));
@@ -42,5 +49,5 @@ export function composeConsolidated(reading,catalogue,concern){
  }
  const selected=[];
  for(const item of reflections){const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length===3)break;}
- return {status:"TEST_ONLY",private_only:true,concern,observations,interactions,worked_examples:worked,reflections:selected,unavailable:!selected.length};
+ return {status:"TEST_ONLY",private_only:true,concern,observations,patterns,interactions,worked_examples:worked,reflections:selected,unavailable:!selected.length};
 }
