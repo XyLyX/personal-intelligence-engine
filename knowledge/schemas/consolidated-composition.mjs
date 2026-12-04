@@ -59,9 +59,19 @@ export function composeConsolidated(reading,catalogue,concern){
   const matched=observations.filter(o=>o.signal_refs.some(id=>ss.some(s=>s.signal_id===id)));
   worked.push({classification:"ORIGINAL_EDITORIAL_DRAFT",observation:ex.observation,question:ex.question,signal_refs:ss.map(s=>s.signal_id),entry_refs:matched.map(o=>({entry_id:o.entry_id,revision:o.revision,content_hash:o.content_hash})),example_hash:contentHash(ex),provenance_status:"INCOMPLETE",private_only:true});
  }
+ // Compose existing concern atoms for core pairs without bespoke guidance.
+ const coreAtoms=core.map(s=>({signal:s,entry:entries.find(e=>e.kind==="CONTEXT"&&e.concern===concern&&e.applicability.any_represented_grid_or_core===s.value)}));
+ const coreGuidance=coreAtoms.every(x=>x.entry)?{
+  classification:"RULE_COMPOSED_EDITORIAL_DRAFT",private_only:true,
+  shared_themes:shared,signal_refs:core.map(s=>s.signal_id),
+  components:coreAtoms.map(({signal,entry})=>({...ref(entry),source:signal.source,signal_ref:signal.signal_id,question:entry.editorial_content.reflection_question})),
+  synthesis_question:shared.length?"Where do these two perspectives address the same practical issue, and what concrete experience would help you assess their usefulness?":"Which of these two perspectives is more relevant to the situation you chose, and what would considering the other add?",
+  exclusions:["No inferred conflict, compatibility, destiny or cross-layer reinforcement."],
+  provenance_status:"INCOMPLETE"
+ }:null;
  const selected=[];
  const priorityQuestions=new Set(worked.map(w=>w.question));
  const prioritySignals=new Set(worked.flatMap(w=>w.signal_refs));
  for(const item of reflections){if(selected.length>=Math.max(0,3-worked.length))break;if(priorityQuestions.has(item.content.reflection_question)||item.signal_refs.some(id=>prioritySignals.has(id)))continue;const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length>=Math.max(0,3-worked.length))break;}
- return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,reflections:selected,unavailable:!selected.length&&!worked.length};
+ return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,core_guidance:coreGuidance,reflections:selected,unavailable:!selected.length&&!worked.length};
 }
