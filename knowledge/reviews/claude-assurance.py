@@ -43,7 +43,17 @@ for i in range(0, len(entries), 15):
     (OUT / f"batch-{i//15+1:02d}-raw.json").write_text(json.dumps(result, indent=2))
     if result.get("stop_reason") != "end_turn":
         raise SystemExit("BLOCKED: incomplete Claude response")
-    review = json.loads("".join(b["text"] for b in result["content"] if b["type"] == "text"))
+    response_text = "".join(b["text"] for b in result["content"] if b["type"] == "text").strip()
+    if response_text.startswith("```") and response_text.endswith("```"):
+        lines = response_text.splitlines()
+        if lines[0].strip().lower() in ("```json", "```") and lines[-1].strip() == "```":
+            response_text = "\n".join(lines[1:-1]).strip()
+    try:
+        review = json.loads(response_text)
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"BLOCKED: batch {i//15+1} returned invalid JSON at line {exc.lineno}, column {exc.colno}; inspect saved raw response artifact. No automatic paid retry.") from None
+    if not isinstance(review, dict) or not isinstance(review.get("entries"), list):
+        raise SystemExit("BLOCKED: unexpected review structure")
     allowed = {"APPROVED", "CONDITIONAL", "REJECTED", "BLOCKED"}
     if review["verdict"] not in allowed or sorted(e["id"] for e in review["entries"]) != sorted(e["id"] for e in batch):
         raise SystemExit("BLOCKED: invalid review coverage")
