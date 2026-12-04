@@ -1,0 +1,54 @@
+# V15 founder decision packet
+
+**Disposition: HOLD. Eligible for publication approval: 0 of the first 15.** This packet records a repository-based methodology and provenance review. It confers no independent assurance verdict or approval.
+
+## Identity and evidence
+
+- Reviewed repository commit `cb968eef2e3d8e8a9b42da0935cf754e0a10c4e2`. [V15 catalogue](https://github.com/XyLyX/personal-intelligence-engine/blob/cb968eef2e3d8e8a9b42da0935cf754e0a10c4e2/knowledge/interpretations/consolidated.v15.remediation-review.json)
+- Catalogue SHA-256 `398c625c014beed0376f68ffd2f70d8a5358127bf86a3e30dc9ac1d2c4f92df8`. All 23 hashes below were recomputed with the release content-hash serialization and matched the exact revision/hash pairs in the assurance manifest. The manifest covers the older assurance checkout with the same reviewed entry content. [Claude run and artifact](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47383892663/artifacts/15866765790)
+- Baseline report shows 83 implemented canonical vectors, 144 passing tests, zero failures or skips, and passing audits A and B. The spec changelog marks 19 reconstructed payloads as proposed/test-only. Audits C–J remain open. [Baseline report](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47387689940/artifacts/15868743518) · [Specification changelog](https://github.com/XyLyX/personal-intelligence-engine/blob/cb968eef2e3d8e8a9b42da0935cf754e0a10c4e2/docs/spec-changelog.md) · [Conformance status](https://github.com/XyLyX/personal-intelligence-engine/blob/cb968eef2e3d8e8a9b42da0935cf754e0a10c4e2/docs/conformance-status-2026-12-04.md)
+- Knowledge validation passed on the reviewed checkout. Claude returned conditional for all ten targeted V15 entries. Its review checked six full synthetic readings but received an empty test-count summary. The workflow parser was corrected afterwards. Claude has issued no APPROVED verdict for these exact entries. [Knowledge validation](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47387690088) · [Claude review](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47383892663)
+
+## First 15 founder slots
+
+| Entry | Revision | Release content hash | Verification |
+|---|---:|---|---|
+| K001 | 9 | `a8c8b092eb1a0963aa8db92041dc8e1c6fd2fee647d138e9cc7758d776923eb5` | C01–C04 support the grid/core applicability. The mapping is recorded as recovered in substance from the locked C01 discussion. IDENTITY, ACTION remains a product symbolic convention. |
+| K002 | 9 | `3efd81b555cf76fbf9917f3192726d45e0ad9f5cf0522393a78d1a342448d7b1` | C01–C04 support the grid/core applicability. The mapping is recorded as recovered in substance from the locked C01 discussion. RELATIONSHIP, HARMONY remains a product symbolic convention. |
+| K003 | 9 | `900f0318cdcc553b863b806b46765806f6878af2fd2952f111478f28b6ed1a3b` | C01–C04 support the grid/core applicability. The Phase 0 mapping is recorded in the Artifact 6 reconstruction. EXPRESSION, LEARNING remains a product symbolic convention. |
+| K004 | 9 | `328dd8891904e58a8bf88d13e1a273e7ec4b088b201e7230ab10b59aba36d523` | C01–C04 support the grid/core applicability. The mapping is recorded as recovered in substance from the locked C01 discussion. STRUCTURE, ACTION remains a product symbolic convention. |
+| K005 | 9 | `f6d907a49c2ca54a90f604aad5dd9448b51432e61c761b0d02a5c450a4a60768` | C01–C04 support the grid/core applicability. The Phase 0 mapping is recorded in the Artifact 6 reconstruction. ADAPTABILITY, EXPRESSION remains a product symbolic convention. |
+| K006 | 9 | `2bac7c7ac3ed4afb7abdc5bfc6e97a54d4d76c69dd540f5a41945099e7de3cf1` | C01–C04 support the grid/core applicability. The mapping is recorded as recovered in substance from the locked C01 discussion. RESPONSIBILITY, RELATIONSHIP, HARMONY remains a product symbolic convention. The traditional comparison remains quarantined and supports no published claim. |
+| K007 | 9 | `dcf92f2a4f39d5d605cd632d78fe8b5fd6109a3dceb23ded53a614b59117b9cd` | C01–C04 support the grid/core applicability. The mapping is recorded as recovered in substance from the locked C01 discussion. REFLECTION, LEARNING remains a product symbolic convention. |
+| K008 | 9 | `ebb053bee7d6abfe4756e92de8037572b76ca0a967924c32c4f961341ddb28b4` | C01–C04 support the grid/core applicability. The mapping is recorded as recovered in substance from the locked C01 discussion. RESOURCE, STRUCTURE remains a product symbolic convention. The traditional comparison remains quarantined and supports no published claim. |
+| K009 | 9 | `a5fc9e3816534442da32c62040bb27e13c214d2a5a543072ab2ff4d427ee8614` | C01–C04 support the grid/core applicability. The mapping is recorded as recovered in substance from the locked C01 discussion. ACTION, VISION remains a product symbolic convention. |
+| K010 | 7 | `924f50f42a07dee4fd5dbf08b1c80c01c3b5909e6342a956e0861a5ff327707f` | C01 and C09 support occupancy and absence. The no-deficiency boundary is binding. I01 is supplemental executable evidence. |
+| K011 | 7 | `341fa45f58c215f5d640d39da84e8cbf976352d7b41c85bbee56c069c5b90b13` | C05–C08 establish count-based representation. No ability or personality inference is authorized. |
+| K012 | 7 | `5137256060533ce590824469e741d9fad288e1e79901b11f7906726940e896e1` | C03–C04 preserve separate core calculations. C15 counts foundation once. |
+| K013 | 7 | `9f8e5758c793a2bc028fdf71c59bb826e9b4fb69aa039c118af1d0a2c60ca408` | C13–C17 establish the available relationship outcomes. I06 is supplemental negative coverage for TENSION. |
+| K014 | 7 | `d710cb59dfc0a99689d398bac5bf035554a58aab85d0daa009590c6c054d66df` | C13 establishes exactly two qualifying layers, including foundation and long cycle. C16 excludes an underrepresented grid digit from qualification. |
+| K015 | 7 | `3a93664ea3723aef2efd5ff144b83c8698e0df1043f148155a53f906c741635d` | C14 establishes three or more qualifying layers. The locked no-prediction boundary still applies. |
+
+## Other targeted assurance entries
+
+| Entry | Revision | Release content hash | Verification |
+|---|---:|---|---|
+| K019 | 6 | `9f0c4f80812ea75256c8e30e21c87fd640276b9e65df12f4f613f234203f3aac` | C07–C08 support the three-plus count threshold. IDENTITY/ACTION is symbolic and currently comes from the test dictionary. |
+| K028 | 6 | `fa74511e1f84a9d9800f936f1399041dab8994506a26f1e9dafe685d032b88da` | C07–C08 support the three-plus count threshold. RELATIONSHIP/HARMONY is symbolic and currently comes from the test dictionary. |
+| K151 | 4 | `b7191ff856f3ed029fff0d53f6541db6c63d48439c4704b7d0922502ad3174f0` | C01 gives COMPLETE on 4–9–2; C10–C12 support distinct-position geometry without partial interpretation. |
+| K165 | 4 | `0bc88e194de60e3c37e5fda5c81058b3f42200e6ea2cb6e5f985852dc6f66923` | 4–3–8 is the canonical column. C11 maps one represented distinct position to PARTIAL_1. C01 supplies a two-position example for the same line. |
+| K181 | 4 | `663af6013ec9d3183a0f7a3dec2a31cc1bbecc741a5a46119c8b9b37a0d46214` | 2–5–8 is the canonical diagonal. C11 maps one represented distinct position to PARTIAL_1. C01 supplies a two-position example for the same line. |
+| K183 | 4 | `5f96cb3529f3c2f48765575fd9c360e2334d35a5328a9a364ad73ad2360b5c4c` | C03–C04 and C15 support independently calculated core values in one foundation layer. Comparison is a structural operation. The 81 ordered pairs across six concerns are composition regression evidence. |
+| K184 | 4 | `c66f896dcf01b488f92e9816ac35a50ac6eb972899c4cea692cd8593a7b5e614` | C13 bounds ALIGNED to two qualifying layers. C16 excludes absent grid matches. C14 distinguishes reinforcement. |
+| K186 | 4 | `074c2bc5557cee94ab8582db54394b5215a595a8db7217f23b2b6484861b5bdd` | C15–C17 require evidence-only NEUTRAL with no relationship object or TENSION. |
+
+## Provenance dispositions
+
+- K001–K009 use original product symbolism. The internal specification supports the grid/core rule and records the supplied mapping conventions. D01 confirms those themes in executable test data. It provides no authenticated traditional attribution and cannot serve as the production dictionary. K003 and K005 rely specifically on the Phase 0 mapping as recorded in the reconstruction. [Canonical vectors C01–C17](https://github.com/XyLyX/personal-intelligence-engine/blob/cb968eef2e3d8e8a9b42da0935cf754e0a10c4e2/vectors/families/conformance.ts) · [Artifact 6 reconstruction](https://github.com/XyLyX/personal-intelligence-engine/blob/cb968eef2e3d8e8a9b42da0935cf754e0a10c4e2/docs/methodology/interpretation-dictionary-loader-spec-v0.1-reconstituted.md) · [D01](https://github.com/XyLyX/personal-intelligence-engine/blob/cb968eef2e3d8e8a9b42da0935cf754e0a10c4e2/vectors/fixtures/dictionary/D01.yaml)
+- K006 and K008 claim original symbolic mappings. Johari and Phillips material is quarantined inside research-only fields. These sources are excluded from the provenance basis for the candidate wording. Their authenticity and the reported disagreement remain open for any future traditional attribution. The current open contradiction records still fail the release loader.
+- K010–K015 and the geometry and structural-rule entries are checked against the internal method and locked vector invariants cited in the tables. No historical or scientific source is needed for the mathematical statements. These findings do not verify the symbolic mapping values used when exercising the relationship rules. [Interpretation contract](https://github.com/XyLyX/personal-intelligence-engine/blob/cb968eef2e3d8e8a9b42da0935cf754e0a10c4e2/vectors/families/interpretationContract.ts) · [Governance](https://github.com/XyLyX/personal-intelligence-engine/blob/cb968eef2e3d8e8a9b42da0935cf754e0a10c4e2/knowledge/reviews/phase-2-governance.md)
+- The released-reading path accepts the founder-gated contextual entry shape. The six methodology entries K010–K015 have no single theme or concern and cannot be loaded in their current shape. Treat their method statements as candidate evidence notes until a typed release representation and rendering path are validated. Assigning arbitrary themes or concerns would change their meaning. [Catalogue loader](https://github.com/XyLyX/personal-intelligence-engine/blob/cb968eef2e3d8e8a9b42da0935cf754e0a10c4e2/knowledge/schemas/catalogue.mjs) · [Production reading path](https://github.com/XyLyX/personal-intelligence-engine/blob/cb968eef2e3d8e8a9b42da0935cf754e0a10c4e2/prototype/reading.mjs)
+
+## Founder decision
+
+Maintain the hold on all 15 exact revisions. Publication approval remains unavailable until a production dictionary with reviewed provenance is available, the release representation is validated, and the required independent assurance and remaining conformance gates pass. No ledger entries or content statuses were changed.
