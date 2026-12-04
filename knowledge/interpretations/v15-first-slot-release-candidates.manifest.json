@@ -1,0 +1,54 @@
+{
+  "K001": {
+    "revision": 10,
+    "release_content_hash": "0a8a4ecca91663386bee112737d5c146e9b557794751b6c06dba66dad3fea9a8"
+  },
+  "K002": {
+    "revision": 10,
+    "release_content_hash": "4196b937912060e20be5e5982da417a4395b165be839429db066b3b5b4d70c49"
+  },
+  "K003": {
+    "revision": 10,
+    "release_content_hash": "b8143c862cf29603c1510e83fdee853448971ff484f5d59907b425314517a1b8"
+  },
+  "K004": {
+    "revision": 10,
+    "release_content_hash": "9d247569582a0ee6cef9f72d9fbf452124f786a11e31af00a010f55b70b47143"
+  },
+  "K005": {
+    "revision": 10,
+    "release_content_hash": "e5f9e086503f681e4c7bd1d66cb93342b6057f4797e4b2673c5cbfc788bc9d4a"
+  },
+  "K007": {
+    "revision": 10,
+    "release_content_hash": "9cda3b50f14729b0f737ec36ec5f87c5f12dfb4d8814418bb444632a474b4681"
+  },
+  "K009": {
+    "revision": 10,
+    "release_content_hash": "5231d59c6da705cb04001d0b175f444f0fa60285505da8765f4012175c735d89"
+  },
+  "K010": {
+    "revision": 8,
+    "release_content_hash": "eee2292829e1d0f337955055f6f69e0aec8a84e7dab98ba5a83bba618cad3e20"
+  },
+  "K011": {
+    "revision": 8,
+    "release_content_hash": "f691f22050756c61d820cff94813026328de14d31199b97f40140246c4dcbb80"
+  },
+  "K012": {
+    "revision": 8,
+    "release_content_hash": "f8c74ed495cc468ffb2dc2dad75601fcbff9ee7c3f48e075da129d6285e7af11"
+  },
+  "K013": {
+    "revision": 8,
+    "release_content_hash": "a72d7a8e9c6ca8f52f7b0c25ec0c6b99eb91e58a52052ee7ea63979cb8492db2"
+  },
+  "K014": {
+    "revision": 8,
+    "release_content_hash": "2a1eadd465a936959d25115114859895ddfe8b82fba635aa6fd4ce4081e1a3b1"
+  },
+  "K015": {
+    "revision": 8,
+    "release_content_hash": "1506f675449d3e96f265a0a9a99d4227d1630503addeaf97145e6e9880469b9b"
+  }
+}
