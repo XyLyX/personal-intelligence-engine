@@ -12,6 +12,27 @@ export function contentHash(entry) {
   const { approval, content_hash, status, ...body } = entry;
   return createHash("sha256").update(canonical(body)).digest("hex");
 }
+function validEntryShape(entry) {
+  const type = entry.entry_type ?? "sourced_interpretation";
+  if (type === "methodology") {
+    return entry.scope === "methodology" && entry.theme === undefined && entry.concern === undefined
+      && nonempty(entry.observation) && nonempty(entry.rationale)
+      && Array.isArray(entry.sources) && entry.sources.length > 0
+      && entry.sources.every(source => source.kind === "locked_specification"
+        && ["id","title","location","evidence"].every(key => nonempty(source[key])));
+  }
+  if (!themes.includes(entry.theme) || !concerns.includes(entry.concern)
+      || !nonempty(entry.question) || !entry.question.trim().endsWith("?")
+      || !nonempty(entry.rationale) || !Array.isArray(entry.sources) || !entry.sources.length) return false;
+  if (type === "product_convention") {
+    return entry.provenance?.kind === "LOSHUTALK_EDITORIAL_CONVENTION"
+      && nonempty(entry.provenance.editorial_basis)
+      && entry.sources.every(source => source.kind === "internal_editorial_record"
+        && ["id","title","location","evidence"].every(key => nonempty(source[key])));
+  }
+  return type === "sourced_interpretation" && entry.sources.every(source =>
+    ["id","author","title","edition","tradition","location","evidence"].every(key => nonempty(source[key])));
+}
 // Private foundation only. Approval ledger must be supplied by trusted editorial storage,
 // never by a request or by the candidate itself.
 export function loadApproved(entries, ledger, founderId) {
@@ -22,10 +43,7 @@ export function loadApproved(entries, ledger, founderId) {
     seen.add(e.id);
     if (e.status !== "APPROVED") continue;
     if (e.methodology_version !== "loshu-v1" || e.content_hash !== contentHash(e) ||
-      !themes.includes(e.theme) || !concerns.includes(e.concern) ||
-      !nonempty(e.question) || !e.question.trim().endsWith("?") ||
-      !nonempty(e.rationale) || !Array.isArray(e.sources) || !e.sources.length ||
-      !e.sources.every(s=>["id","author","title","edition","tradition","location","evidence"].every(k=>nonempty(s[k]))) ||
+      !validEntryShape(e) ||
       !Array.isArray(e.exclusions) || !Array.isArray(e.contradictions) || e.contradictions.some(c=>c.resolution !== "RESOLVED")) throw Error("Invalid approved content");
     const records = ledger.filter(a=>a.id===e.id && a.revision===e.revision && a.content_hash===e.content_hash);
     if(records.length!==1) throw Error("Missing or ambiguous approval");
@@ -40,7 +58,7 @@ export function loadApproved(entries, ledger, founderId) {
 // Returns evidence-linked questions, not new claims or numerical calculations.
 export function compose(entries, claims, concern, ledger, founderId) {
   if(!concerns.includes(concern)) throw Error("Invalid concern");
-  return loadApproved(entries,ledger,founderId).filter(e=>e.concern===concern).flatMap(e=>{
+  return loadApproved(entries,ledger,founderId).filter(e=>e.entry_type!=="methodology" && e.concern===concern).flatMap(e=>{
     const c=claims.find(c=>c.category==="CONTEXTUAL" && c.context_focus===concern && c.theme===e.theme && c.methodology_version==="loshu-v1" && c.signal_refs?.length);
     return c ? [{entry_id:e.id,revision:e.revision,content_hash:e.content_hash,question:e.question,claim_ref:c.claim_id,signal_refs:[...c.signal_refs]}] : [];
   });
