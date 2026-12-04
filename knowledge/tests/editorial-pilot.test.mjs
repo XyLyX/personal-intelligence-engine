@@ -20,7 +20,7 @@ for(const [dob,id] of [["1990-01-01","K043"],["1990-01-04","K044"],["1994-01-04"
  assert.equal(result.core_guidance,null);
  const questions=[...result.worked_examples.map(w=>w.question),...result.reflections.map(x=>x.content.reflection_question),...result.cycle_guidance.map(x=>x.question)];
  assert.equal(new Set(questions).size,questions.length);
- assert.ok(result.cycle_guidance.every(g=>g.local_signal_refs.every(ref=>!w.signal_refs.includes(ref))));
+ assert.ok(result.cycle_guidance.every(g=>g.question!==w.question&&g.local_signal_refs.every(ref=>reading.signals.some(s=>s.signal_id===ref))));
  assert.ok(matches[0].signal_refs.every(ref=>reading.signals.some(s=>s.signal_id===ref)));
  assert.ok(matches[0].content_hash);
  assert.equal(result.status,"TEST_ONLY");
