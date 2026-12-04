@@ -11,7 +11,9 @@ function drawDays(){const y=+year.value,m=+month.value;el("birth-days").replaceC
 function openCalendar(){const parts=dob.value.split("/");if(parts.length===3&&year.querySelector('option[value="'+Number(parts[2])+'"]')){year.value=parts[2];month.value=String(Number(parts[1])-1);}drawDays();el("calendar").hidden=false;}
 dob.addEventListener("click",openCalendar);el("calendar-open").onclick=openCalendar;el("calendar-close").onclick=()=>{el("calendar").hidden=true;dob.focus();};year.onchange=month.onchange=drawDays;
 function normalizedDob(){const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dob.value);if(!m)throw Error("Enter your birth date as DD/MM/YYYY.");return m[3]+"-"+m[2]+"-"+m[1];}
-for(const focus of Object.keys(prompts)){const label=document.createElement("label"),radio=document.createElement("input");radio.type="radio";radio.name="focus";radio.value=focus;radio.required=true;const name=document.createElement("strong"),question=document.createElement("small");name.textContent=focus;question.textContent=prompts[focus];label.append(radio,name,question);radio.addEventListener("change",()=>{el("birth").hidden=false;});el("choices").append(label);}
+const betaConcerns=["Relationships","Career and business","Life direction","Personal growth"];
+for(const focus of betaConcerns){const label=document.createElement("label"),radio=document.createElement("input");radio.type="radio";radio.name="focus";radio.value=focus;radio.required=true;const name=document.createElement("strong"),question=document.createElement("small");name.textContent=focus;question.textContent=prompts[focus];label.append(radio,name,question);radio.addEventListener("change",()=>{el("birth").hidden=false;});el("choices").append(label);}
+el("choices").after(node("p","Family and harmony and Money and resources are in development."));
 const themeCopy={
 IDENTITY:["Identity and individuality","What matters to you when you make a choice independently?"],
 RELATIONSHIP:["Connection and mutual understanding","Where could a more open conversation improve an important relationship?"],
