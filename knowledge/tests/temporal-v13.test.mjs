@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import catalogue from "../interpretations/consolidated.v14.classified-review.json" with {type:"json"};
+import catalogue from "../interpretations/consolidated.v15.remediation-review.json" with {type:"json"};
 import {readProfile} from "../../prototype/reading.mjs";
 import {composeConsolidated} from "../schemas/consolidated-composition.mjs";
 import {calculateCycles} from "../../vectors/adapters/cycles.ts";
@@ -8,7 +8,7 @@ import {calculateTraceRegistry,assertTraceClosure} from "../../vectors/adapters/
 import {deriveGridSignal,deriveValueSignal} from "../../vectors/adapters/signals.ts";
 import {loadTestDictionary} from "../../vectors/adapters/dictionaryFixtures.ts";
 import {detectRelationships} from "../../vectors/adapters/relationships.ts";
-test("V14 all temporal triples using real dates",()=>{
+test("V15 all temporal triples using real dates",()=>{
  const dob="1984-04-24",timezone="Asia/Dubai",focus="Career and business",concern="career-business";
  const base=readProfile(JSON.stringify({dob,timezone,focus}));
  const dictionary=loadTestDictionary(),seen=new Set(),reduce=n=>1+(n-1)%9;
