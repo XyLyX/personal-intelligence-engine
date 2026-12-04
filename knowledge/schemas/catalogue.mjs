@@ -21,16 +21,18 @@ function validEntryShape(entry) {
       && entry.sources.every(source => source.kind === "locked_specification"
         && ["id","title","location","evidence"].every(key => nonempty(source[key])));
   }
-  if (!themes.includes(entry.theme) || !concerns.includes(entry.concern)
+  if (!concerns.includes(entry.concern)
       || !nonempty(entry.question) || !entry.question.trim().endsWith("?")
       || !nonempty(entry.rationale) || !Array.isArray(entry.sources) || !entry.sources.length) return false;
   if (type === "product_convention") {
-    return entry.provenance?.kind === "LOSHUTALK_EDITORIAL_CONVENTION"
+    return entry.theme === undefined && Array.isArray(entry.themes) && entry.themes.length > 0
+      && new Set(entry.themes).size === entry.themes.length && entry.themes.every(theme => themes.includes(theme))
+      && entry.provenance?.kind === "LOSHUTALK_EDITORIAL_CONVENTION"
       && nonempty(entry.provenance.editorial_basis)
       && entry.sources.every(source => source.kind === "internal_editorial_record"
         && ["id","title","location","evidence"].every(key => nonempty(source[key])));
   }
-  return type === "sourced_interpretation" && entry.sources.every(source =>
+  return type === "sourced_interpretation" && themes.includes(entry.theme) && entry.sources.every(source =>
     ["id","author","title","edition","tradition","location","evidence"].every(key => nonempty(source[key])));
 }
 // Private foundation only. Approval ledger must be supplied by trusted editorial storage,
@@ -59,7 +61,7 @@ export function loadApproved(entries, ledger, founderId) {
 export function compose(entries, claims, concern, ledger, founderId) {
   if(!concerns.includes(concern)) throw Error("Invalid concern");
   return loadApproved(entries,ledger,founderId).filter(e=>e.entry_type!=="methodology" && e.concern===concern).flatMap(e=>{
-    const c=claims.find(c=>c.category==="CONTEXTUAL" && c.context_focus===concern && c.theme===e.theme && c.methodology_version==="loshu-v1" && c.signal_refs?.length);
+    const c=claims.find(c=>c.category==="CONTEXTUAL" && c.context_focus===concern && (e.entry_type==="product_convention" ? e.themes.includes(c.theme) : c.theme===e.theme) && c.methodology_version==="loshu-v1" && c.signal_refs?.length);
     return c ? [{entry_id:e.id,revision:e.revision,content_hash:e.content_hash,question:e.question,claim_ref:c.claim_id,signal_refs:[...c.signal_refs]}] : [];
   });
 }
