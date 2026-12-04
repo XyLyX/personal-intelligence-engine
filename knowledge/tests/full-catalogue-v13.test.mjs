@@ -21,3 +21,28 @@ for(const dob of ["1990-01-01","1990-01-04","1994-01-04","1984-04-24","1988-08-0
  });
  }
 }
+
+test("V13 all reachable core pairs across six concerns",()=>{
+ const pairs=new Map();
+ for(let y=1970;y<=1999&&pairs.size<81;y++)for(let m=1;m<=12&&pairs.size<81;m++)for(let day=1;day<=28&&pairs.size<81;day++){
+  const dob=[y,String(m).padStart(2,"0"),String(day).padStart(2,"0")].join("-");
+  const reduce=n=>1+(n-1)%9;
+  const key=reduce(day)+":"+reduce([...dob.replaceAll("-","")].reduce((a,b)=>a+Number(b),0));
+  if(!pairs.has(key))pairs.set(key,dob);
+ }
+ assert.equal(pairs.size,81);
+ let count=0;
+ for(const [key,dob] of pairs)for(const [focus,concern] of [["Career and business","career-business"],["Money and resources","money-resources"],["Relationships","relationships"],["Family and harmony","family-harmony"],["Life direction","life-direction"],["Personal growth","personal-growth"]]){
+  const reading=readProfile(JSON.stringify({dob,timezone:"Asia/Dubai",focus}));
+  const core=reading.signals.filter(s=>["DRIVER","CONDUCTOR"].includes(s.source));
+  assert.equal(["DRIVER","CONDUCTOR"].map(source=>core.find(s=>s.source===source).value).join(":"),key);
+  const result=composeConsolidated(reading,catalogue,concern);
+  const ids=new Set(reading.signals.map(s=>s.signal_id));
+  assert.ok(result.core_guidance||result.worked_examples.some(w=>core.every(s=>w.signal_refs.includes(s.signal_id))));
+  for(const item of [...result.observations,...result.original_applicable,...result.reflections,...result.worked_examples,...result.cycle_guidance,...result.interactions])assert.ok(item.signal_refs.every(id=>ids.has(id)));
+  const questions=[...result.worked_examples.map(w=>w.question),...(result.core_guidance?.components.map(c=>c.question)??[]),...result.reflections.map(r=>r.content.reflection_question),...result.cycle_guidance.map(c=>c.question)];
+  assert.equal(new Set(questions).size,questions.length,key+" "+concern);
+  count++;
+ }
+ assert.equal(count,486);
+});
