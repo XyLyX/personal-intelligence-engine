@@ -1,0 +1,519 @@
+{
+  "release_status": "TEST_ONLY",
+  "entries": [
+    {
+      "id": "K001",
+      "revision": 2,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 1,
+      "themes": [
+        "IDENTITY",
+        "ACTION"
+      ],
+      "concern": "career-business",
+      "question": "When you initiate a project, which decisions benefit from your personal ownership and which benefit from shared input?",
+      "traditional_association": "Sun",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 1
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 1 associated with Sun",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 1",
+          "evidence": "IDENTITY, ACTION",
+          "scope": "Internal test mapping only"
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        }
+      ],
+      "approval": null
+    },
+    {
+      "id": "K002",
+      "revision": 2,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 2,
+      "themes": [
+        "RELATIONSHIP",
+        "HARMONY"
+      ],
+      "concern": "relationships",
+      "question": "When you and someone close disagree, what helps you preserve connection without giving up your own perspective?",
+      "traditional_association": "Moon",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 2
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 2 associated with Moon",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 2",
+          "evidence": "RELATIONSHIP, HARMONY",
+          "scope": "Internal test mapping only"
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        }
+      ],
+      "approval": null
+    },
+    {
+      "id": "K003",
+      "revision": 2,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 3,
+      "themes": [
+        "EXPRESSION",
+        "LEARNING"
+      ],
+      "concern": "personal-growth",
+      "question": "What have you learned recently that you would like to explain, practise or share rather than simply retain?",
+      "traditional_association": "Jupiter",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 3
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 3 associated with Jupiter",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 3",
+          "evidence": "EXPRESSION, LEARNING",
+          "scope": "Internal test mapping only"
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        }
+      ],
+      "approval": null
+    },
+    {
+      "id": "K004",
+      "revision": 2,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 4,
+      "themes": [
+        "STRUCTURE",
+        "ACTION"
+      ],
+      "concern": "career-business",
+      "question": "Which recurring professional task benefits from a clear process, and where does improvisation work better?",
+      "traditional_association": "Rahu",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 4
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 4 associated with Rahu",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 4",
+          "evidence": "STRUCTURE, ACTION",
+          "scope": "Internal test mapping only"
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        }
+      ],
+      "approval": null
+    },
+    {
+      "id": "K005",
+      "revision": 2,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 5,
+      "themes": [
+        "ADAPTABILITY",
+        "EXPRESSION"
+      ],
+      "concern": "life-direction",
+      "question": "When your plans change, what helps you distinguish a useful adjustment from abandoning a priority too soon?",
+      "traditional_association": "Mercury",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 5
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 5 associated with Mercury",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 5",
+          "evidence": "ADAPTABILITY, EXPRESSION",
+          "scope": "Internal test mapping only"
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        }
+      ],
+      "approval": null
+    },
+    {
+      "id": "K006",
+      "revision": 2,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 6,
+      "themes": [
+        "RESPONSIBILITY",
+        "RELATIONSHIP",
+        "HARMONY"
+      ],
+      "concern": "family-harmony",
+      "question": "Which family responsibilities feel mutually agreed, and which would benefit from a clearer conversation about expectations?",
+      "traditional_association": "Venus",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 6
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 6 associated with Venus",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 6",
+          "evidence": "RESPONSIBILITY, RELATIONSHIP, HARMONY",
+          "scope": "Internal test mapping only"
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        }
+      ],
+      "approval": null
+    },
+    {
+      "id": "K007",
+      "revision": 2,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 7,
+      "themes": [
+        "REFLECTION",
+        "LEARNING"
+      ],
+      "concern": "personal-growth",
+      "question": "Which recent experience deserves a closer look before you decide what lesson to carry forward?",
+      "traditional_association": "Ketu",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 7
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 7 associated with Ketu",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 7",
+          "evidence": "REFLECTION, LEARNING",
+          "scope": "Internal test mapping only"
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        }
+      ],
+      "approval": null
+    },
+    {
+      "id": "K008",
+      "revision": 2,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 8,
+      "themes": [
+        "RESOURCE",
+        "STRUCTURE"
+      ],
+      "concern": "money-resources",
+      "question": "How do your current commitments reflect the way you want to allocate time, money and attention?",
+      "traditional_association": "Saturn",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 8
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 8 associated with Saturn",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 8",
+          "evidence": "RESOURCE, STRUCTURE",
+          "scope": "Internal test mapping only"
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        }
+      ],
+      "approval": null
+    },
+    {
+      "id": "K009",
+      "revision": 2,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 9,
+      "themes": [
+        "ACTION",
+        "VISION"
+      ],
+      "concern": "life-direction",
+      "question": "Which current action serves a longer-term goal, and which activity merely keeps you busy?",
+      "traditional_association": "Mars",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 9
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 9 associated with Mars",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 9",
+          "evidence": "ACTION, VISION",
+          "scope": "Internal test mapping only"
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        }
+      ],
+      "approval": null
+    }
+  ]
+}
