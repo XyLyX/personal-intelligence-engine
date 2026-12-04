@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -25,3 +27,9 @@ jobs:
           path: ci/first-slot-composition-evidence.json
           if-no-files-found: warn
           retention-days: 30
+      - run: node knowledge/reviews/verify-first-slot-attestations.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first-slot-attestation-verification
+          path: ci/first-slot-attestation-verification.json
+          if-no-files-found: error
