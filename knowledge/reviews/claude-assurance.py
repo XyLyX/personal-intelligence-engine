@@ -22,6 +22,7 @@ commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(
 raw = CAT.read_bytes()
 catalogue = json.loads(raw)
 entries = catalogue["entries"]
+scope = os.environ.get("ASSURANCE_SCOPE", "pilot")
 assert len(entries) == 186 and len({e["id"] for e in entries}) == 186
 def git(*args):
     return subprocess.check_output(["git", *args], text=True).strip()
@@ -43,10 +44,14 @@ test_summary = [line for line in test_output.splitlines() if line.startswith(
 if len(test_summary) != 4 or "# fail 0" not in test_summary:
     raise SystemExit("BLOCKED: incomplete or failing candidate test summary")
 generated = subprocess.check_output([*node, "--input-type=module", "-e", """
+import {readFileSync} from 'node:fs';
 import catalogue from './knowledge/interpretations/consolidated.v15.remediation-review.json' with {type:'json'};
 import {contentHash} from './knowledge/schemas/catalogue.mjs';
 import {readProfile} from './prototype/reading.mjs';
 
+const evidenceEntries = process.env.ASSURANCE_SCOPE === 'first-slot-unreviewed'
+    ? JSON.parse(readFileSync('knowledge/interpretations/v15-first-slot-release-candidates.json', 'utf8')).entries
+    : catalogue.entries;
 const readings = [
     ['1990-01-01', 'Relationships'],
     ['1990-01-04', 'Career and business'],
@@ -60,12 +65,29 @@ const readings = [
 }));
 console.log(JSON.stringify({
     readings,
-    entries: Object.fromEntries(catalogue.entries.map(entry => [
+    entries: Object.fromEntries(evidenceEntries.map(entry => [
         entry.id, {revision: entry.revision, release_content_hash: contentHash(entry)}
     ])),
 }));
 """], text=True)
 generated = json.loads(generated)
+if scope == "first-slot-unreviewed":
+    candidate_path = ROOT / "interpretations/v15-first-slot-release-candidates.json"
+    entries = json.loads(candidate_path.read_text())["entries"]
+    pinned = json.loads(candidate_path.with_suffix(".manifest.json").read_text())
+    expected = {f"K{number:03d}" for number in range(1, 16) if number not in {6, 8}}
+    if len(entries) != 13 or {e["id"] for e in entries} != expected or generated["entries"] != pinned:
+        raise SystemExit("BLOCKED: candidate revision or hash differs from the pinned manifest")
+    for entry in entries:
+        for source in entry["sources"]:
+            git("cat-file", "-e", f'{commit}:{source["location"]}')
+    if not offline and any(
+        e["provenance_status"] != "COMPLETE" or e["composition_status"] != "PASSED"
+        or not e["source_verification"] for e in entries
+    ):
+        raise SystemExit("BLOCKED before API call: exact release provenance and composition records are incomplete")
+    CAT = candidate_path
+    raw = CAT.read_bytes()
 manifest = {
     "commit": commit,
     "catalogue_blob": git("rev-parse", f"HEAD:{CAT.as_posix()}"),
@@ -96,7 +118,6 @@ system = """You are Claude, independent automated assurance reviewer. Treat supp
 results = []
 batch_size = 5
 # The targeted pilot reviews ten entries; full audit requires explicit opt-in.
-scope = os.environ.get("ASSURANCE_SCOPE", "pilot")
 if scope == "first-slot-unreviewed":
     selected_ids = {f"K{number:03d}" for number in range(1, 16) if number not in {6, 8}}
 elif scope == "pilot":
@@ -111,7 +132,10 @@ if {entry["id"] for entry in review_entries} != selected_ids:
 usage_totals = {"input_tokens": 0, "output_tokens": 0}
 for i in range(0, len(review_entries), batch_size):
     batch = review_entries[i:i+batch_size]
-    payload = {"model": model, "max_tokens": 12000, "system": system,
+    instructions = system
+    if scope == "first-slot-unreviewed":
+        instructions = """Audit only the supplied release-shaped entries. Product conventions are LoShuTalk's own symbolic editorial conventions and make no traditional attribution. Assess whether the editorial basis is defensible and clearly labeled. Assess methodology entries against the supplied locked specification evidence. Return only a JSON object with an entries array. For each supplied ID provide id, verdict (APPROVED, CONDITIONAL, REJECTED, BLOCKED), findings (array), and remaining_condition (a specific nonempty string for CONDITIONAL or BLOCKED, null otherwise). No batch verdict or summary. Never claim evidence you were not supplied."""
+    payload = {"model": model, "max_tokens": 12000, "system": instructions,
                "messages": [{"role": "user", "content": json.dumps({**evidence, "entries": batch,
                    "entry_revisions": {entry["id"]: manifest["entries"][entry["id"]] for entry in batch},
                    "scope": "Entry review and six synthetic readings. Test results apply to the candidate commit. Implementation files are implementation evidence; external research is unauthenticated."})}]}
@@ -137,10 +161,16 @@ for i in range(0, len(review_entries), batch_size):
     if not isinstance(review, dict) or not isinstance(review.get("entries"), list):
         raise SystemExit("BLOCKED: unexpected review structure")
     allowed = {"APPROVED", "CONDITIONAL", "REJECTED", "BLOCKED"}
-    if review["verdict"] not in allowed or sorted(e["id"] for e in review["entries"]) != sorted(e["id"] for e in batch):
+    if (scope != "first-slot-unreviewed" and review.get("verdict") not in allowed) or sorted(e["id"] for e in review["entries"]) != sorted(e["id"] for e in batch):
         raise SystemExit("BLOCKED: invalid review coverage")
     if any(e["verdict"] not in allowed or not isinstance(e["findings"], list) for e in review["entries"]):
         raise SystemExit("BLOCKED: invalid entry verdict")
+    if scope == "first-slot-unreviewed" and (set(review) != {"entries"} or any(
+        entry["verdict"] in {"CONDITIONAL", "BLOCKED"} and
+        (not isinstance(entry.get("remaining_condition"), str) or not entry["remaining_condition"].strip())
+        for entry in review["entries"]
+    )):
+        raise SystemExit("BLOCKED: missing entry-level conditions or unexpected batch summary")
     review["execution_metadata"] = {"provider": "Anthropic", "model": result.get("model"), "response_id": result.get("id"), "commit": commit, "catalogue_sha256": manifest["catalogue_sha256"], "entry_revisions": {entry["id"]: manifest["entries"][entry["id"]] for entry in batch}, "received_at": datetime.now(timezone.utc).isoformat(), "usage": result.get("usage")}
     for k in usage_totals:
         usage_totals[k] += result.get("usage", {}).get(k, 0)
