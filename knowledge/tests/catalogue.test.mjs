@@ -81,3 +81,23 @@ test("reading endpoint preserves team authentication and never falls back to dra
  process.env.LOSHUTALK_READING_MODE="release";
  assert.equal((await readingEndpoint(request,{})).status,503);
 });
+
+test("release types retain verified sources and revision-bound founder approval", () => {
+ const {e,ledger} = fixture();
+ for(const kind of ["product_convention","methodology"]){
+  const {theme,concern,...base}=e;
+  const entry={...base,entry_type:kind,status:"RELEASED",provenance_status:"COMPLETE",composition_status:"PASSED",
+   sources:[{id:"TEST",title:"Synthetic evidence",location:"Test",evidence:"Synthetic evidence only",
+    kind:kind==="methodology"?"locked_specification":"internal_editorial_record"}],
+   source_verification:[{id:"TEST",independent_check:"VERIFIED",reviewer:"SYNTHETIC",location:"Test"}],
+   ...(kind==="methodology"?{scope:"methodology",observation:"Frequency is a count."}
+    :{themes:[theme,"ACTION"],concern,provenance:{kind:"LOSHUTALK_EDITORIAL_CONVENTION",editorial_basis:"Synthetic convention"}})};
+  entry.content_hash=contentHash(entry);
+  const approvals=[{...ledger[0],content_hash:entry.content_hash}];
+  const approved=releasedEntries([entry],approvals,founder);
+  assert.equal(approved.length,1);
+  assert.throws(()=>releasedEntries([entry],ledger,founder));
+  const claim={category:"CONTEXTUAL",context_focus:"relationships",theme:"ACTION",methodology_version:"loshu-v1",signal_refs:["synthetic"],claim_id:"synthetic"};
+  assert.equal(compose(approved,[claim],"relationships",approvals,founder).length,kind==="methodology"?0:1);
+ }
+});
