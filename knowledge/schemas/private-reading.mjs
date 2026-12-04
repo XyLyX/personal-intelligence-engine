@@ -1,6 +1,6 @@
 import {readProfile} from "../../prototype/reading.mjs";
 import {composeConsolidated} from "./consolidated-composition.mjs";
-import catalogue from "../interpretations/consolidated.v6.review.json" with {type:"json"};
+import catalogue from "../interpretations/consolidated.v7.review.json" with {type:"json"};
 const concerns={"Relationships":"relationships","Career and business":"career-business","Family and harmony":"family-harmony","Money and resources":"money-resources","Life direction":"life-direction","Personal growth":"personal-growth"};
 // Internal editorial entry point only. Not registered as a web endpoint.
 export function readPrivateCatalogue(body){
