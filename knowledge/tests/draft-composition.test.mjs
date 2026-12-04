@@ -9,7 +9,8 @@ test("all actual drafts invisible to release gate",()=>assert.deepEqual(released
 test("status promotion alone rejected",()=>assert.throws(()=>releasedEntries([{...entries[0],status:"RELEASED"}],[],"TEST_FOUNDER")));
 const profiles=["1984-04-24","1990-01-01","1988-08-08","1999-09-09","2000-02-29"];
 const focuses=[["Career and business","career-business"],["Relationships","relationships"],["Personal growth","personal-growth"]];
-for(const dob of profiles)for(const [focus,concern] of focuses)test(dob+" "+focus,()=>{
+for(const dob of profiles)for(const [focus,concern] of focuses)test(dob+" "+focus,(t)=>{
+ t.mock.timers.enable({apis:["Date"],now:new Date("2026-12-04T09:00:00Z")});
  const r=readProfile(JSON.stringify({dob,timezone:"Asia/Kolkata",focus}));
  const result=composeDrafts(r,entries,concern);
  const selected=result.reflections;
