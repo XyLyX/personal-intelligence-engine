@@ -35,11 +35,13 @@ test_paths = [
     "knowledge/tests/temporal-v13.test.mjs",
     "knowledge/tests/v15-reading-evidence.test.mjs",
 ]
-test_output = subprocess.check_output([*node, "--test", *test_paths], text=True)
+test_output = subprocess.check_output([*node, "--test", "--test-reporter=tap", *test_paths], text=True)
 (OUT / "validation.tap").write_text(test_output)
 test_summary = [line for line in test_output.splitlines() if line.startswith(
     ("# tests ", "# pass ", "# fail ", "# skipped ")
 )]
+if len(test_summary) != 4 or "# fail 0" not in test_summary:
+    raise SystemExit("BLOCKED: incomplete or failing candidate test summary")
 generated = subprocess.check_output([*node, "--input-type=module", "-e", """
 import catalogue from './knowledge/interpretations/consolidated.v15.remediation-review.json' with {type:'json'};
 import {contentHash} from './knowledge/schemas/catalogue.mjs';
