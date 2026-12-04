@@ -70,7 +70,7 @@ export function composeConsolidated(reading,catalogue,concern){
  const coreGuidance=coreAtoms.every(x=>x.entry)?{
   classification:"RULE_COMPOSED_EDITORIAL_DRAFT",private_only:true,
   shared_themes:shared,signal_refs:core.map(s=>s.signal_id),
-  components:coreAtoms.map(({signal,entry})=>({...ref(entry),source:signal.source,signal_ref:signal.signal_id,question:entry.editorial_content.reflection_question})),
+  components:coreAtoms.map(({signal,entry})=>({...ref(entry),source:signal.source,signal_ref:signal.signal_id,question:entry.editorial_content.reflection_question,context:entry.editorial_content.contextual_relevance,balanced_lens:entry.editorial_content.balanced_lens,exercise:entry.editorial_content.practical_exercise})),
   synthesis_question:shared.length?"Where do these two perspectives address the same practical issue, and what concrete experience would help you assess their usefulness?":"Which of these two perspectives is more relevant to the situation you chose, and what would considering the other add?",
   exclusions:["No inferred conflict, compatibility, destiny or cross-layer reinforcement."],
   provenance_status:"INCOMPLETE"
@@ -84,7 +84,7 @@ export function composeConsolidated(reading,catalogue,concern){
    if(!atom)continue;
    const obs=observations.find(o=>o.signal_refs.includes(cycle.signal_id));
    if(!obs)continue;
-   cycleGuidance.push({classification:"RULE_COMPOSED_EDITORIAL_DRAFT",theme:ev.theme,evidence_ref:ev.evidence_id,display:ev.display,qualifying_layers:ev.qualifying_layers,signal_refs:signals.filter(s=>represented(s)&&s.themes.includes(ev.theme)&&ev.qualifying_layers.includes(s.layer)).map(s=>s.signal_id),local_signal_refs:[...fs.map(s=>s.signal_id),cycle.signal_id],horizon:horizons[cycle.source],context_atom:ref(atom),cycle_atom:{entry_id:obs.entry_id,revision:obs.revision,content_hash:obs.content_hash},question:atom.editorial_content.reflection_question,review_prompt:"Consider an actual example within your chosen "+horizons[cycle.source]+" review horizon; the cycle does not predict its occurrence.",private_only:true});
+   cycleGuidance.push({classification:"RULE_COMPOSED_EDITORIAL_DRAFT",theme:ev.theme,evidence_ref:ev.evidence_id,display:ev.display,qualifying_layers:ev.qualifying_layers,signal_refs:signals.filter(s=>represented(s)&&s.themes.includes(ev.theme)&&ev.qualifying_layers.includes(s.layer)).map(s=>s.signal_id),local_signal_refs:[...fs.map(s=>s.signal_id),cycle.signal_id],horizon:horizons[cycle.source],context_atom:ref(atom),cycle_atom:{entry_id:obs.entry_id,revision:obs.revision,content_hash:obs.content_hash},question:obs.content.reflection_question??atom.editorial_content.reflection_question,context:atom.editorial_content.contextual_relevance,temporal_context:obs.content.contextual_relevance,temporal_exercise:obs.content.practical_exercise,review_prompt:"Consider an actual example within your chosen "+horizons[cycle.source]+" review horizon; the cycle does not predict its occurrence.",private_only:true});
   }
  }
  const uniqueCycleGuidance=cycleGuidance.filter((g,i,a)=>a.findIndex(x=>x.theme===g.theme&&x.horizon===g.horizon&&x.question===g.question)===i);
@@ -100,7 +100,11 @@ export function composeConsolidated(reading,catalogue,concern){
  const activeCore=worked.some(w=>core.every(s=>w.signal_refs.includes(s.signal_id)))?null:coreGuidance;
  const priorityQuestions=new Set([...worked.map(w=>w.question),...(activeCore?.components.map(x=>x.question)??[]),...observations.filter(o=>o.content.practical_exercise?.concern===concern).map(o=>o.content.reflection_question)]);
  const prioritySignals=new Set(worked.flatMap(w=>w.signal_refs));
- for(const item of reflections){if(selected.length>=Math.max(0,3-worked.length))break;if(priorityQuestions.has(item.content.reflection_question)||item.signal_refs.some(id=>prioritySignals.has(id)))continue;const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length>=Math.max(0,3-worked.length))break;}
+ const rankedReflections=[...reflections].sort((a,b)=>{
+  const score=x=>x.signal_refs.reduce((sum,id)=>sum+(core.some(s=>s.signal_id===id)?2:1),0);
+  return score(b)-score(a)||a.entry_id.localeCompare(b.entry_id);
+ });
+ for(const item of rankedReflections){if(selected.length>=Math.max(0,3-worked.length))break;if(priorityQuestions.has(item.content.reflection_question)||item.signal_refs.some(id=>prioritySignals.has(id)))continue;const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length>=Math.max(0,3-worked.length))break;}
  const emittedQuestions=new Set([...priorityQuestions,...selected.map(s=>s.content.reflection_question)]);
  const distinctCycles=uniqueCycleGuidance.filter(g=>{if(emittedQuestions.has(g.question))return false;emittedQuestions.add(g.question);return true;});
  return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,core_guidance:activeCore,cycle_guidance:distinctCycles,reflections:selected,unavailable:!selected.length&&!worked.length};
