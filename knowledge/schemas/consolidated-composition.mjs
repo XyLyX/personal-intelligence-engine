@@ -1,0 +1,36 @@
+import {contentHash} from "./catalogue.mjs";
+import {detectRelationships} from "../../vectors/adapters/relationships.ts";
+const represented=s=>s.source!=="GRID"||s.frequency>0;
+export function composeConsolidated(reading,catalogue,concern){
+ if(reading.status!=="TEST_ONLY"||reading.methodology!=="loshu-v1"||catalogue.release_status!=="TEST_ONLY"||catalogue.entries.some(e=>e.status!=="DRAFT"))throw Error("Private catalogue only");
+ const signals=reading.signals, core=signals.filter(s=>["DRIVER","CONDUCTOR"].includes(s.source)), grid=signals.filter(s=>s.source==="GRID");
+ const foundation=signals.filter(s=>s.layer==="FOUNDATION"&&represented(s));
+ const entries=catalogue.entries, interactions=[], reflections=[], used=new Set();
+ const ref=e=>({entry_id:e.id,revision:e.revision,content_hash:contentHash(e),sources:e.sources??[],provenance_status:e.provenance_status});
+ const add=(e,ss)=>{if(!e||!ss.length)return;const c=e.editorial_content;if(!c.reflection_question||used.has(c.reflection_question))return;used.add(c.reflection_question);reflections.push({...ref(e),signal_refs:ss.map(s=>s.signal_id),content:c,private_only:true});};
+ for(const e of entries.filter(e=>e.kind==="CONTEXT"&&e.concern===concern)){
+  const ss=foundation.filter(s=>(s.digit??s.value)===e.applicability.any_represented_grid_or_core);add(e,ss);
+ }
+ const observations=[];
+ for(const e of entries.filter(e=>["GRID","DRIVER","CONDUCTOR","PERSONAL_YEAR","PERSONAL_MONTH","PERSONAL_DAY"].includes(e.kind))){
+  const a=e.applicability;
+  const ss=signals.filter(s=>s.source===a.source&&(s.source==="GRID"?s.digit===a.digit&&(a.frequency.eq!==undefined?s.frequency===a.frequency.eq:s.frequency>=a.frequency.min):s.value===a.value));
+  if(ss.length)observations.push({...ref(e),signal_refs:ss.map(s=>s.signal_id),content:e.editorial_content});
+ }
+ const pair=entries.find(e=>e.kind==="CORE_PAIR");
+ if(core.length!==2||!pair)throw Error("Missing core evidence");
+ const shared=core[0].themes.filter(t=>core[1].themes.includes(t));
+ interactions.push({...ref(pair),rule:"IR02",shared_themes:shared,distinct_themes:core.map(s=>({source:s.source,themes:s.themes.filter(t=>!shared.includes(t))})),signal_refs:core.map(s=>s.signal_id),interpretation:"Shared or distinct foundation themes only; no conflict inferred."});
+ for(const g of grid)for(const c of core){
+  const themes=g.themes.filter(t=>c.themes.includes(t));if(!themes.length)continue;
+  interactions.push({rule:represented(g)?"IR01":"IR03",themes,signal_refs:[g.signal_id,c.signal_id],interpretation:represented(g)?"Shared foundation theme, not cross-layer reinforcement.":"Absent digit and represented core association are separate; no compensation or alignment."});
+ }
+ for(const ev of detectRelationships(signals).evidence.filter(e=>e.display!=="NEUTRAL")){
+  const e=entries.find(e=>e.kind==="RELATIONSHIP_EVIDENCE"&&e.applicability.display===ev.display);
+  if(!e)throw Error("Missing relationship catalogue rule");
+  interactions.push({...ref(e),rule:"IR04",theme:ev.theme,display:ev.display,evidence_ref:ev.evidence_id,qualifying_layers:ev.qualifying_layers,signal_refs:signals.filter(s=>represented(s)&&s.themes.includes(ev.theme)&&ev.qualifying_layers.includes(s.layer)).map(s=>s.signal_id)});
+ }
+ const selected=[];
+ for(const item of reflections){const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length===3)break;}
+ return {status:"TEST_ONLY",private_only:true,concern,observations,interactions,reflections:selected,unavailable:!selected.length};
+}
