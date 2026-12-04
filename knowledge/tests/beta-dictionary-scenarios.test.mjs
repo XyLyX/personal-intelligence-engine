@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
+import {loadDictionary,parseDictionaryStream} from "../../vectors/adapters/dictionaryLoader.ts";
+import {calculateTraceRegistry} from "../../vectors/adapters/traceRegistry.ts";
+import {deriveGridSignal} from "../../vectors/adapters/signals.ts";
 import endpoint from "../../netlify/functions/reading.mjs";
 import completed from "../interpretations/v15-first-slot-completed-records.json" with {type:"json"};
 import ledger from "../reviews/v15-first-slot-founder-approval-ledger.json" with {type:"json"};
@@ -22,6 +25,10 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
  const dictionary=readFileSync(new URL("../interpretations/production-dictionary-v0.1.0-candidate.yaml",import.meta.url),"utf8");
  const hash=dictionary.match(/^content_hash: (sha256:[a-f0-9]+)$/m)[1];
  const version="loshutalk-dictionary-v0.1.0-candidate";
+ const checked=loadDictionary(...parseDictionaryStream(dictionary),{expectedVersion:version,engineVersion:"loshu-v1",allowTestOnly:true});
+ assert.equal(checked.ok,true);
+ assert.match(html,/r\.fallback\.themes/);
+ assert.match(html,/r\.fallback\.notice/);
  const scope={
   LOSHUTALK_READING_MODE:"release",
   LOSHUTALK_RELEASE_DICTIONARY:dictionary.replace(/^release_status: TEST_ONLY$/m,"release_status: REVIEWED"),
@@ -46,7 +53,27 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
    }else{
     if(response.status!==200||data.status!=="RELEASED")flags.push("READING_UNAVAILABLE");
     if(data.dictionaryHash!==hash||data.dictionaryVersion!==version)flags.push("DICTIONARY_IDENTITY");
-    if(!data.approvedGuidance?.length)flags.push("NO_CONTEXTUAL_GUIDANCE");
+    if(!data.approvedGuidance?.length){
+     const fallback=data.fallback;
+     const notes=data.methodologyNotes??[];
+     if(!data.grid?.frequencies||!notes.length||fallback?.notice!=="No contextual prompt matched this reading."){
+      flags.push("FALLBACK_GRID_NOTES_OR_NOTICE");
+     }
+     const themes=fallback?.themes??[];
+     if(themes.length<2||new Set(themes.map(theme=>theme.theme)).size!==themes.length)flags.push("FALLBACK_THEME_COUNT");
+     if(data.cycles?.reading_date&&data.grid?.frequencies){
+      const trace=calculateTraceRegistry(dob,data.cycles.reading_date,timezone,"release").find(t=>t.operation==="COUNT_FREQUENCY");
+      for(const item of themes){
+       const count=data.grid.frequencies[item.digit];
+       const mapping=checked.dictionary.interpretations.numbers.find(n=>n.number===item.digit);
+       if(!Number.isInteger(count)||count<1||item.frequency!==count||item.dictionary_hash!==hash
+        ||!mapping?.themes.includes(item.theme)
+        ||deriveGridSignal(item.digit,count,checked.dictionary,trace).signal_id!==item.signal_ref){
+        flags.push("FALLBACK_THEME_TRACE");
+       }
+      }
+     }else flags.push("FALLBACK_THEME_TRACE");
+    }else if(data.fallback!==null)flags.push("UNEXPECTED_FALLBACK");
     if(new Set(visible.map(item=>item.entry_id)).size!==visible.length)flags.push("DUPLICATE_ENTRY");
     if(new Set(visible.map(item=>(item.question??item.text).trim().toLowerCase())).size!==visible.length)flags.push("DUPLICATE_TEXT");
     const concern=focus.toLowerCase().replace(" and ","-").replaceAll(" ","-");
@@ -57,7 +84,7 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
     }
    }
    scenarios.push({profile:index+1,timezone,focus,http_status:response.status,dictionary_hash:data.dictionaryHash,
-    code:data.code,flags,visible:visible.map(item=>({id:item.entry_id,text:item.question??item.text}))});
+    code:data.code,flags,contextual_count:data.approvedGuidance?.length??0,fallback:data.fallback,grid:data.grid,visible:visible.map(item=>({id:item.entry_id,text:item.question??item.text}))});
   }
  }
  mkdirSync("ci",{recursive:true});
@@ -65,5 +92,7 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
   synthetic_release_status:true,enabled, deferred,scenarios},null,2)+"\n");
  assert.equal(scenarios.filter(s=>enabled.includes(s.focus)).length,48);
  assert.equal(scenarios.filter(s=>deferred.includes(s.focus)).length,24);
+ const fallbackCases=scenarios.filter(s=>s.fallback).map(s=>[s.profile,s.focus]);
+ assert.deepEqual(fallbackCases,[[2,"Personal growth"],[6,"Relationships"],[6,"Personal growth"]]);
  assert.deepEqual(scenarios.filter(s=>s.flags.length).map(({profile,focus,flags})=>({profile,focus,flags})),[]);
 });
