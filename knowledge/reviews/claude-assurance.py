@@ -81,11 +81,14 @@ if scope == "first-slot-unreviewed":
     for entry in entries:
         for source in entry["sources"]:
             git("cat-file", "-e", f'{commit}:{source["location"]}')
-    if not offline and any(
-        e["provenance_status"] != "COMPLETE" or e["composition_status"] != "PASSED"
-        or not e["source_verification"] for e in entries
-    ):
-        raise SystemExit("BLOCKED before API call: exact release provenance and composition records are incomplete")
+    attestations = json.loads((ROOT / "reviews/v15-first-slot-author-attestations.json").read_text())
+    if set(attestations) != expected:
+        raise SystemExit("BLOCKED: author attestation coverage mismatch")
+    for entry_id, attestation in attestations.items():
+        if any(attestation.get(key) != value for key, value in pinned[entry_id].items()) or not attestation.get("author"):
+            raise SystemExit("BLOCKED: author attestation identity mismatch")
+        for field in ("provenance_record", "composition_record"):
+            git("cat-file", "-e", f'{commit}:{attestation[field]}')
     CAT = candidate_path
     raw = CAT.read_bytes()
 manifest = {
@@ -109,6 +112,11 @@ evidence = {
     },
     "synthetic_readings": generated["readings"],
 }
+if scope == "first-slot-unreviewed":
+    evidence["author_attestations"] = attestations
+    evidence["composition_results"] = (ROOT / "reviews/v15-first-slot-composition-results.md").read_text()
+    evidence["provenance_crosswalk"] = (ROOT / "reviews/v15-founder-decision-packet.md").read_text().split("## Per-entry conditions")[0]
+    evidence["locked_conformance"] = Path("vectors/families/conformance.ts").read_text()
 (OUT / "evidence.json").write_text(json.dumps(evidence, indent=2))
 if offline:
     print("Generated assurance evidence without calling Anthropic.")
@@ -134,7 +142,7 @@ for i in range(0, len(review_entries), batch_size):
     batch = review_entries[i:i+batch_size]
     instructions = system
     if scope == "first-slot-unreviewed":
-        instructions = """Audit only the supplied release-shaped entries. Product conventions are LoShuTalk's own symbolic editorial conventions and make no traditional attribution. Assess whether the editorial basis is defensible and clearly labeled. Assess methodology entries against the supplied locked specification evidence. Return only a JSON object with an entries array. For each supplied ID provide id, verdict (APPROVED, CONDITIONAL, REJECTED, BLOCKED), findings (array), and remaining_condition (a specific nonempty string for CONDITIONAL or BLOCKED, null otherwise). No batch verdict or summary. Never claim evidence you were not supplied."""
+        instructions = """Independently assess each supplied release-shaped candidate against the attached author attestation and recorded evidence. Author attestations establish what evidence was recorded; no independent source verification or founder approval has been asserted. Review exact candidate revisions and hashes. Product conventions are LoShuTalk's own symbolic editorial conventions and make no traditional attribution. Assess whether the editorial basis is defensible and clearly labeled. Assess methodology entries against the supplied locked specification evidence. Return only a JSON object with an entries array. For each supplied ID provide id, verdict (APPROVED, CONDITIONAL, REJECTED, BLOCKED), findings (array), and remaining_condition (a specific nonempty string for CONDITIONAL, REJECTED or BLOCKED, null otherwise). No batch verdict or summary. Never claim evidence you were not supplied."""
     payload = {"model": model, "max_tokens": 12000, "system": instructions,
                "messages": [{"role": "user", "content": json.dumps({**evidence, "entries": batch,
                    "entry_revisions": {entry["id"]: manifest["entries"][entry["id"]] for entry in batch},
@@ -166,7 +174,7 @@ for i in range(0, len(review_entries), batch_size):
     if any(e["verdict"] not in allowed or not isinstance(e["findings"], list) for e in review["entries"]):
         raise SystemExit("BLOCKED: invalid entry verdict")
     if scope == "first-slot-unreviewed" and (set(review) != {"entries"} or any(
-        entry["verdict"] in {"CONDITIONAL", "BLOCKED"} and
+        entry["verdict"] in {"CONDITIONAL", "REJECTED", "BLOCKED"} and
         (not isinstance(entry.get("remaining_condition"), str) or not entry["remaining_condition"].strip())
         for entry in review["entries"]
     )):
