@@ -106,6 +106,16 @@ export function composeConsolidated(reading,catalogue,concern){
  });
  for(const item of rankedReflections){if(selected.length>=Math.max(0,3-worked.length))break;if(priorityQuestions.has(item.content.reflection_question)||item.signal_refs.some(id=>prioritySignals.has(id)))continue;const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length>=Math.max(0,3-worked.length))break;}
  const emittedQuestions=new Set([...priorityQuestions,...selected.map(s=>s.content.reflection_question)]);
- const distinctCycles=uniqueCycleGuidance.filter(g=>{if(emittedQuestions.has(g.question))return false;emittedQuestions.add(g.question);return true;});
- return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,core_guidance:activeCore,cycle_guidance:distinctCycles,reflections:selected,unavailable:!selected.length&&!worked.length};
+ const distinctCycles=[];
+ for(const g of uniqueCycleGuidance){
+  const existing=distinctCycles.find(x=>x.horizon===g.horizon&&x.question===g.question);
+  if(existing){
+   existing.related_evidence.push({theme:g.theme,evidence_ref:g.evidence_ref,signal_refs:g.signal_refs,context_atom:g.context_atom});
+   continue;
+  }
+  if(emittedQuestions.has(g.question))continue;
+  emittedQuestions.add(g.question);
+  distinctCycles.push({...g,related_evidence:[{theme:g.theme,evidence_ref:g.evidence_ref,signal_refs:g.signal_refs,context_atom:g.context_atom}]});
+ }
+ return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,core_guidance:activeCore,cycle_guidance:distinctCycles,reflections:selected,unavailable:!selected.length&&!worked.length&&!activeCore&&!distinctCycles.length};
 }
