@@ -1,6 +1,7 @@
 import {contentHash} from "./catalogue.mjs";
 import {detectRelationships} from "../../vectors/adapters/relationships.ts";
 import {detectLines,lineGeometry} from "../../vectors/adapters/lines.ts";
+import {applicable} from "./applicability.mjs";
 const represented=s=>s.source!=="GRID"||s.frequency>0;
 export function composeConsolidated(reading,catalogue,concern){
  if(reading.status!=="TEST_ONLY"||reading.methodology!=="loshu-v1"||catalogue.release_status!=="TEST_ONLY"||catalogue.entries.some(e=>e.status!=="DRAFT"))throw Error("Private catalogue only");
@@ -17,6 +18,17 @@ export function composeConsolidated(reading,catalogue,concern){
   const a=e.applicability;
   const ss=signals.filter(s=>s.source===a.source&&(s.source==="GRID"?s.digit===a.digit&&(a.frequency.eq!==undefined?s.frequency===a.frequency.eq:s.frequency>=a.frequency.min):s.value===a.value));
   if(ss.length)observations.push({...ref(e),signal_refs:ss.map(s=>s.signal_id),content:e.editorial_content});
+ }
+ const original=[];
+ for(const e of entries.filter(e=>Number(e.id.slice(1))<=9)){
+  const n=e.number??e.applicability?.number;
+  const ss=foundation.filter(s=>(s.digit??s.value)===n);
+  if(ss.length)original.push({...ref(e),signal_refs:ss.map(s=>s.signal_id),content:e.editorial_content,concern:e.concern??null});
+ }
+ for(const m of applicable(reading)){
+  const e=entries.find(e=>e.id===m.id);
+  if(!e)throw Error("Missing original catalogue entry");
+  original.push({...ref(e),signal_refs:m.signal_refs,theme:m.theme,evidence_ref:m.evidence_ref,content:e.editorial_content});
  }
  const patterns=Object.entries(detectLines(reading.grid)).map(([line,state])=>{
   const e=entries.find(e=>e.kind==="LINE"&&e.applicability.line===line.replace("_","")&&e.applicability.state===state);
@@ -48,6 +60,8 @@ export function composeConsolidated(reading,catalogue,concern){
   worked.push({classification:"ORIGINAL_EDITORIAL_DRAFT",observation:ex.observation,question:ex.question,signal_refs:ss.map(s=>s.signal_id),entry_refs:matched.map(o=>({entry_id:o.entry_id,revision:o.revision,content_hash:o.content_hash})),example_hash:contentHash(ex),provenance_status:"INCOMPLETE",private_only:true});
  }
  const selected=[];
- for(const item of reflections){const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length===3)break;}
- return {status:"TEST_ONLY",private_only:true,concern,observations,patterns,interactions,worked_examples:worked,reflections:selected,unavailable:!selected.length};
+ const priorityQuestions=new Set(worked.map(w=>w.question));
+ const prioritySignals=new Set(worked.flatMap(w=>w.signal_refs));
+ for(const item of reflections){if(selected.length>=Math.max(0,3-worked.length))break;if(priorityQuestions.has(item.content.reflection_question)||item.signal_refs.some(id=>prioritySignals.has(id)))continue;const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length>=Math.max(0,3-worked.length))break;}
+ return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,reflections:selected,unavailable:!selected.length&&!worked.length};
 }
