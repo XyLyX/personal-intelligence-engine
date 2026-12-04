@@ -101,5 +101,7 @@ export function composeConsolidated(reading,catalogue,concern){
  const priorityQuestions=new Set([...worked.map(w=>w.question),...(activeCore?.components.map(x=>x.question)??[]),...observations.filter(o=>o.content.practical_exercise?.concern===concern).map(o=>o.content.reflection_question)]);
  const prioritySignals=new Set(worked.flatMap(w=>w.signal_refs));
  for(const item of reflections){if(selected.length>=Math.max(0,3-worked.length))break;if(priorityQuestions.has(item.content.reflection_question)||item.signal_refs.some(id=>prioritySignals.has(id)))continue;const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length>=Math.max(0,3-worked.length))break;}
- return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,core_guidance:activeCore,cycle_guidance:uniqueCycleGuidance.filter(g=>!integrated.some(w=>w.question===g.question)&&!priorityQuestions.has(g.question)&&!selected.some(s=>s.content.reflection_question===g.question)),reflections:selected,unavailable:!selected.length&&!worked.length};
+ const emittedQuestions=new Set([...priorityQuestions,...selected.map(s=>s.content.reflection_question)]);
+ const distinctCycles=uniqueCycleGuidance.filter(g=>{if(emittedQuestions.has(g.question))return false;emittedQuestions.add(g.question);return true;});
+ return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,core_guidance:activeCore,cycle_guidance:distinctCycles,reflections:selected,unavailable:!selected.length&&!worked.length};
 }
