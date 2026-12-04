@@ -9,7 +9,12 @@ test("V15 complete synthetic reading evidence",()=>{
  const reading=readProfile(JSON.stringify({dob,timezone:"Asia/Dubai",focus}));
  const composition=composeConsolidated(reading,catalogue,concern);
  assert.equal(composition.status,"TEST_ONLY");
- console.log("V15_READING_EVIDENCE "+JSON.stringify({synthetic:true,dob,concern,reading,composition}));
+ const evidence={synthetic:true,dob,concern,reading,composition};
+ const encoded=Buffer.from(JSON.stringify(evidence)).toString("base64");
+ for(let i=0;i<encoded.length;i+=300)console.log("V15_CHUNK "+dob+" "+concern+" "+(i/300)+" "+encoded.slice(i,i+300));
+ const questions=[...composition.worked_examples.map(w=>w.question),...(composition.core_guidance?.components.map(c=>c.question)??[]),...composition.reflections.map(r=>r.content.reflection_question),...composition.cycle_guidance.map(c=>c.question)];
+ assert.equal(new Set(questions).size,questions.length);
+ for(const q of questions)console.log("V15_QUESTION "+dob+" "+concern+" "+q);
  }
  }
 });
