@@ -74,3 +74,11 @@ The conditions for unreviewed entries are repository findings and review prerequ
 ## Founder decision
 
 Maintain the hold on all 15 exact revisions. Publication approval remains unavailable until a production dictionary with reviewed provenance is available, the release representation is validated, and the required independent assurance and remaining conformance gates pass. No ledger entries or content statuses were changed.
+
+## First-slot attestation protocol
+
+The author attestation records the provenance basis and available composition evidence for an exact candidate revision and hash. Independent assurance evaluates those claims. Founder approval remains the final publication decision. Each role has a separate record.
+
+[Author attestations](v15-first-slot-author-attestations.json) · [Current candidate revision and hash manifest](../interpretations/v15-first-slot-release-candidates.manifest.json) · [Composition evidence](v15-first-slot-composition-results.md)
+
+The tables above retain the original V15 revision history. The current manifest pins the subsequent release-shaped records, including K007 revision 11. The author attestations cover 13 candidates; K006 and K008 retain their prior conditional dispositions. The production release gate still requires independently verified sources and hash-bound founder approval.
