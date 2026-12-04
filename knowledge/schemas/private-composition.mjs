@@ -15,12 +15,13 @@ export function composeDrafts(reading,entries,concern){
  const out=[],used=new Set();
  const add=(id,theme,refs,question)=>{
   if(!byId.has(id)||!themes.includes(theme)||used.has(theme)||!refs.length)return;
-  used.add(theme);out.push({id,theme,signal_refs:refs,question,private_only:true});
+  const entry=byId.get(id);
+  used.add(theme);out.push({id,revision:entry.revision,theme,signal_refs:refs,question,editorial_content:entry.editorial_content??null,private_only:true});
  };
  for(const e of entries.filter(e=>e.number&&e.concern===concern)){
   const ss=signals.filter(s=>(s.source==="GRID"&&s.frequency>0&&s.digit===e.number)||(["DRIVER","CONDUCTOR"].includes(s.source)&&s.value===e.number));
   const theme=themes.find(t=>ss.some(s=>s.themes.includes(t)));
-  if(theme)add(e.id,theme,ss.filter(s=>s.themes.includes(theme)).map(s=>s.signal_id),e.question);
+  if(theme)add(e.id,theme,ss.filter(s=>s.themes.includes(theme)).map(s=>s.signal_id),e.editorial_content?.reflection_question??e.question);
  }
  const matches=applicable(reading);
  for(const m of matches.filter(m=>m.id==="K011")){
