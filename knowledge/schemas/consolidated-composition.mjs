@@ -69,9 +69,27 @@ export function composeConsolidated(reading,catalogue,concern){
   exclusions:["No inferred conflict, compatibility, destiny or cross-layer reinforcement."],
   provenance_status:"INCOMPLETE"
  }:null;
+ const cycleGuidance=[];
+ const horizons={PERSONAL_YEAR:"year",PERSONAL_MONTH:"month",PERSONAL_DAY:"day"};
+ for(const ev of detectRelationships(signals).evidence.filter(e=>e.display!=="NEUTRAL"&&e.qualifying_layers.includes("FOUNDATION"))){
+  const fs=foundation.filter(s=>s.themes.includes(ev.theme));
+  for(const cycle of signals.filter(s=>horizons[s.source]&&s.themes.includes(ev.theme))){
+   const atom=entries.find(e=>e.kind==="CONTEXT"&&e.concern===concern&&e.applicability.any_represented_grid_or_core===cycle.value&&e.themes.includes(ev.theme))??entries.find(e=>e.kind==="CONTEXT"&&e.concern===concern&&fs.some(s=>(s.digit??s.value)===e.applicability.any_represented_grid_or_core)&&e.themes.includes(ev.theme));
+   if(!atom)continue;
+   const obs=observations.find(o=>o.signal_refs.includes(cycle.signal_id));
+   if(!obs)continue;
+   cycleGuidance.push({classification:"RULE_COMPOSED_EDITORIAL_DRAFT",theme:ev.theme,evidence_ref:ev.evidence_id,display:ev.display,qualifying_layers:ev.qualifying_layers,signal_refs:[...fs.map(s=>s.signal_id),cycle.signal_id],horizon:horizons[cycle.source],context_atom:ref(atom),cycle_atom:{entry_id:obs.entry_id,revision:obs.revision,content_hash:obs.content_hash},question:atom.editorial_content.reflection_question,review_prompt:"Consider an actual example within your chosen "+horizons[cycle.source]+" review horizon; the cycle does not predict its occurrence.",private_only:true});
+  }
+ }
+ const uniqueCycleGuidance=cycleGuidance.filter((g,i,a)=>a.findIndex(x=>x.theme===g.theme&&x.horizon===g.horizon&&x.question===g.question)===i);
+ if(coreGuidance&&coreGuidance.components[0].question===coreGuidance.components[1].question){
+  coreGuidance.components[0].signal_refs=coreGuidance.components.map(x=>x.signal_ref);
+  coreGuidance.components[0].sources_roles=coreGuidance.components.map(x=>x.source);
+  coreGuidance.components.splice(1,1);
+ }
  const selected=[];
  const priorityQuestions=new Set(worked.map(w=>w.question));
  const prioritySignals=new Set(worked.flatMap(w=>w.signal_refs));
  for(const item of reflections){if(selected.length>=Math.max(0,3-worked.length))break;if(priorityQuestions.has(item.content.reflection_question)||item.signal_refs.some(id=>prioritySignals.has(id)))continue;const e=entries.find(e=>e.id===item.entry_id);if(selected.some(x=>x.themes.some(t=>e.themes.includes(t))))continue;selected.push({...item,themes:e.themes});if(selected.length>=Math.max(0,3-worked.length))break;}
- return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,core_guidance:coreGuidance,reflections:selected,unavailable:!selected.length&&!worked.length};
+ return {status:"TEST_ONLY",private_only:true,concern,observations,original_applicable:original,patterns,interactions,worked_examples:worked,core_guidance:coreGuidance,cycle_guidance:uniqueCycleGuidance,reflections:selected,unavailable:!selected.length&&!worked.length};
 }
