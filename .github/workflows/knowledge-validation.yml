@@ -16,3 +16,5 @@ jobs:
       - run: npm ci
       - run: node --experimental-strip-types --test knowledge/tests/*.test.mjs
       - run: python3 knowledge/reviews/claude-assurance.py --evidence-only
+        env:
+          ASSURANCE_SCOPE: first-slot-unreviewed
