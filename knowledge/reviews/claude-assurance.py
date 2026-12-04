@@ -17,7 +17,7 @@ def parse_response(response_text, *, allow_prose=False):
         if lines[0].strip().lower() in ("```json", "```") and lines[-1].strip() == "```":
             response_text = "\n".join(lines[1:-1]).strip()
     if allow_prose and not response_text.startswith("{"):
-        blocks = re.findall(r"```(?:json)?\\s*(\\{.*?\\})\\s*```", response_text, re.DOTALL)
+        blocks = re.findall(r"^\x60{3}(?:json)?[ \t]*\r?\n(.*?)^\x60{3}[ \t]*$", response_text, re.DOTALL | re.MULTILINE)
         if len(blocks) == 1:
             response_text = blocks[0]
     return json.loads(response_text)
