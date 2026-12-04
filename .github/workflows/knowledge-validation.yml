@@ -33,3 +33,10 @@ jobs:
           name: first-slot-attestation-verification
           path: ci/first-slot-attestation-verification.json
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beta-dictionary-72-scenarios
+          path: ci/beta-dictionary-72-scenarios.json
+          if-no-files-found: warn
+          retention-days: 30
