@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import {contentHash,loadApproved,compose,concerns} from "../schemas/catalogue.mjs";
 import {releasedEntries} from "../schemas/release-gate.mjs";
 import v15 from "../interpretations/consolidated.v15.remediation-review.json" with {type:"json"};
+import {createReleasedReader} from "../../prototype/reading.mjs";
+import readingEndpoint from "../../netlify/functions/reading.mjs";
+import {testDictionaryStream} from "../../vectors/adapters/testDictionaryData.ts";
 const founder="SYNTHETIC_TEST_FOUNDER";
 function fixture(concern="relationships"){
  const e={id:"K001",revision:1,methodology_version:"loshu-v1",status:"APPROVED",theme:"IDENTITY",concern,question:"What matters to you?",rationale:"Synthetic test only",sources:[{id:"TEST",author:"Synthetic",title:"Synthetic",edition:"Test",tradition:"Test",location:"Test",evidence:"Test"}],exclusions:[],contradictions:[]};
@@ -39,4 +42,42 @@ test("release requires verified provenance, unchanged content and exact founder 
  const mismatched = {...entry, source_verification:[{...entry.source_verification[0], id:"OTHER"}]};
  mismatched.content_hash = contentHash(mismatched);
  assert.throws(() => releasedEntries([mismatched], [{...approval, content_hash:mismatched.content_hash}], founder), /Missing source verification/);
+});
+
+test("released reading uses exact approved prompts and rejects a test-only dictionary", () => {
+ const {e,ledger} = fixture();
+ const releaseEntry = {...e, status:"RELEASED", provenance_status:"COMPLETE",
+  composition_status:"PASSED", source_verification:[
+   {id:"TEST", independent_check:"VERIFIED", reviewer:"SYNTHETIC_REVIEWER", location:"Test"}
+  ]};
+ releaseEntry.content_hash = contentHash(releaseEntry);
+ const configuration = {
+  dictionaryVersion:"interpretation-dictionary-v1.0.0-test",
+  dictionaryStream:testDictionaryStream,
+  entries:[releaseEntry], ledger:[{...ledger[0],content_hash:releaseEntry.content_hash}], founderId:founder
+ };
+ assert.throws(() => createReleasedReader(configuration), /Invalid release dictionary/);
+ // Synthetic reviewed-status fixture for testing the production entry point only.
+ const dictionaryStream = testDictionaryStream.replace("release_status: TEST_ONLY","release_status: REVIEWED");
+ assert.throws(() => createReleasedReader({...configuration,dictionaryStream,entries:v15.entries}), /No released entries/);
+ const read = createReleasedReader({...configuration,dictionaryStream});
+ const request = {dob:"1990-01-01",timezone:"Asia/Dubai",focus:"Relationships"};
+ const reading = read(JSON.stringify(request));
+ assert.equal(reading.status,"RELEASED");
+ assert.deepEqual(reading.approvedGuidance.map(({question})=>question),[releaseEntry.question]);
+ assert.equal(reading.composition,undefined);
+ assert.equal(read(JSON.stringify({...request,focus:"Money and resources"})).approvedGuidance.length,0);
+});
+
+test("reading endpoint preserves team authentication and never falls back to drafts in release mode", async t => {
+ const request = new Request("https://example.test/reading",{method:"POST",body:"{}"});
+ const previous = process.env.LOSHUTALK_READING_MODE;
+ t.after(() => {
+  if(previous===undefined)delete process.env.LOSHUTALK_READING_MODE;
+  else process.env.LOSHUTALK_READING_MODE=previous;
+ });
+ delete process.env.LOSHUTALK_READING_MODE;
+ assert.equal((await readingEndpoint(request,{})).status,401);
+ process.env.LOSHUTALK_READING_MODE="release";
+ assert.equal((await readingEndpoint(request,{})).status,503);
 });
