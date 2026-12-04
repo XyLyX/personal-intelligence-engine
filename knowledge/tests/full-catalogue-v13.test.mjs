@@ -1,16 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import catalogue from "../interpretations/consolidated.v14.classified-review.json" with {type:"json"};
+import catalogue from "../interpretations/consolidated.v15.remediation-review.json" with {type:"json"};
 import {readProfile} from "../../prototype/reading.mjs";
 import {composeConsolidated} from "../schemas/consolidated-composition.mjs";
-test("V14 complete draft inventory",()=>{
+test("V15 complete draft inventory",()=>{
  assert.equal(catalogue.entries.length,186);
  assert.equal(new Set(catalogue.entries.map(e=>e.id)).size,186);
  for(const e of catalogue.entries){assert.equal(e.status,"DRAFT");assert.ok(e.editorial_content.editorial_standard);assert.ok(e.sources.length);assert.ok(e.editorial_content.knowledge_classification);assert.ok(e.sources.every(s=>s.verification_disposition));assert.equal(e.editorial_content.empirical_claim,false);}
 });
 for(const dob of ["1990-01-01","1990-01-04","1994-01-04","1984-04-24","1988-08-08","1999-09-09","2000-02-29","1974-08-24","1985-05-15","1992-12-22","1987-07-17","1996-06-16"]){
  for(const [focus,concern] of [["Career and business","career-business"],["Money and resources","money-resources"],["Relationships","relationships"],["Family and harmony","family-harmony"],["Life direction","life-direction"],["Personal growth","personal-growth"]]){
- test("V14 "+dob+" "+concern,()=>{
+ test("V15 "+dob+" "+concern,()=>{
  const reading=readProfile(JSON.stringify({dob,timezone:"Asia/Dubai",focus}));
  const result=composeConsolidated(reading,catalogue,concern);
  assert.equal(result.status,"TEST_ONLY");
@@ -22,7 +22,7 @@ for(const dob of ["1990-01-01","1990-01-04","1994-01-04","1984-04-24","1988-08-0
  }
 }
 
-test("V14 all reachable core pairs across six concerns",()=>{
+test("V15 all reachable core pairs across six concerns",()=>{
  const pairs=new Map();
  for(let y=1970;y<=1999&&pairs.size<81;y++)for(let m=1;m<=12&&pairs.size<81;m++)for(let day=1;day<=28&&pairs.size<81;day++){
   const dob=[y,String(m).padStart(2,"0"),String(day).padStart(2,"0")].join("-");
@@ -45,4 +45,8 @@ test("V14 all reachable core pairs across six concerns",()=>{
   count++;
  }
  assert.equal(count,486);
+});
+
+test("V15 provenance scope and research isolation",()=>{
+ for(const e of catalogue.entries){assert.equal(e.provenance_requirements.internal_spec_verification,"PENDING");assert.equal(e.approval,null);if(e.research_only){assert.equal(e.traditional_association,undefined);assert.ok(e.sources.every(s=>s.id==="INTERNAL-D01"));assert.equal(e.research_only.status,"UNAUTHENTICATED_NOT_FOR_READER_DISPLAY");}if(e.kind==="LINE"){assert.deepEqual(e.themes,[]);assert.equal(e.editorial_content.reflection_question,null);assert.ok(e.sources.every(s=>s.id==="INTERNAL-GEOMETRY"));}}
 });
