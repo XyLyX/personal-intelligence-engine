@@ -87,15 +87,15 @@ The tables above retain the original V15 revision history. The current manifest 
 
 [Run 5](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47399914845) · [Raw response](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47399914845/artifacts/15873884252)
 
-Claude returned five individual verdicts in fenced JSON preceded by prose. The workflow stopped at parsing and sent no later batches. The table records the first response recovered from the integrity-checked archive. The 13-entry author attestations remain separate, and founder approval is pending for every entry.
+Claude returned five individual verdicts in fenced JSON preceded by prose. The workflow stopped at parsing and sent no later batches. **K001–K005 verdicts are provisional because the run supplied incorrect composition evidence.** They require re-review against the exact release-shaped evidence. The table records the first response recovered from the integrity-checked archive. The 13-entry author attestations remain separate, and founder approval is pending for every entry.
 
 | Entry | Independent verdict | Conditions from the response, summarized | Owner | Proposed disposition |
 |---|---|---|---|---|
-| K001 | Conditional | Confirm exact-revision composition evidence, complete convention provenance, and obtain founder approval. | Editorial + assurance | Hold |
-| K002 | Conditional | Confirm exact-revision composition evidence, complete convention provenance, and obtain founder approval. | Editorial + assurance | Hold |
-| K003 | Conditional | Confirm exact-revision composition and the already revised K007 question together, explicitly document the Artifact 6 reconstruction's role, and obtain founder approval. | Editorial + assurance | Hold |
-| K004 | Conditional | Confirm exact-revision composition evidence, complete convention provenance, and obtain founder approval. | Editorial + assurance | Hold |
-| K005 | Conditional | Confirm exact-revision composition, document the Artifact 6 reconstruction's role, complete convention provenance, and obtain founder approval. | Editorial + assurance | Hold |
+| K001 | Conditional (provisional) | Confirm exact-revision composition evidence, complete convention provenance, and obtain founder approval. | Editorial + assurance | Hold |
+| K002 | Conditional (provisional) | Confirm exact-revision composition evidence, complete convention provenance, and obtain founder approval. | Editorial + assurance | Hold |
+| K003 | Conditional (provisional) | Confirm exact-revision composition and the already revised K007 question together, explicitly document the Artifact 6 reconstruction's role, and obtain founder approval. | Editorial + assurance | Hold |
+| K004 | Conditional (provisional) | Confirm exact-revision composition evidence, complete convention provenance, and obtain founder approval. | Editorial + assurance | Hold |
+| K005 | Conditional (provisional) | Confirm exact-revision composition, document the Artifact 6 reconstruction's role, complete convention provenance, and obtain founder approval. | Editorial + assurance | Hold |
 | K007, K009–K015 | Awaiting individual verdict | These entries were in the planned later batches. | Editorial or methodology + assurance | Hold |
 
 The model mistook historic draft revisions in the accompanying prototype outputs for the release-shaped composition test identities. The exact release-shaped composition results exist for all 13. The assurance workflow now regenerates and verifies those results against the current manifest, supplies them in place of the historical prototype outputs, and accepts a single fenced JSON response even if it is preceded by prose. K006 and K008 were outside this run and retain their prior conditional verdicts.
