@@ -5,7 +5,7 @@ import {composeConsolidated} from "../schemas/consolidated-composition.mjs";
 import catalogue from "../interpretations/consolidated.v8.pilot.json" with {type:"json"};
 for(const [dob,id] of [["1990-01-01","K043"],["1990-01-04","K044"],["1994-01-04","K045"]]){
  test("editorial pilot "+dob,()=>{
- const reading=readProfile({dob,timezone:"Asia/Dubai",focus:"Career and business"});
+ const reading=readProfile(JSON.stringify({dob,timezone:"Asia/Dubai",focus:"Career and business"}));
  const result=composeConsolidated(reading,catalogue,"career-business");
  const matches=result.observations.filter(o=>["K043","K044","K045"].includes(o.entry_id));
  assert.deepEqual(matches.map(o=>o.entry_id),[id]);
@@ -13,5 +13,18 @@ for(const [dob,id] of [["1990-01-01","K043"],["1990-01-04","K044"],["1994-01-04"
  assert.ok(matches[0].signal_refs.every(ref=>reading.signals.some(s=>s.signal_id===ref)));
  assert.ok(matches[0].content_hash);
  assert.equal(result.status,"TEST_ONLY");
+ });
+}
+
+for(const [focus,concern] of [["Relationships","relationships"],["Money and resources","money-resources"],["Family and harmony","family-harmony"],["Life direction","life-direction"],["Personal growth","personal-growth"]]){
+ test("no career exercise leakage "+focus,()=>{
+ const reading=readProfile(JSON.stringify({dob:"1994-01-04",timezone:"Asia/Dubai",focus}));
+ const result=composeConsolidated(reading,catalogue,concern);
+ const item=result.observations.find(o=>o.entry_id==="K045");
+ assert.ok(item);
+ assert.equal(item.content.practical_exercise,null);
+ assert.equal(item.content.contextual_relevance,null);
+ assert.equal(item.content.reflection_question,null);
+ assert.equal(item.content.balanced_lens,undefined);
  });
 }
