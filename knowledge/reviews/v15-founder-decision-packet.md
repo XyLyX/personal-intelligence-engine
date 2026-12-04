@@ -99,3 +99,11 @@ Claude returned five individual verdicts in fenced JSON preceded by prose. The w
 | K007, K009–K015 | Awaiting individual verdict | These entries were in the planned later batches. | Editorial or methodology + assurance | Hold |
 
 The model mistook historic draft revisions in the accompanying prototype outputs for the release-shaped composition test identities. The exact release-shaped composition results exist for all 13. The assurance workflow now regenerates and verifies those results against the current manifest, supplies them in place of the historical prototype outputs, and accepts a single fenced JSON response even if it is preceded by prose. K006 and K008 were outside this run and retain their prior conditional verdicts.
+
+## Corrected-evidence review attempt
+
+[Run 6](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47401500924) sent exact candidate composition evidence, including identities for all thirteen records, with only the first five full entry bodies in its first request. The response returned thirteen IDs rather than the five authorized in that batch. Coverage validation rejected it. No later requests were made.
+
+K001–K005 have provisional findings from both runs. Run 6 raised a genuine open question about how the governance source requirements apply to original conventions and internal methodology. Claims in the response about missing exact composition evidence conflict with the verified manifest and CI artifact and are not adopted. The eight additional response IDs lack full-body review and are not attributed individual verdicts. No first-run verdict is superseded by a completed review.
+
+The next request is configured to send all thirteen complete bodies together with their matching evidence. No founder approval or release authorization follows from either incomplete run.
