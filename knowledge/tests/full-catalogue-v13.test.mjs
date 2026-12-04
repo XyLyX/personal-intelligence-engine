@@ -17,7 +17,7 @@ for(const dob of ["1990-01-01","1990-01-04","1994-01-04","1984-04-24","1988-08-0
  assert.equal(result.patterns.length,8);
  const ids=new Set(reading.signals.map(s=>s.signal_id));
  for(const item of [...result.observations,...result.patterns,...result.reflections,...result.worked_examples,...result.cycle_guidance,...result.original_applicable,...result.interactions])assert.ok(item.signal_refs.every(id=>ids.has(id)));
- for(const item of [...result.observations,...result.reflections])if(item.content.practical_exercise?.concern)assert.equal(item.content.practical_exercise.concern,concern);
+ for(const item of [...result.observations,...result.reflections,...result.original_applicable])if(item.content.practical_exercise?.concern)assert.equal(item.content.practical_exercise.concern,concern);
  });
  }
 }
