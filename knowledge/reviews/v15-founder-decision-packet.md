@@ -131,3 +131,13 @@ These are the current independent verdicts for the thirteen reviewed release-sha
 | K015 | 8 | `1506f675449d3e96f265a0a9a99d4227d1630503addeaf97145e6e9880469b9b` | Codex author attestation recorded | CONDITIONAL | Founder approval must be recorded and provenance_status and composition_status updated from run 47396315130 before release eligibility. | Pending · Hold |
 
 Editorial and methodology owners must complete the provenance and composition release records before promotion. The founder already endorsed the wording that differentiates K003 and K007. The packet should carry that editorial decision into the final records. K005 requires an explicit editorial-owner decision on the sufficiency of the Phase 0 Artifact 6 reconstruction. No founder publication approval has been recorded. Changing the hashed status or evidence fields requires re-pinning and assurance for the changed record under the current release contract.
+
+## Proposed record completion and founder decisions
+
+The [13 completion proposals](v15-first-slot-record-completion-proposal.json) identify the reviewed revision and hash, the proposed attestation-field changes, the signed author record, the composition evidence, and the pending founder disposition for each entry. All 13 original candidate hashes were recomputed and matched the signed author records and pinned manifest. The proposed field changes leave the reviewed substantive bodies intact. Source verification in the proposal remains pending.
+
+**Decision 1 — K005 provenance.** Accept the Phase 0 mapping as documented in the Artifact 6 reconstruction solely as internal editorial provenance for LoShuTalk's ADAPTABILITY and EXPRESSION convention. This would confer neither traditional or empirical support nor production-dictionary authority. The same standard should govern K003's use of the Phase 0 record.
+
+**Decision 2 — assurance continuity.** Authorize an amendment allowing a conditional verdict to carry forward to a new final hash only when the stated conditions are actually met, the reviewer examined the exact substantive body, the diff is restricted to allowlisted attestation fields, each value has verifiable evidence, and both hashes and the diff are retained. A change to the interpretation, applicability, source, or provenance basis requires new independent review. An independent verification record must identify who performed the verification and its evidence. A conditional verdict remains accurately labeled. Otherwise require a fresh independent review of the final records under D01-A.
+
+Neither decision is individual publication approval. No release candidate, approved dictionary, or release gate was modified. K006 and K008 remain outside this proposal.
