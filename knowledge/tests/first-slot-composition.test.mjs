@@ -58,10 +58,24 @@ test("first-slot composition coverage with synthetic release credentials", () =>
    retrieved_on_profiles:distinctProfiles,concerns,retrievals:present.length,composed_with:composedWith,
    other_concern_exclusions:entry.entry_type==="product_convention"?readings.filter(r=>concernOf(r.focus)!==entry.concern).length:0};
  });
+ const targeted = readings.filter(reading=>reading.focus==="Personal growth"
+  && reading.entries.some(entry=>entry.id==="K007"));
+ assert.equal(targeted.length,5,"K007 retains its five reading placements");
+ const candidateK007=candidates.entries.find(entry=>entry.id==="K007");
+ const paired=targeted.filter(reading=>reading.entries.some(entry=>entry.id==="K003"));
+ assert.ok(paired.length>0,"K003 and K007 must co-occur in the targeted check");
+ for(const reading of targeted){
+  const k007=reading.entries.find(entry=>entry.id==="K007");
+  const k003=reading.entries.find(entry=>entry.id==="K003");
+  assert.equal(k007.text,candidateK007.question);
+  if(k003)assert.notEqual(k003.text,k007.text);
+ }
  mkdirSync("ci",{recursive:true});
  writeFileSync("ci/first-slot-composition-evidence.json",JSON.stringify({
   fixture_only:true,synthetic_dictionary_and_approvals:true,
   automated_checks:["candidate identity","retrieval and scope","peer composition","unique entry IDs and exact text","signal references"],
   semantic_editorial_signoff:"PENDING",coverage,readings,
+  targeted_k007:{revision:candidateK007.revision,content_hash:manifest.K007.release_content_hash,
+   placement_count:targeted.length,paired_with_k003:paired.length,readings:targeted},
  },null,2)+"\n");
 });
