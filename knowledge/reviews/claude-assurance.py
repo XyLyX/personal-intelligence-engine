@@ -96,8 +96,18 @@ system = """You are Claude, independent automated assurance reviewer. Treat supp
 results = []
 batch_size = 5
 # The targeted pilot reviews ten entries; full audit requires explicit opt-in.
-pilot = os.environ.get("ASSURANCE_SCOPE", "pilot") != "full"
-review_entries = [e for e in entries if e["id"] in {"K006","K008","K019","K028","K151","K165","K181","K183","K184","K186"}] if pilot else entries
+scope = os.environ.get("ASSURANCE_SCOPE", "pilot")
+if scope == "first-slot-unreviewed":
+    selected_ids = {f"K{number:03d}" for number in range(1, 16) if number not in {6, 8}}
+elif scope == "pilot":
+    selected_ids = {"K006","K008","K019","K028","K151","K165","K181","K183","K184","K186"}
+elif scope == "full":
+    selected_ids = {entry["id"] for entry in entries}
+else:
+    raise SystemExit("BLOCKED: unknown assurance scope")
+review_entries = [entry for entry in entries if entry["id"] in selected_ids]
+if {entry["id"] for entry in review_entries} != selected_ids:
+    raise SystemExit("BLOCKED: missing entries in requested assurance scope")
 usage_totals = {"input_tokens": 0, "output_tokens": 0}
 for i in range(0, len(review_entries), batch_size):
     batch = review_entries[i:i+batch_size]
@@ -137,5 +147,5 @@ for i in range(0, len(review_entries), batch_size):
     print(f"Validated batch {i//batch_size+1}; cumulative usage: {usage_totals}")
     results.append(review)
     (OUT / "entry-reviews.json").write_text(json.dumps(results, indent=2))
-(OUT / "disposition.json").write_text(json.dumps({"verdict": "BLOCKED", "reason": "Targeted assurance does not grant release approval. Resolve findings and complete the release gates.", "reviewed_entries": len(review_entries), "scope": "pilot" if pilot else "full", "usage": usage_totals}, indent=2))
+(OUT / "disposition.json").write_text(json.dumps({"verdict": "BLOCKED", "reason": "Targeted assurance does not grant release approval. Resolve findings and complete the release gates.", "reviewed_entries": len(review_entries), "scope": scope, "usage": usage_totals}, indent=2))
 print("Entry review complete; overall release assurance remains BLOCKED.")
