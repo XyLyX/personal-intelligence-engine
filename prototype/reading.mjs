@@ -59,6 +59,7 @@ export function createReleasedReader({dictionaryStream,dictionaryVersion,entries
     return body=>{
         const {focus,concern,grid,core,cycles,methodology,claims}=calculateReading(body,result.dictionary,"release");
         const approvedGuidance=compose(approved,claims,concern,trustedLedger,founderId);
-        return {focus,grid,core,cycles,methodology,status:"RELEASED",approvedGuidance,methodologyNotes};
+        return {focus,grid,core,cycles,methodology,status:"RELEASED",dictionaryVersion:result.dictionary.manifest.dictionary_version,
+            dictionaryHash:result.dictionary.content_hash,approvedGuidance,methodologyNotes};
     };
 }
