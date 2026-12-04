@@ -8,7 +8,7 @@ import { createReleasedReader } from "../../prototype/reading.mjs";
 import { testDictionaryStream } from "../../vectors/adapters/testDictionaryData.ts";
 
 const focuses = ["Relationships","Career and business","Family and harmony","Money and resources","Life direction","Personal growth"];
-const profiles = ["1990-01-01","1990-01-04","1994-01-04","1988-08-08","2000-02-29","1999-09-09"];
+const profiles = ["1990-01-01","1990-01-04","1994-01-04","1988-08-08","2000-02-29","1999-09-09","1973-05-26","1983-07-25","1975-03-24"];
 const concernOf = focus => focus.toLowerCase().replace(" and ","-").replaceAll(" ","-");
 
 test("first-slot composition coverage with synthetic release credentials", () => {
@@ -56,8 +56,7 @@ test("first-slot composition coverage with synthetic release credentials", () =>
   }
   return {id:entry.id,revision:entry.revision,content_hash:manifest[entry.id].release_content_hash,
    retrieved_on_profiles:distinctProfiles,concerns,retrievals:present.length,composed_with:composedWith,
-   other_concern_exclusions:entry.entry_type==="product_convention"?readings.length-present.length-
-     readings.filter(r=>concernOf(r.focus)===entry.concern&&!present.includes(r)).length:0};
+   other_concern_exclusions:entry.entry_type==="product_convention"?readings.filter(r=>concernOf(r.focus)!==entry.concern).length:0};
  });
  mkdirSync("ci",{recursive:true});
  writeFileSync("ci/first-slot-composition-evidence.json",JSON.stringify({
