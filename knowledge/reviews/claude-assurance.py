@@ -10,6 +10,38 @@ import urllib.request
 import urllib.error
 from datetime import datetime, timezone
 
+def parse_response(response_text, *, allow_prose=False):
+    response_text = response_text.strip()
+    if response_text.startswith("```") and response_text.endswith("```"):
+        lines = response_text.splitlines()
+        if lines[0].strip().lower() in ("```json", "```") and lines[-1].strip() == "```":
+            response_text = "\n".join(lines[1:-1]).strip()
+    if allow_prose and not response_text.startswith("{"):
+        blocks = re.findall(r"```(?:json)?\\s*(\\{.*?\\})\\s*```", response_text, re.DOTALL)
+        if len(blocks) == 1:
+            response_text = blocks[0]
+    return json.loads(response_text)
+
+
+def verify_parser():
+    expected = {"entries": [{"id": "K001", "verdict": "CONDITIONAL", "findings": [],
+                             "remaining_condition": "Clarify the editorial basis."}]}
+    block = "```json\n" + json.dumps(expected, indent=2) + "\n```"
+    if parse_response(json.dumps(expected)) != expected or parse_response(
+        "I assessed the supplied entry.\n\n---\n\n" + block, allow_prose=True
+    ) != expected:
+        raise SystemExit("BLOCKED: review parser regression")
+    try:
+        parse_response("Two competing answers:\n" + block + "\n" + block, allow_prose=True)
+    except json.JSONDecodeError:
+        pass
+    else:
+        raise SystemExit("BLOCKED: review parser accepted multiple JSON blocks")
+    print("Review parser passed plain JSON, prose followed by fenced JSON, and ambiguous response rejection.", flush=True)
+
+
+verify_parser()
+
 ROOT = Path("knowledge")
 CAT = ROOT / "interpretations/consolidated.v15.remediation-review.json"
 OUT = Path("assurance-output")
@@ -120,6 +152,7 @@ if scope == "first-slot-unreviewed":
     if {e["id"]: {"revision": e["revision"], "release_content_hash": e["content_hash"]}
         for e in composition["coverage"]} != pinned:
         raise SystemExit("BLOCKED: composition results do not match the exact candidate identities")
+    print(f"Verified {len(pinned)} composition revision/hash pairs against the pinned candidate manifest at {commit}.", flush=True)
     del evidence["synthetic_readings"]
     evidence["candidate_composition"] = composition
     evidence["author_attestations"] = attestations
@@ -151,7 +184,7 @@ for i in range(0, len(review_entries), batch_size):
     batch = review_entries[i:i+batch_size]
     instructions = system
     if scope == "first-slot-unreviewed":
-        instructions = """Independently assess each supplied release-shaped candidate against the attached author attestation and recorded evidence. Author attestations establish what evidence was recorded; no independent source verification or founder approval has been asserted. Review exact candidate revisions and hashes. Product conventions are LoShuTalk's own symbolic editorial conventions and make no traditional attribution. Assess whether the editorial basis is defensible and clearly labeled. Assess methodology entries against the supplied locked specification evidence. Return only a JSON object with an entries array. For each supplied ID provide id, verdict (APPROVED, CONDITIONAL, REJECTED, BLOCKED), findings (array), and remaining_condition (a specific nonempty string for CONDITIONAL, REJECTED or BLOCKED, null otherwise). No batch verdict or summary. Never claim evidence you were not supplied."""
+        instructions = """Independently assess each supplied release-shaped candidate against the attached author attestation and recorded evidence. Author attestations establish what evidence was recorded; no independent source verification or founder approval has been asserted. Review exact candidate revisions and hashes. Product conventions are LoShuTalk's own symbolic editorial conventions and make no traditional attribution. Assess whether the editorial basis is defensible and clearly labeled. Assess methodology entries against the supplied locked specification evidence. Return only a JSON object with an entries array. For each supplied ID provide id, verdict (APPROVED, CONDITIONAL, REJECTED, BLOCKED), findings (array), and remaining_condition (a specific nonempty string for CONDITIONAL, REJECTED or BLOCKED, null otherwise). Return one object per entry inside the entries array. Omit a batch verdict and summary. Prefer bare JSON. If an introduction is unavoidable, put it before one fenced JSON block and keep the block valid JSON. Evaluate independent sufficiency; founder approval is a separate later gate and its pending state alone is not an editorial defect. Never claim evidence you were not supplied."""
     payload = {"model": model, "max_tokens": 12000, "system": instructions,
                "messages": [{"role": "user", "content": json.dumps({**evidence, "entries": batch,
                    "entry_revisions": {entry["id"]: manifest["entries"][entry["id"]] for entry in batch},
@@ -167,16 +200,8 @@ for i in range(0, len(review_entries), batch_size):
     if result.get("stop_reason") != "end_turn":
         raise SystemExit(f"BLOCKED: batch {i//batch_size+1}, stop_reason={result.get('stop_reason')}, usage={result.get('usage')}; raw response saved. No automatic paid retry.")
     response_text = "".join(b["text"] for b in result["content"] if b["type"] == "text").strip()
-    if response_text.startswith("```") and response_text.endswith("```"):
-        lines = response_text.splitlines()
-        if lines[0].strip().lower() in ("```json", "```") and lines[-1].strip() == "```":
-            response_text = "\n".join(lines[1:-1]).strip()
-    if scope == "first-slot-unreviewed" and not response_text.startswith("{"):
-        blocks = re.findall(r"```(?:json)?\\s*(\\{.*?\\})\\s*```", response_text, re.DOTALL)
-        if len(blocks) == 1:
-            response_text = blocks[0]
     try:
-        review = json.loads(response_text)
+        review = parse_response(response_text, allow_prose=scope == "first-slot-unreviewed")
     except json.JSONDecodeError as exc:
         raise SystemExit(f"BLOCKED: batch {i//batch_size+1} returned invalid JSON at line {exc.lineno}, column {exc.colno}; inspect saved raw response artifact. No automatic paid retry.") from None
     if not isinstance(review, dict) or not isinstance(review.get("entries"), list):
