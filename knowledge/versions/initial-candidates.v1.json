@@ -1,0 +1,252 @@
+{
+  "release_status": "TEST_ONLY",
+  "entries": [
+    {
+      "id": "K001",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 1,
+      "themes": [
+        "IDENTITY",
+        "ACTION"
+      ],
+      "source_refs": [
+        "INTERNAL-D01",
+        "PHILLIPS-2005"
+      ],
+      "comparison": "partial: selfhood; action not established",
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K002",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 2,
+      "themes": [
+        "RELATIONSHIP",
+        "HARMONY"
+      ],
+      "source_refs": [
+        "INTERNAL-D01",
+        "PHILLIPS-2005"
+      ],
+      "comparison": "partial: pairing; harmony not explicit",
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K003",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 3,
+      "themes": [
+        "EXPRESSION",
+        "LEARNING"
+      ],
+      "source_refs": [
+        "INTERNAL-D01",
+        "PHILLIPS-2005"
+      ],
+      "comparison": "partial: cognition; expression not established",
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K004",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 4,
+      "themes": [
+        "STRUCTURE",
+        "ACTION"
+      ],
+      "source_refs": [
+        "INTERNAL-D01",
+        "PHILLIPS-2005"
+      ],
+      "comparison": "close: organization and practical activity",
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K005",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 5,
+      "themes": [
+        "ADAPTABILITY",
+        "EXPRESSION"
+      ],
+      "source_refs": [
+        "INTERNAL-D01",
+        "PHILLIPS-2005"
+      ],
+      "comparison": "partial: expressive freedom; adaptability not explicit",
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K006",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 6,
+      "themes": [
+        "RESPONSIBILITY",
+        "RELATIONSHIP",
+        "HARMONY"
+      ],
+      "source_refs": [
+        "INTERNAL-D01",
+        "PHILLIPS-2005"
+      ],
+      "comparison": "different: creativity rather than canonical cluster",
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K007",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 7,
+      "themes": [
+        "REFLECTION",
+        "LEARNING"
+      ],
+      "source_refs": [
+        "INTERNAL-D01",
+        "PHILLIPS-2005"
+      ],
+      "comparison": "partial: experiential learning; reflection not explicit",
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K008",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 8,
+      "themes": [
+        "RESOURCE",
+        "STRUCTURE"
+      ],
+      "source_refs": [
+        "INTERNAL-D01",
+        "PHILLIPS-2005"
+      ],
+      "comparison": "different: independence rather than resources/structure",
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K009",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "BLOCKED_PROVENANCE",
+      "number": 9,
+      "themes": [
+        "ACTION",
+        "VISION"
+      ],
+      "source_refs": [
+        "INTERNAL-D01",
+        "PHILLIPS-2005"
+      ],
+      "comparison": "partial: activity and ideals; vision is editorial label",
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K010",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT_TEST_ONLY",
+      "title": "Grid presence and absence",
+      "rule": "Exact frequency only; absent is not deficiency",
+      "source_refs": [
+        "INTERNAL-D01",
+        "INTERNAL-METHODOLOGY"
+      ],
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K011",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT_TEST_ONLY",
+      "title": "Number repetition",
+      "rule": "Exact frequency only; no personality intensity inference",
+      "source_refs": [
+        "INTERNAL-D01",
+        "INTERNAL-METHODOLOGY"
+      ],
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K012",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT_TEST_ONLY",
+      "title": "Driver–Conductor shared themes",
+      "rule": "Shared dictionary themes within foundation; not cross-layer reinforcement",
+      "source_refs": [
+        "INTERNAL-D01",
+        "INTERNAL-METHODOLOGY"
+      ],
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K013",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT_TEST_ONLY",
+      "title": "Driver–Conductor distinct themes",
+      "rule": "Separate supported themes; no tension inference",
+      "source_refs": [
+        "INTERNAL-D01",
+        "INTERNAL-METHODOLOGY"
+      ],
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K014",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT_TEST_ONLY",
+      "title": "Foundation and personal-year alignment",
+      "rule": "Use existing relationship detector only",
+      "source_refs": [
+        "INTERNAL-D01",
+        "INTERNAL-METHODOLOGY"
+      ],
+      "guidance": null,
+      "approval": null
+    },
+    {
+      "id": "K015",
+      "revision": 1,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT_TEST_ONLY",
+      "title": "Multi-layer thematic reinforcement",
+      "rule": "Use existing relationship detector only",
+      "source_refs": [
+        "INTERNAL-D01",
+        "INTERNAL-METHODOLOGY"
+      ],
+      "guidance": null,
+      "approval": null
+    }
+  ]
+}
