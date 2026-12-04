@@ -141,3 +141,27 @@ The [13 completion proposals](v15-first-slot-record-completion-proposal.json) id
 **Decision 2 — assurance continuity.** Authorize an amendment allowing a conditional verdict to carry forward to a new final hash only when the stated conditions are actually met, the reviewer examined the exact substantive body, the diff is restricted to allowlisted attestation fields, each value has verifiable evidence, and both hashes and the diff are retained. A change to the interpretation, applicability, source, or provenance basis requires new independent review. An independent verification record must identify who performed the verification and its evidence. A conditional verdict remains accurately labeled. Otherwise require a fresh independent review of the final records under D01-A.
 
 Neither decision is individual publication approval. No release candidate, approved dictionary, or release gate was modified. K006 and K008 remain outside this proposal.
+
+## Founder approval ballot for the completed records
+
+D01-B records the founder's governance decisions. CI knowledge validation #137 verified all thirteen old-to-new hash transitions and evidence links. K003 and K005 cite the exact Artifact 6 v0.1 reconstruction blob. K003 and K007 retain the founder-approved differentiation and the targeted evidence. Composition uses synthetic release inputs, and CI checked the attestation fields against the recorded results. No new independent verdict was requested.
+
+[Completed records](../interpretations/v15-first-slot-completed-records.json) · [CI field diffs, old/new hashes, and evidence links](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47441407374/artifacts/15898590902)
+
+| Entry | Revision | Completed hash | Author attestation | Independent verdict | Founder publication approval |
+|---|---:|---|---|---|---|
+| K001 | 10 | `bc27e29d5638b16d71b2d187f622a76f6d5e4fe0642793154f818f78f300ad96` | Signed · Codex | Conditional · record completion verified | Pending |
+| K002 | 10 | `ff1d2620281898edc7652fdce141c9b6691931c9c1e0efda5649cb41abf7c607` | Signed · Codex | Conditional · record completion verified | Pending |
+| K003 | 10 | `7b239bb6dc1b96e3d4ca93819d6924d6920ab949f0a0f2704d54e71f6c364661` | Signed · Codex | Conditional · record completion verified | Pending |
+| K004 | 10 | `81b5f289ce5f1187e7e523d1bdaac6ef5f4f650250a43a04d711a56556556677` | Signed · Codex | Conditional · record completion verified | Pending |
+| K005 | 10 | `13c8b0320f23b1ebf0bfc7db902f8a909e27eff4ce219d282220ff9299d94b98` | Signed · Codex | Conditional · record completion verified | Pending |
+| K007 | 11 | `f858c17eb3680da8185e88dd6f4281b32fec66bd18e180bf2097a48272f5b2bf` | Signed · Codex | Conditional · record completion verified | Pending |
+| K009 | 10 | `c25fe39084978d4290e7a3db5547299fd41baf2d7a528663ab81ce4399c3c8d5` | Signed · Codex | Conditional · record completion verified | Pending |
+| K010 | 8 | `04c77a0d810522eec1384685e865116d80e6f6da5c1ea541bdc7f0f4e21e95d3` | Signed · Codex | Conditional · record completion verified | Pending |
+| K011 | 8 | `59eac39eeefbb46333f1ca460797478f57cfe549c3c218af5f6d68c2b27cfae7` | Signed · Codex | Conditional · record completion verified | Pending |
+| K012 | 8 | `7882865d38e117a221304c639450aabe0f1107399cd51c40553127c036ee5085` | Signed · Codex | Conditional · record completion verified | Pending |
+| K013 | 8 | `32b736d00bc8cc875f5d268a5c78d33f1cebca249ff0cad94ac83941f24c907b` | Signed · Codex | Conditional · record completion verified | Pending |
+| K014 | 8 | `1fdeec58aadd752d8d27ea20ffc5cdd3723f114ca0dfeee208ffafd4c8d5b0ee` | Signed · Codex | Conditional · record completion verified | Pending |
+| K015 | 8 | `92337da30db42e680807d59054de481dc8b19a34c29b564bbeff3bfc59e5d8a7` | Signed · Codex | Conditional · record completion verified | Pending |
+
+The thirteen entries are presented for individual founder editorial approval on their completed hashes. Publication also requires the reviewed production dictionary and the remaining release gates. The records remain draft. K006 and K008 remain held outside this ballot.
