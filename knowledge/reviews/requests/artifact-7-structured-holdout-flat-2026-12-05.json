@@ -1,0 +1,12 @@
+{
+  "decision": "fresh structured holdout with compact provider schema",
+  "authorized_by": "Navvin",
+  "date": "2026-12-05",
+  "reviewer_type": "fresh-context model",
+  "independence": "context isolation",
+  "scope": "locked rules and synthetic evidence only",
+  "preflight_run": 47533227590,
+  "prior_provider_rejection": 47533123767,
+  "prior_output_tokens": 0,
+  "automatic_retry": false
+}
