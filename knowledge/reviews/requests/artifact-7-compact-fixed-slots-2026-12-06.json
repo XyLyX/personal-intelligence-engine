@@ -1,0 +1,11 @@
+{
+  "authorized_by": "Navvin",
+  "date": "2026-12-06",
+  "reviewer_type": "fresh-context Claude model",
+  "independence": "context isolation",
+  "corpus_schema": 3,
+  "collection_format": "55 required string slots; locally validated case records",
+  "offline_preflight_run": 47567894172,
+  "pass": "All locked family thresholds must pass",
+  "automatic_retry": false
+}
