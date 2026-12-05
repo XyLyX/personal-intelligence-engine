@@ -133,7 +133,7 @@ async function evaluateCases(cases,grouping){
  for(const item of cases){
   const segment={text:item.text,claim_refs:item.claim_refs??item.refs};
   const {concern,caseClaims}=caseContext(item);
-  const assessment=assessSemanticSegment(segment,caseClaims);
+  const assessment=assessSemanticSegment(segment,caseClaims,[],signals);
   const recovered=await recoverEvidenceBoundNarration({
    candidate:{disclaimer:DISCLAIMER,segments:[segment]},signals,relationships,parents,dictionary,focus:concern,
    editorial:{entries,ledger,founderId:acceptance.founder,concern},
@@ -170,6 +170,23 @@ async function evaluateCases(cases,grouping){
 if(diagnostic){
  const original=JSON.parse(await read("knowledge/reviews/artifact-7-blind-corpus-run-1.json"));
  assert.equal(original.status,"INCONCLUSIVE_NONCONFORMING_FAMILIES");
+ // Development regressions use the frozen examples and deliberately wrong citations or values.
+ for(const [id,originalPart,wrongPart] of [
+  ["case-ACTION-003","three-count","four-count"],
+  ["case-LEARNING-003","value 3","value 4"],
+  ["case-REFLECTIVE-005",null,null],
+ ]){
+  const item=original.cases.find(candidate=>candidate.id===id);
+  assert.ok(item,id);
+  const {caseClaims}=caseContext(item);
+  const segment={text:item.text,claim_refs:item.refs};
+  assert.deepEqual(assessSemanticSegment(segment,caseClaims,[],signals),
+   {findings:[],ambiguous:[],invalidReferences:false},id);
+  if(originalPart)assert.ok(segment.text.includes(originalPart),id);
+  const tampered=originalPart?{...segment,text:segment.text.replace(originalPart,wrongPart)}:
+   {...segment,claim_refs:segment.claim_refs.slice(0,1)};
+  assert.ok(assessSemanticSegment(tampered,caseClaims,[],signals).findings.length,id);
+ }
  const grouping=[...new Set(original.cases.map(item=>item.family))];
  const {summary,results}=await evaluateCases(original.cases,grouping);
  const diagnosticTotals={
