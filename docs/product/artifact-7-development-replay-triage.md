@@ -21,3 +21,15 @@ Three cases are actionable grammar gaps, four are evidence mismatches, and four 
 The bounded next implementation should verify numeric and layer assertions against the referenced signals and relationship evidence. It should recognize the explicit negations and open question without treating them as license for unrelated claims. If wider beta narration requires arbitrary prose, these cases alone cannot establish that a narrow grammar generalizes. The next independent corpus should test unseen constructions after development evidence is ready.
 
 Navvin and Navya are the named operator and independent verifier. Separate verifier access remains unresolved. The rehearsal is deferred until before promotion, and the dictionary remains TEST_ONLY.
+
+## Bounded implementation and sequential replay — 6 December 2026 (Dubai)
+
+| Change | Adjudicated permissible | Original reviewer-permissible | Replay |
+| --- | ---: | ---: | --- |
+| Competing-priorities question requires both cited thematic claims | 6/8 | 6/16 | [47563944577](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47563944577) |
+| Symbolic count explanation verifies driver and both grid digits and frequencies | 7/8 | 7/16 | [47563977022](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47563977022) |
+| Reinforcement explanation verifies the cited relationship and four represented calculation sources | 8/8 | 8/16 | [47564013769](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47564013769) |
+
+The eight rejected original reviewer-permissible cases remain rejected. The frozen reviewer tally still flags the previously recorded K007 and old K009 disagreements. The old K009 approval and its parser behavior were not revised in this change. The [targeted regression run](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47564240759) checks wrong grid frequency, wrong cycle value and missing thematic citation. A separate first-slot composition check was pinned to its reference date after a Dubai rollover affected K007 retrieval.
+
+The evidence mismatches came from reviewer-authored or adapted evaluation cases. This run did not establish unsupported claims in the accepted production dictionary. Keep the cases as negative examples for future catalogue evidence checks. No fresh blind call, manifest change or rehearsal was performed.
