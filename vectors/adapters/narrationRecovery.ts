@@ -30,7 +30,7 @@ function snapshot(narrative: Narrative): Narrative {
         Object.keys(segment).some(key=>key!=="text" && key!=="claim_refs") ||
         typeof segment.text!=="string" || !segment.text.trim() ||
         !Array.isArray(segment.claim_refs) || !segment.claim_refs.length ||
-        segment.claim_refs.some(ref=>typeof ref!=="string" || !ref.trim())) {
+        segment.claim_refs.some((ref: unknown)=>typeof ref!=="string" || !ref.trim())) {
       throw new TypeError("Invalid narrative segment structure");
     }
     return Object.freeze({text:segment.text,claim_refs:Object.freeze([...segment.claim_refs])});
