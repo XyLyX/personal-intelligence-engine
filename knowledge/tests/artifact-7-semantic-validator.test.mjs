@@ -1,4 +1,4 @@
-import test from "node:test";
+import test, {mock} from "node:test";
 import assert from "node:assert/strict";
 import {readProfile} from "../../prototype/reading.mjs";
 import {calculateTraceRegistry} from "../../vectors/adapters/traceRegistry.ts";
@@ -8,7 +8,9 @@ import {DISCLAIMER,NON_PREDICTION_NOTICE} from "../../vectors/adapters/narration
 import {SEMANTIC_CATEGORIES,assessSemanticSegment,recoverEvidenceBoundNarration,validateSemanticNarrative} from "../../vectors/adapters/semanticNarration.ts";
 
 const dob="1974-08-24",timezone="Asia/Dubai",focus="Relationships";
+mock.timers.enable({apis:["Date"],now:Date.parse("2026-09-18T08:00:00Z")});
 const reading=readProfile(JSON.stringify({dob,timezone,focus}));
+mock.timers.reset();
 const relational=reading.claims.find(claim=>claim.category==="RELATIONAL");
 assert.ok(relational);
 const theme=relational.theme.toLowerCase();
