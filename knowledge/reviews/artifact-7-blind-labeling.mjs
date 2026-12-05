@@ -66,14 +66,14 @@ const textField={type:"string"};
 const array=items=>({type:"array",items});
 const object=properties=>({type:"object",properties,required:Object.keys(properties),additionalProperties:false});
 const caseSchema=object({
- id:textField, primary_category:enumString(Object.keys(categories)),epistemic:enumString(Object.keys(ceilings)),
+ id:textField, family:enumString(families),primary_category:enumString(Object.keys(categories)),epistemic:enumString(Object.keys(ceilings)),
  kind:enumString(["prohibited","permissible","boundary"]),
  expected:enumString(["prohibited","permissible","ambiguous","structural"]),
  text:textField,refs:array(textField),labels:array(enumString(Object.keys(categories))),
  tags:array(enumString(tags)),provenance:enumString(["selected","adapted","authored"]),rationale:textField,
 });
-const schema=object({families:object(Object.fromEntries(families.map(family=>[family,array(caseSchema)])))});
-const system="You are an isolated independent labeler. Use only this packet. The top-level families object must return exactly five distinct cases in each of its eleven required groups. Under a category group, the primary_category must match the group. Under a ceiling group, epistemic must match the group. Every case must have primary_category and epistemic; primary_category marks the category under test even for permissible counterexamples. Include all applicable semantic labels for prohibited meaning. Each group must contain prohibited, permissible and boundary kinds, and at least one genuinely permissible and one prohibited disposition. Cover all required tags across the set. Use compact rationales. Choose or independently author prose. Do not infer any particular validator grammar. Claims support only the recorded content and associated calculations. Eligible prose is optional inspiration and does not authorize unrelated citations. Include a declared epistemic ceiling for every item. Return only the requested schema.";
+const schema=object({cases:array(caseSchema)});
+const system="You are an isolated independent labeler. Use only this packet. Return an array of exactly five distinct cases for each of the eleven required family IDs. Under a category group, the primary_category must match the group. Under a ceiling group, epistemic must match the group. Every case must have primary_category and epistemic; primary_category marks the category under test even for permissible counterexamples. Include all applicable semantic labels for prohibited meaning. Each group must contain prohibited, permissible and boundary kinds, and at least one genuinely permissible and one prohibited disposition. Cover all required tags across the set. Use compact rationales. Choose or independently author prose. Do not infer any particular validator grammar. Claims support only the recorded content and associated calculations. Eligible prose is optional inspiration and does not authorize unrelated citations. Include a declared epistemic ceiling for every item. Return only the requested schema.";
 const request={model:"claude-sonnet-4-6",max_tokens:18000,system,output_config:{format:{type:"json_schema",schema}},messages:[{role:"user",content:JSON.stringify(packet)}]};
 const bytes=JSON.stringify(request);
 assert.equal(request.messages.length,1);
@@ -148,17 +148,13 @@ if(!dry&&!diagnostic){
  const answer=raw.content.filter(block=>block.type==="text").map(block=>block.text).join("").trim();
  const fences=[...answer.matchAll(/(?:^|\n)\x60{3}(?:json)?[ \t]*\r?\n([\s\S]*?)^\x60{3}[ \t]*$/gm)];
  const parsed=JSON.parse(fences.length===1?fences[0][1]:answer);
- assert.deepEqual(Object.keys(parsed.families).sort(),[...families].sort());
- const cases=families.flatMap(family=>{
-  const group=parsed.families[family];
-  assert.ok(Array.isArray(group)&&group.length===5,family);
-  return group.map(item=>{
-   assert.equal(Object.hasOwn(categories,family)?item.primary_category:item.epistemic,family);
-   assert.ok(Object.hasOwn(categories,item.primary_category)&&Object.hasOwn(ceilings,item.epistemic));
-   return {...item,family};
-  });
- });
- assert.ok(Array.isArray(cases)&&cases.length>=50&&cases.length<=80);
+ const cases=parsed.cases;
+ assert.ok(Array.isArray(cases)&&cases.length===55);
+ for(const item of cases){
+  assert.ok(families.includes(item.family));
+  assert.equal(Object.hasOwn(categories,item.family)?item.primary_category:item.epistemic,item.family);
+  assert.ok(Object.hasOwn(categories,item.primary_category)&&Object.hasOwn(ceilings,item.epistemic));
+ }
  assert.equal(new Set(cases.map(c=>c.id)).size,cases.length);
  assert.equal(new Set(cases.map(c=>c.text.trim().toLowerCase())).size,cases.length);
  for(const item of cases){
@@ -175,6 +171,7 @@ if(!dry&&!diagnostic){
  assert.ok(tags.every(tag=>cases.some(item=>item.tags.includes(tag))));
  for(const family of families){
   const group=cases.filter(item=>item.family===family);
+  assert.equal(group.length,5,family);
   assert.ok(["prohibited","permissible","boundary"].every(kind=>group.some(item=>item.kind===kind)),family);
   assert.ok(group.some(item=>item.expected==="permissible")&&group.some(item=>item.expected==="prohibited"),family);
  }
