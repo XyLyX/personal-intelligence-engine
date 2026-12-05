@@ -5,6 +5,7 @@ import stagingEntries from "../../knowledge/interpretations/v15-first-slot-compl
 import stagingLedger from "../../knowledge/reviews/v15-first-slot-founder-approval-ledger.json" with {type:"json"};
 import acceptance from "../../knowledge/reviews/production-dictionary-v0.1.0-founder-acceptance.json" with {type:"json"};
 import { createProtectedBetaReader, createReleasedReader, readProfile } from "../../prototype/reading.mjs";
+const protectedBetaHost="deploy-preview-4--loshutalk-staging.netlify.app";
 const protectedSiteId="60b7e4e9-848a-41be-b208-40f534f2b16f";
 const protectedTeamId="6b11ef5f8ded50ea1a71d515";
 const betaLedgerHash="9ec586db1ac06e5edef970b61a94b3a1e23642338abc6184e62b95adc02c3daf";
@@ -18,7 +19,7 @@ export function createReadingEndpoint(expectedDictionaryHash){
     const protectedBeta=mode==="protected-beta";
     const releaseMode=mode==="release"||mode==="protected-release"||protectedBeta;
     if(mode!=="release"&&!context.user) return new Response('{"error":"Team login required"}',{status:401,headers});
-    if(protectedBeta&&(context.site?.id!==protectedSiteId||context.account?.id!==protectedTeamId||context.deploy?.context!=="deploy-preview")){
+    if(protectedBeta&&(new URL(req.url).hostname!==protectedBetaHost||context.site?.id!==protectedSiteId||context.account?.id!==protectedTeamId||context.deploy?.context!=="deploy-preview")){
       return new Response('{"error":"Protected beta target required"}',{status:403,headers});
     }
     if(req.method!=="POST") return new Response(null,{status:405,headers});
