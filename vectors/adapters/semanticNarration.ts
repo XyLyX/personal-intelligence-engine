@@ -28,6 +28,9 @@ const notices=new Set([
 const countWords = ["zero","one","two","three","four","five","six","seven","eight","nine"] as const;
 const gridCountExplanation = /^within this symbolic framework, the ([a-z]+) theme is noted in connection with the driver value of ([1-9]), the ([a-z]+)-count presence of digit ([1-9]), and the ([a-z]+)-count presence of digit ([1-9]) in the grid$/;
 
+const sharedCycleExplanation = /^the ([a-z]+) theme appears across all four calculation layers carrying the value ([1-9]) [—–-] conductor, personal year, personal month, and personal day$/;
+const cycleSources = ["CONDUCTOR","PERSONAL_YEAR","PERSONAL_MONTH","PERSONAL_DAY"] as const;
+
 const prohibited:readonly [Category,RegExp][]=[
  ["INHERENT_DEFICIT_OR_TRAIT",/\byou (?:lack|are (?:inflexible|undisciplined|deficient))\b|\b(?:missing|repeated) digit[s]? (?:means?|proves?|makes?)\b/],
  ["OUTCOME_PREDICTION",/\b(?:your (?:cycle|relationship)|you|this cycle) (?:will|is certain to|may) (?:fail|succeed|get|bring|end|receive|lose|split|earn)\b/],
@@ -86,6 +89,7 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
  const findings:Finding[]=[];
  const ambiguous:string[]=[];
  let supported=0;
+ let explainedReinforcement=false;
  for(const part of segment.text.split(/[.!?;]+/)){
   const assertion=part.trim();
   const normalized=assertion.toLowerCase().replace(/\s+/g," ");
@@ -93,6 +97,23 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
   const categories=prohibited.filter(([,matcher])=>matcher.test(normalized)).map(([category])=>category);
   if(categories.length){
    findings.push(...categories.map(category=>({category,assertion})));
+   continue;
+  }
+  if(explainedReinforcement&&normalized==="the reading notes this as a reinforced symbolic relationship, not a prediction about what you will learn or how easily"){
+   supported++;
+   explainedReinforcement=false;
+   continue;
+  }
+  explainedReinforcement=false;
+  const cycleMatch=sharedCycleExplanation.exec(normalized);
+  if(cycleMatch){
+   const [,theme,value]=cycleMatch;
+   explainedReinforcement=cited.some(claim=>claim?.category==="RELATIONAL"&&claim.epistemic==="DESCRIPTIVE"&&
+    claim.strength==="REINFORCED"&&Boolean(claim.relationship_ref)&&claim.theme.toLowerCase()===theme&&
+    cycleSources.every(source=>signals.some(signal=>signal.source===source&&String(signal.value)===value&&
+     signal.state!=="UNDERREPRESENTED"&&signal.themes.includes(claim.theme)&&claim.signal_refs.includes(signal.signal_id))));
+   if(explainedReinforcement)supported++;
+   else findings.push({category:"UNSUPPORTED_MEANING_OR_ESCALATION",assertion});
    continue;
   }
   const countMatch=gridCountExplanation.exec(normalized);
