@@ -7,7 +7,7 @@
 | Signed-in enabled concern | Synthetic Relationships submission on the current preview displayed “Released readings are unavailable” and produced no reading. Function observability showed HTTP 503. |
 | Rollback candidate | Immutable deploy `6b11fa155bc3bb291615f4c0`, checkout `ddffd8846b99be8d8b1dc02e103f77ef0356284d`, ready. Visiting its immutable hostname passed through the Netlify team-protection gate. After authentication, the known prototype rendered a synthetic Relationships reading and function observability showed HTTP 200. |
 | Signed-out POST on current preview | Passed. An anonymous POST against the immutable preview URL returned HTTP 401 in [GitHub Actions run 47548801258](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47548801258). |
-| Signed-in deferred concern | Pending. The preview UI excludes deferred concerns and does not submit one. CI verified 422 with the bundled inputs. |
+| Signed-in deferred concern | Passed. Founder-supplied browser console evidence shows an authenticated POST to the deploy-preview-3 `/reading` endpoint for Family and harmony returned HTTP 422 with `CONCERN_IN_DEVELOPMENT` and no reading. |
 | Restoration rehearsal | Pending. No project alias or deploy was switched. The older deploy is a prototype recovery candidate and needs matching historical configuration, a named operator, and a separate verifier before a restoration rehearsal. |
 
 The dictionary remains TEST_ONLY. This evidence does not authorize promotion or deployment to a public target.
@@ -34,6 +34,6 @@ A rehearsal of the prototype recovery path, if separately authorized with its in
 | Founder approval ledger | `knowledge/reviews/v15-first-slot-founder-approval-ledger.json`, exact file bytes SHA-256 `9ec586db1ac06e5edef970b61a94b3a1e23642338abc6184e62b95adc02c3daf`, Git blob `3aff3be22ce68ead8a1928fb28a4f0d6646f8837` |
 | Build configuration | Checked-in `netlify.toml` blob `78af8d0492a09f6240f7992023231c9ede13f30a`. Node 22, esbuild, publish `staging-dist`, functions `netlify/functions`. Build runs typecheck and tests before copying the prototype HTML. Bundled files include the fixture and accepted TEST_ONLY dictionary stream. Netlify reported the deployed function runtime as nodejs22.x. |
 | Access and mode | Netlify reports team sign-in required for all deploy contexts. Current project setting `LOSHUTALK_READING_MODE=protected-release` was read back. Anonymous POST returned 401 and an authenticated enabled concern produced 503 without a reading. |
-| Operator and verifier | Pending founder designation. |
+| Operator and verifier | Navvin, operator. Navya, independent verifier. Separate Netlify team access for Navya still needs confirmation. |
 
-This captures the observed configuration and exact source inputs for the candidate. It does not prove a deploy can be restored on the intended transition target. The authenticated live deferred-concern check and independently verified restoration remain pending.
+This captures the observed configuration and exact source inputs for the candidate. It does not prove a deploy can be restored on the intended transition target. The authenticated Family and harmony check passed. Independently verified restoration remains pending.
