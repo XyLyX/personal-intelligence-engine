@@ -22,9 +22,18 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
  assert.deepEqual(JSON.parse(html.match(/const betaConcerns=(\[[^\n]+\]);/)[1]),enabled);
  assert.match(html,/for\(const focus of betaConcerns\)/);
  assert.match(html,/Family and harmony and Money and resources are in development/);
- const dictionary=readFileSync(new URL("../interpretations/production-dictionary-v0.1.0-candidate.yaml",import.meta.url),"utf8");
+ const useAccepted=process.env.LOSHUTALK_VERIFY_ACCEPTED_DICTIONARY==="1";
+ const dictionaryFile=useAccepted?"production-dictionary-v0.1.0-completed-test-only.yaml":"production-dictionary-v0.1.0-candidate.yaml";
+ const dictionary=readFileSync(new URL("../interpretations/"+dictionaryFile,import.meta.url),"utf8");
  const hash=dictionary.match(/^content_hash: (sha256:[a-f0-9]+)$/m)[1];
  const version="loshutalk-dictionary-v0.1.0-candidate";
+ if(useAccepted){
+  const acceptance=JSON.parse(readFileSync(new URL("../reviews/production-dictionary-v0.1.0-founder-acceptance.json",import.meta.url),"utf8"));
+  assert.equal(acceptance.decision,"EDITORIAL_ACCEPTED");
+  assert.equal(hash,acceptance.completed_hash);
+  assert.equal(version,acceptance.dictionary_version);
+  assert.equal(acceptance.release_disposition,"HOLD");
+ }
  const checked=loadDictionary(...parseDictionaryStream(dictionary),{expectedVersion:version,engineVersion:"loshu-v1",allowTestOnly:true});
  assert.equal(checked.ok,true);
  assert.match(html,/r\.fallback\.themes/);
@@ -88,7 +97,7 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
   }
  }
  mkdirSync("ci",{recursive:true});
- writeFileSync("ci/beta-dictionary-72-scenarios.json",JSON.stringify({dictionary_version:version,dictionary_hash:hash,
+ writeFileSync(useAccepted?"ci/accepted-dictionary-release-preflight.json":"ci/beta-dictionary-72-scenarios.json",JSON.stringify({dictionary_version:version,dictionary_hash:hash,
   synthetic_release_status:true,enabled, deferred,scenarios},null,2)+"\n");
  assert.equal(scenarios.filter(s=>enabled.includes(s.focus)).length,48);
  assert.equal(scenarios.filter(s=>deferred.includes(s.focus)).length,24);
