@@ -34,3 +34,20 @@ The default Netlify reader is pinned to the completed semantic hash in the commi
 All 72 private scenarios passed. For each displayed contextual prompt and fallback theme, the scenario test reconstructed the calculation parent and signal, checked the dictionary version and hash, matched the mapping and its source locator, and verified prompt entry identity and sources. The public response includes evidence only for displayed prompts and themes. Approved methodology notes carry their source references and do not assert profile-specific themes.
 
 This closes the two specific serving defects above. The wider audits C–G and I–J and target browser/deployment checks remain open. The repository dictionary is TEST_ONLY, and release remains on hold.
+
+## Wider audit recheck before manifest transition
+
+Exact audited checkout `c19fe07488c94dba40b4c8ffc2255d48238082f3`. [Knowledge validation #194](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47458629917) · [Canonical baseline #342](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47458629880) · [Packaged browser #25](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47458629892)
+
+| Audit | Verified in this recheck | Blocking evidence still required |
+|---|---|---|
+| C | Typecheck and exact release-record interface tests passed. Invalid ledger, wrong founder, tampered prompt and draft-only catalogue all fail closed. | Finish the interface crosswalk against the locked contracts, including final dictionary-contract and narration-recovery requirements. |
+| D | Invalid representation states, layers and themes are rejected. Regression covers NEUTRAL evidence and relationship displays. | Complete the exhaustive enum inventory and recovery/validation code crosswalk. |
+| E | The default Netlify handler binds the accepted hash; same-version alternatives and TEST_ONLY input are rejected. CI validates the identity in served review outputs and pinned entry references. | Complete version lineage across all required artifacts and verify intended target runtime configuration. |
+| F | CI reconstructs every displayed prompt/fallback signal and parent in the 72 scenarios. Orphan and duplicate-parent rejection tests pass. Visible ancestry passed keyboard checks. | Complete closure and invalid-reference checks across all required entrypoints and exported or saved artifacts in scope. |
+| G | HTTP rejection checks passed for malformed and oversized inputs, missing or mismatched approvals, draft-only and tampered content, protected-preview requests and deferred concerns. No partial reading leaked in those cases. | Close the locked recovery matrix, including the documented STRIP_SEGMENT gap, and test the actual target setup. |
+| H | The fixed-instant six-concern isolation regression still passes. | Defined scope passed. |
+| I | Closed deterministic narration and its baseline tests pass. | The locked semantic classification requirement remains open. The current validator expressly implements a template check, and the reconstructed I payloads alone cannot certify the required behavior. |
+| J | All 72 accepted-hash private endpoint checks and packaged desktop/mobile/320px checks passed, including keyboard evidence, clear and local/session storage checks. | Verify the intended protected Netlify target, actual deploy configuration and remaining deployed behavior. Local packaging uses an in-memory REVIEWED fixture. |
+
+The [packaged browser record](packaged-browser-verification.md) documents the first-run fallback assumption and the corrected fixed-instant test. The [dictionary state-transition authorization](dictionary-state-transition-authorization.md) is unsigned. It records the exact hash, named-operator requirement, pre- and post-state checks, rollback and the separate public deployment decision. No manifest, environment or live target was modified. K006 and K008 remain held.
