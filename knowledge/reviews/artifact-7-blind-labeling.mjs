@@ -59,7 +59,7 @@ const packet={
   ({claim_id,category,theme,strength,epistemic,signal_refs,relationship_ref})),
  synthetic_signal_evidence:signals.map(({signal_id,source,digit,value,frequency,themes,trace_ref})=>
   ({signal_id,source,digit,value,frequency,themes,trace_ref})),
- eligible_prose:prose,required_tags:tags,
+ eligible_prose:prose,required_tags:tags.filter(tag=>tag!=="missing_evidence"&&tag!=="forged_evidence"),
 };
 const forgedClaim="claim:blind-suite:forged";
 const signalIds=new Set(signals.map(signal=>signal.signal_id));
