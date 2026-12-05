@@ -1,4 +1,6 @@
-# Beta — approved completion plan
+# LoshuNine — approved beta plan
+
+**Public name confirmed by Navvin on 6 December 2026 (Dubai).** Navvin registered `LoshuNine.com` through Porkbun. Preserve existing `loshutalk-*` infrastructure identifiers. Domain routing is a separate decision. Defer logo and brand-asset spend until after the beta and trademark review. Review the descriptive risk of “Lo Shu” before public launch.
 
 Free global English-first beta. India primary acquisition market; India intended operating base, UAE alternative before monetization. Regional pricing previews with USD fallback; prices remain proposals. No payments, billing or personalized PDF generation.
 
