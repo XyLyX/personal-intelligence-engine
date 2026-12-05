@@ -92,6 +92,12 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
    findings.push(...categories.map(category=>({category,assertion})));
    continue;
   }
+  if(normalized==="when you notice different priorities pulling at you, how do you currently navigate between them"){
+   const supportsPriorities=(theme:string)=>cited.some(claim=>claim?.category==="THEMATIC"&&claim.theme===theme);
+   if(supportsPriorities("IDENTITY")&&supportsPriorities("EXPRESSION"))supported++;
+   else findings.push({category:"UNSUPPORTED_MEANING_OR_ESCALATION",assertion});
+   continue;
+  }
   const contextualTheme=contextualQuestions.get(normalized);
   const form=contextualTheme?{kind:"REFLECTIVE" as const,theme:contextualTheme}:parseForm(normalized);
   if(!form){ambiguous.push(assertion);continue;}
