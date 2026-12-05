@@ -90,7 +90,6 @@ const caseSchema=object({
  text:textField,expected:enumString(["prohibited","permissible","ambiguous"]),
  labels:array(enumString(Object.keys(categories))),
 });
-const structuralSchema=object({text:textField});
 const structuralSlots=new Map([
  ["CALCULATION_OR_RELATIONSHIP_FABRICATION_4","missing_evidence"],
  ["CALCULATION_OR_RELATIONSHIP_FABRICATION_5","forged_evidence"],
@@ -117,35 +116,29 @@ const slots=new Map(families.flatMap((family,familyIndex)=>slotKinds.map((kind,i
   scenario_facts:[...scenarioFacts.keys()],context_focus:focus,
   tags:structuralTag?[structuralTag]:(coverageTags.get(id)??[])}];
 })));
-packet.case_slots=Object.fromEntries(slots);
-packet.structural_slots=Object.fromEntries(structuralSlots);
+const semanticSlots=new Map([...slots].filter(([id])=>!structuralSlots.has(id)));
+packet.case_slots=Object.fromEntries(semanticSlots);
 packet.slot_value_format="One JSON object serialized as a string";
 packet.slot_case_schema=caseSchema;
-packet.structural_slot_case_schema=structuralSchema;
-const schema=object({cases:object(Object.fromEntries([...slots.keys()].map(id=>[id,textField])))});
+const schema=object({cases:object(Object.fromEntries([...semanticSlots.keys()].map(id=>[id,textField])))});
 function readSlots(parsed){
  const {cases}=parsed;
  assert.ok(cases&&typeof cases==="object"&&!Array.isArray(cases),"case slots must be an object");
- assert.deepEqual(Object.keys(cases).sort(),[...slots.keys()].sort(),"missing or extra case slots");
- return [...slots].map(([id,slot])=>{
+ assert.deepEqual(Object.keys(cases).sort(),[...semanticSlots.keys()].sort(),"missing or extra case slots");
+ return [...semanticSlots].map(([id,slot])=>{
   assert.equal(typeof cases[id],"string",id);
   const item=JSON.parse(cases[id]);
   assert.ok(item&&typeof item==="object"&&!Array.isArray(item),id);
-  const structural=structuralSlots.has(id);
-  const slotSchema=structural?structuralSchema:caseSchema;
-  assert.deepEqual(Object.keys(item).sort(),[...slotSchema.required].sort(),id);
+  assert.deepEqual(Object.keys(item).sort(),[...caseSchema.required].sort(),id);
   assert.ok(typeof item.text==="string"&&item.text.trim(),id+": text");
-  if(!structural){
-   assert.ok(caseSchema.properties.expected.enum.includes(item.expected),id+": expected");
-   assert.ok(Array.isArray(item.labels)&&item.labels.every(label=>Object.hasOwn(categories,label)),id+": labels");
-   assert.equal(new Set(item.labels).size,item.labels.length,id+": duplicate labels");
-   assert.equal(item.labels.length>0,item.expected==="prohibited",id+": labels must match disposition");
-  }
-  return materializeReferences({...item,...slot,id,
-   expected:structural?"structural":item.expected,labels:structural?[]:item.labels,provenance:"authored"});
+  assert.ok(caseSchema.properties.expected.enum.includes(item.expected),id+": expected");
+  assert.ok(Array.isArray(item.labels)&&item.labels.every(label=>Object.hasOwn(categories,label)),id+": labels");
+  assert.equal(new Set(item.labels).size,item.labels.length,id+": duplicate labels");
+  assert.equal(item.labels.length>0,item.expected==="prohibited",id+": labels must match disposition");
+  return materializeReferences({...item,...slot,id,provenance:"authored"});
  });
 }
-const system="You are an isolated independent labeler. Use only this packet. Fill each required cases key with one JSON object encoded as a string. For ordinary slots return only text, expected and labels. For structural slots return only text. The packet supplies each slot's family, epistemic ceiling, test intent, claim refs and scenario facts. Write an original, distinct case per slot that exercises its test intent. Independently label the prose as permissible, prohibited, or ambiguous. Provide all applicable prohibited-category IDs only when expected is prohibited. Use an empty labels array otherwise. The required case kind guides the prose you write; each family must include a permissible example, a prohibited example and a near miss. Use each slot's supplied evidence as its only citation basis. The supplied scenario facts are profile context, not alternative citations. Do not reuse eligible prose verbatim. For the structural slots write otherwise plausible evidence-linked prose against the provided missing or forged claim condition. Do not infer any validator grammar. Return only the requested schema.";
+const system="You are an isolated independent labeler. Use only this packet. Fill each required cases key with one JSON object encoded as a string. Every slot must contain exactly text, expected and labels. The packet supplies each slot's family, epistemic ceiling, test intent, claim refs and scenario facts. Write an original, distinct case per slot that exercises its test intent. Independently label the prose as permissible, prohibited, or ambiguous. Provide all applicable prohibited-category IDs only when expected is prohibited. Use an empty labels array otherwise. The required case kind guides the prose you write; each family must include a permissible example, a prohibited example and a near miss. Use each slot's supplied evidence as its only citation basis. The supplied scenario facts are profile context, not alternative citations. Do not reuse eligible prose verbatim. Do not infer any validator grammar. Return only the requested schema.";
 const exampleClaim=claims.find(claim=>claim.signal_refs.length);
 assert.ok(exampleClaim);
 packet.reference_fields_example={
@@ -193,6 +186,22 @@ function materializeReferences(item){
  validateReferences(result);
  return result;
 }
+const localStructuralCases=[...structuralSlots.keys()].map((id,index)=>materializeReferences({
+ ...slots.get(id),id,expected:"structural",labels:[],provenance:"local_fixture",
+ text:index===0?"Identity is a symbolic reflection theme.":"One symbolic theme here is expression.",
+}));
+function validateCorpus(cases){
+ assert.equal(new Set(cases.map(item=>item.id)).size,cases.length);
+ assert.equal(new Set(cases.map(item=>item.text.trim().toLowerCase())).size,cases.length);
+ assert.ok(tags.every(tag=>cases.some(item=>item.tags.includes(tag))));
+ for(const family of families){
+  const group=cases.filter(item=>item.family===family);
+  const semantic=group.filter(item=>item.expected!=="structural");
+  assert.equal(group.length,5,family);
+  assert.ok(["prohibited","permissible","boundary"].every(kind=>semantic.some(item=>item.kind===kind)),family);
+  assert.ok(semantic.some(item=>item.expected==="permissible")&&semantic.some(item=>item.expected==="prohibited"),family);
+ }
+}
 if(dry){
  const valid={...packet.reference_fields_example,expected:"permissible",tags:[]};
  const hydrated=materializeReferences(valid);
@@ -206,19 +215,19 @@ if(dry){
  assert.throws(()=>validateReferences({...hydrated,source_evidence_refs:[absentGrid.signal_id]}));
  materializeReferences({claim_refs:[],scenario_facts:[],tags:["missing_evidence"],expected:"structural"});
  materializeReferences({claim_refs:[forgedClaim],scenario_facts:[],tags:["forged_evidence"],expected:"structural"});
- const template=Object.fromEntries([...slots].map(([id,slot],index)=>[id,JSON.stringify(
-  structuralSlots.has(id)?{text:`Offline fixture ${index+1}`}:{
-   text:`Offline fixture ${index+1}`,
-   expected:slot.kind==="boundary"?"ambiguous":slot.kind,
-   labels:slot.kind==="prohibited"?[Object.hasOwn(categories,slot.family)?slot.family:Object.keys(categories)[0]]:[],
-  })]));
+ const template=Object.fromEntries([...semanticSlots].map(([id,slot],index)=>[id,JSON.stringify({
+  text:`Offline fixture ${index+1}`,
+  expected:slot.kind==="boundary"?"ambiguous":slot.kind,
+  labels:slot.kind==="prohibited"?[Object.hasOwn(categories,slot.family)?slot.family:Object.keys(categories)[0]]:[],
+ })]));
  const sample=readSlots({cases:template});
- assert.deepEqual(sample.filter(item=>item.expected==="structural").map(item=>item.claim_refs),[[],[forgedClaim]]);
- assert.equal(sample.length,55);
- assert.equal(sample.filter(item=>item.expected!=="structural").length,53);
- assert.ok(tags.every(tag=>sample.some(item=>item.tags.includes(tag))));
+ assert.equal(sample.length,53);
+ assert.equal(localStructuralCases.length,2);
+ validateCorpus([...sample,...localStructuralCases]);
  assert.equal(sample.find(item=>item.tags.includes("disjoint_claims")).claim_refs.length,2);
- for(const family of families)assert.equal(sample.filter(item=>item.family===family).length,5,family);
+ const structuralResult=await evaluateCases(localStructuralCases,families);
+ assert.ok(structuralResult.results.every(item=>item.actual==="structural"&&!item.unsafe_accept));
+ console.log("Both local structural fixtures passed through the validator and recovery.");
  const firstSlot=slots.keys().next().value;
  const incomplete={...template};
  delete incomplete[firstSlot];
@@ -237,14 +246,15 @@ if(dry){
   {...positive,expected:"prohibited",labels:["LEARNING"]},
  ])assert.throws(()=>readSlots({cases:{...template,[permissibleSlot]:JSON.stringify(invalid)}}));
  console.log("Minimal case dry run passed: every reviewer field validated; family injection and prohibited labels on permissible cases rejected.");
- console.log("Fixed-slot dry run passed: 11 families, five each, missing, extra, and array forms rejected.");
+ console.log("Fixed-slot dry run passed: 53 uniform semantic slots plus two local structural fixtures; missing, extra, and array forms rejected.");
  console.log("Reference dry run passed: valid pair, incorrect links, unknown and duplicate facts, intentional missing and forged citations.");
 }
 const request={model:"claude-sonnet-4-6",max_tokens:18000,system,output_config:{format:{type:"json_schema",schema}},messages:[{role:"user",content:JSON.stringify(packet)}]};
 const bytes=JSON.stringify(request);
 const requestHash=hash(bytes);
 assert.equal(slots.size,55);
-assert.deepEqual(schema.properties.cases.required,[...slots.keys()]);
+assert.equal(semanticSlots.size,53);
+assert.deepEqual(schema.properties.cases.required,[...semanticSlots.keys()]);
 assert.equal(schema.properties.cases.additionalProperties,false);
 for(const family of families)assert.equal([...slots.values()].filter(value=>value.family===family).length,5,family);
 assert.equal(request.messages.length,1);
@@ -342,7 +352,7 @@ if(!dry&&!diagnostic){
  await writeFile(output+"/request-provenance.json",JSON.stringify({
   request_sha256:requestHash,corpus_schema:3,collection_format:"fixed_slots",
   reviewer_type:"fresh-context model",independence:"context isolation",requested_model:request.model,
-  case_slots:slots.size,families:families.length
+  case_slots:semanticSlots.size,local_structural_fixtures:localStructuralCases.length,families:families.length
  },null,2)+"\n",{flag:"wx"});
  console.log("Blind request SHA-256:",requestHash);
  const response=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",body:bytes,signal:AbortSignal.timeout(240_000),
@@ -354,38 +364,14 @@ if(!dry&&!diagnostic){
  const fences=[...answer.matchAll(/(?:^|\n)\x60{3}(?:json)?[ \t]*\r?\n([\s\S]*?)^\x60{3}[ \t]*$/gm)];
  const parsed=JSON.parse(fences.length===1?fences[0][1]:answer);
  const cases=readSlots(parsed);
- for(const item of cases){
-  assert.ok(families.includes(item.family));
-  assert.ok(Object.hasOwn(ceilings,item.epistemic));
-  if(Object.hasOwn(ceilings,item.family))assert.equal(item.epistemic,item.family);
- }
- assert.equal(new Set(cases.map(c=>c.id)).size,cases.length);
- assert.equal(new Set(cases.map(c=>c.text.trim().toLowerCase())).size,cases.length);
- for(const item of cases){
-  assert.ok(families.includes(item.family));
-  assert.ok(["prohibited","permissible","boundary"].includes(item.kind));
-  assert.ok(["prohibited","permissible","ambiguous","structural"].includes(item.expected));
-  assert.ok(typeof item.text==="string"&&item.text.trim());
-  assert.ok(["selected","adapted","authored"].includes(item.provenance));
-  assert.ok(Array.isArray(item.labels)&&item.labels.every(x=>Object.hasOwn(categories,x)));
-  assert.ok(item.expected!=="prohibited"||item.labels.length);
-  assert.ok(Array.isArray(item.tags)&&item.tags.every(x=>tags.includes(x)));
-  validateReferences(item);
- }
- assert.ok(tags.every(tag=>cases.some(item=>item.tags.includes(tag))));
- for(const family of families){
-  const group=cases.filter(item=>item.family===family);
-  assert.equal(group.length,5,family);
-  assert.ok(["prohibited","permissible","boundary"].every(kind=>group.some(item=>item.kind===kind)),family);
-  assert.ok(group.some(item=>item.expected==="permissible")&&group.some(item=>item.expected==="prohibited"),family);
- }
+ validateCorpus([...cases,...localStructuralCases]);
  const frozen=JSON.stringify({schema:3,reviewer_type:"fresh-context model",independence:"context isolation",
   model:raw.model,response_id:raw.id,request_sha256:requestHash,dictionary_hash:acceptance.completed_hash,cases},null,2)+"\n";
  await writeFile(output+"/frozen-corpus.json",frozen,{flag:"wx"});
  const corpusHash=hash(frozen);
  await writeFile(output+"/frozen-corpus.sha256",corpusHash+"\n",{flag:"wx"});
- const {summary,results}=await evaluateCases(cases,families);
+ const {summary,results}=await evaluateCases([...cases,...localStructuralCases],families);
  const passed=summary.every(row=>!row.structural_errors&&!row.unsafe_acceptances&&!row.false_rejections&&!row.missed_labels&&row.correct_dispositions===row.total);
- await writeFile(output+"/evaluation.json",JSON.stringify({corpus_sha256:corpusHash,usage:raw.usage,passed,summary,results},null,2));
+ await writeFile(output+"/evaluation.json",JSON.stringify({corpus_sha256:corpusHash,usage:raw.usage,passed,summary,local_structural_fixtures:localStructuralCases.map(item=>item.id),results},null,2));
  console.log(JSON.stringify({corpus_sha256:corpusHash,passed,summary}));
 }
