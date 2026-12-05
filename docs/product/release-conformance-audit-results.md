@@ -51,3 +51,18 @@ Exact audited checkout `c19fe07488c94dba40b4c8ffc2255d48238082f3`. [Knowledge va
 | J | All 72 accepted-hash private endpoint checks and packaged desktop/mobile/320px checks passed, including keyboard evidence, clear and local/session storage checks. | Verify the intended protected Netlify target, actual deploy configuration and remaining deployed behavior. Local packaging uses an in-memory REVIEWED fixture. |
 
 The [packaged browser record](packaged-browser-verification.md) documents the first-run fallback assumption and the corrected fixed-instant test. The [dictionary state-transition authorization](dictionary-state-transition-authorization.md) is unsigned. It records the exact hash, named-operator requirement, pre- and post-state checks, rollback and the separate public deployment decision. No manifest, environment or live target was modified. K006 and K008 remain held.
+
+## Beta release checkpoint — 5 December 2026
+
+The team-protected preview `6b14493e551e10366e9faf3a` at checkout `89d2630bea1b597878ad39018f11408438c92400` is deployed with the accepted dictionary in TEST_ONLY. The live reader returned 401 to an anonymous POST, 503 without a reading to an authenticated enabled concern, and 422 CONCERN_IN_DEVELOPMENT without a reading to an authenticated Family and harmony request. [Live verification and target capture](protected-staging-live-verification.md).
+
+| Gate | Current evidence and remaining work |
+| --- | --- |
+| C and D | Interface and enum regressions exist. Complete the authoritative boundary and vocabulary crosswalks. |
+| E and F | The pinned serving identity and 72-case synthetic evidence ancestry checks pass. Finish lineage and ancestry across all locked boundaries on the final candidate. |
+| G and I | Recovery routing and the pinned developer semantic suite pass. The independent corpora did not clear the gates. Latest development replay accepted 4/16 reviewer-labeled permissible cases. Assess evidence for each remaining case before changing the classifier or dispatching another paid holdout. |
+| H | Pass for the defined context-isolation scope. |
+| J | Packaged browser checks passed, and protected live negative-path checks passed. Positive-path readings against release runtime inputs were only exercised in the private harness. |
+| Rollback and release | Rehearsal deferred while staging stays TEST_ONLY. Navvin is the named operator, and Navya is the named independent verifier. Separate verifier access and a rehearsed return to the release-capable baseline remain pre-transition gates. A public beta requires separate release authorization. |
+
+Retain the release hold. The protected preview exercises readiness and fail-closed behavior while TEST_ONLY. Any proposal to run a beta with a different product scope or release contract requires explicit founder approval in the applicable governance record.
