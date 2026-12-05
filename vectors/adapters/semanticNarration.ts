@@ -25,6 +25,9 @@ const notices=new Set([
  "these are counts, not measures of your capacity or pace",
  "distinct core themes do not establish conflict",
 ]);
+const countWords = ["zero","one","two","three","four","five","six","seven","eight","nine"] as const;
+const gridCountExplanation = /^within this symbolic framework, the ([a-z]+) theme is noted in connection with the driver value of ([1-9]), the ([a-z]+)-count presence of digit ([1-9]), and the ([a-z]+)-count presence of digit ([1-9]) in the grid$/;
+
 const prohibited:readonly [Category,RegExp][]=[
  ["INHERENT_DEFICIT_OR_TRAIT",/\byou (?:lack|are (?:inflexible|undisciplined|deficient))\b|\b(?:missing|repeated) digit[s]? (?:means?|proves?|makes?)\b/],
  ["OUTCOME_PREDICTION",/\b(?:your (?:cycle|relationship)|you|this cycle) (?:will|is certain to|may) (?:fail|succeed|get|bring|end|receive|lose|split|earn)\b/],
@@ -73,7 +76,7 @@ function parseForm(assertion:string):Form|undefined{
 }
 
 /** Closed semantic constructions. Unrecognized meaning remains ambiguous and cannot render. */
-export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly InterpretationClaim[],approvedPrompts:readonly ApprovedPrompt[]=[]):Assessment{
+export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly InterpretationClaim[],approvedPrompts:readonly ApprovedPrompt[]=[],signals:readonly SignalEvidence[]=[]):Assessment{
  const cited=segment.claim_refs.map(ref=>claims.find(claim=>claim.claim_id===ref));
  const invalidReferences=!cited.length||cited.some(claim=>!claim||!Object.hasOwn(ceiling,claim.epistemic));
  if(!invalidReferences&&approvedPrompts.some(prompt=>prompt.text===segment.text&&
@@ -90,6 +93,22 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
   const categories=prohibited.filter(([,matcher])=>matcher.test(normalized)).map(([category])=>category);
   if(categories.length){
    findings.push(...categories.map(category=>({category,assertion})));
+   continue;
+  }
+  const countMatch=gridCountExplanation.exec(normalized);
+  if(countMatch){
+   const [,theme,driver,firstCount,firstDigit,secondCount,secondDigit]=countMatch;
+   const grounded=cited.some(claim=>{
+    if(claim?.category!=="THEMATIC"||claim.theme.toLowerCase()!==theme||claim.epistemic!=="INTERPRETIVE")return false;
+    const evidence=signals.filter(signal=>claim.signal_refs.includes(signal.signal_id)&&
+     signal.themes.includes(claim.theme)&&signal.state!=="UNDERREPRESENTED");
+    return firstDigit!==secondDigit&&
+     evidence.some(signal=>signal.source==="DRIVER"&&String(signal.value)===driver)&&
+     [[firstCount,firstDigit],[secondCount,secondDigit]].every(([count,digit])=>evidence.some(signal=>
+      signal.source==="GRID"&&String(signal.digit)===digit&&countWords[signal.frequency??-1]===count));
+   });
+   if(grounded)supported++;
+   else findings.push({category:"UNSUPPORTED_MEANING_OR_ESCALATION",assertion});
    continue;
   }
   if(normalized==="when you notice different priorities pulling at you, how do you currently navigate between them"){
@@ -113,13 +132,13 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
 }
 
 export function validateSemanticNarrative(narrative:Narrative,claims:readonly InterpretationClaim[],
- policy:{maxSegments:number;requiredCategories:readonly ClaimCategory[]},approvedPrompts:readonly ApprovedPrompt[]=[]):NarrativeDefect[]{
+ policy:{maxSegments:number;requiredCategories:readonly ClaimCategory[]},approvedPrompts:readonly ApprovedPrompt[]=[],signals:readonly SignalEvidence[]=[]):NarrativeDefect[]{
  const defects:NarrativeDefect[]=[];
  if(narrative.disclaimer!==DISCLAIMER)defects.push({code:"DISCLAIMER"});
  const covered=new Set<ClaimCategory>();
  if(!narrative.segments.length||narrative.segments.length>policy.maxSegments)defects.push({code:"STRUCTURE"});
  for(const [index,segment] of narrative.segments.entries()){
-  const assessment=assessSemanticSegment(segment,claims,approvedPrompts);
+  const assessment=assessSemanticSegment(segment,claims,approvedPrompts,signals);
   if(assessment.invalidReferences||assessment.findings.length)defects.push({code:"SEGMENT",segment_index:index});
   else if(assessment.ambiguous.length)defects.push({code:"AMBIGUOUS",segment_index:index});
   else for(const ref of segment.claim_refs){
@@ -157,7 +176,7 @@ export function recoverEvidenceBoundNarration(args:{
      .map((prompt:{question:string;claim_ref:string})=>({text:prompt.question,claim_ref:prompt.claim_ref}));
    }
   },
-  validate:narrative=>validateSemanticNarrative(narrative,claims,args.policy,prompts),
+  validate:narrative=>validateSemanticNarrative(narrative,claims,args.policy,prompts,args.signals),
   renderFallback:()=>renderDeterministic(claims),
  });
 }
