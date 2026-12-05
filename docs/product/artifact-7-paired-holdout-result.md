@@ -15,3 +15,9 @@ The request schema requires a keyed object with five slots per family and reject
 [Offline run 47566478791](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47566478791) passed the 55-slot fixture, per-family quotas, missing and extra slot rejection, array rejection, and evidence-reference checks. Provider acceptance of the new fixed-slot shape remains unverified. No paid run was triggered.
 
 Keep Navya as the named independent verifier pending a supported separate grant. The current Free team’s private-project access does not provide that grant. The project stays team-protected. A plan change or a change of access method is a founder decision. No separate verifier credential or authenticated preflight has been established.
+
+## Provider result for the fixed-slot schema
+
+[Run 47567057441](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47567057441) passed offline preflight and saved the request SHA-256 `8ccf42bcf55e7b61644f5749732e2d6f4ef0b5dc4b674cbc2a43db91a75713a4` before transmission. Anthropic returned `invalid_request_error` with “Schema is too complex.” The [run artifact](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47567057441/artifacts/15951849294) contains the request provenance and provider error. The provider reported no token usage. No corpus was generated, frozen or scored. No retry was performed.
+
+Do not reuse the 55-object expansion for the next request. Preserve the fixed-slot assignment and pre-call provenance while designing a simpler provider schema or a bounded, separately authorized collection strategy. The classifier and deployment dispositions remain open.
