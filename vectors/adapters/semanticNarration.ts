@@ -61,6 +61,7 @@ const forms:readonly [EpistemicCeiling,RegExp][]=[
 const contextualQuestions=new Map<string,string>([
  ["when you initiate a project, which decisions benefit from your personal ownership and which benefit from shared input","identity"],
  ["which current action serves a longer-term goal, and which activities compete for your attention","action"],
+ ["when you and someone close disagree, what helps you preserve connection without giving up your own perspective","identity"],
 ]);
 
 function parseForm(assertion:string):Form|undefined{
