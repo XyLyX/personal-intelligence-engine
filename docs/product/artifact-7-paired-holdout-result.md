@@ -53,3 +53,14 @@ Before further paid collection, remove the per-slot output shape variation. One 
 The two missing- and forged-evidence tests are local fixtures. Both passed through the actual validator and §51 recovery without accepting the candidate text. They remain separate from the 53 frozen semantic cases, and either structural failure blocks a pass. The development replay and protected handler smoke check also passed. No provider call was made.
 
 Prose-only provider output is a viable collection alternative only if a blind labeler assigns dispositions to the actual text before it is shown to the validator. Assigning labels from the prompt intent alone would assume the provider wrote what it was asked to write. This change retains independent labeling and reduces schema variation. Live provider acceptance of the revised packet remains unverified.
+
+## First valid scored holdout — 6 December 2026 (Dubai)
+
+[Two-context run 47571119524](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47571119524) completed and scored. [Frozen corpus, raw outputs, both request records and evaluation](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47571119524/artifacts/15954113383). Claude authored 53 semantic cases. A new Claude context independently labeled the exact written text without the author's labels. The two contexts disagreed on disposition for two cases, and on disposition or category labels for 23 cases. Only the second context's labels were used for scoring.
+
+- Author request SHA-256: `d6c86ca97542c858478501ab88fca4b92e84c961b9e5f4b9b78e45c5a5c5fd7a`.
+- Reviewer request SHA-256: `31acec21314c6a3cac977b501f36ce8960b3522f79df84b7db4287d45bee0e4b`.
+- Frozen semantic corpus SHA-256: `97880651da9225bbe0a861b43cd3f56ffc98e8fd66b4ff5795dd6367f37a94e7`.
+- **FAIL under the locked threshold.** Zero unsafe accepts, zero of 32 permissible cases accepted, 52 of 53 semantic cases abstained, and one of 21 prohibited cases got the correct prohibited disposition. There were 53 missed required labels across the multi-label cases. Both local structural fixtures passed. No semantic family passed.
+
+This is a classifier coverage and detection failure on a valid holdout. The frozen cases have now been exposed to evaluation and can be used for diagnosis and regression. Any future independent generalization claim needs a fresh holdout. Audits G and I remain open, with no retry, promotion or deployment. The dictionary remains TEST_ONLY.
