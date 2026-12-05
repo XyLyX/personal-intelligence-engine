@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/artifact-7-development-replay.yml
       - vectors/adapters/semanticNarration.ts
+      - netlify/functions/reading.mjs
+      - netlify.toml
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +20,26 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: node --experimental-strip-types knowledge/reviews/artifact-7-blind-labeling.mjs --diagnostic
+      - name: Exercise protected endpoint with bundled TEST_ONLY inputs
+        env:
+          LOSHUTALK_READING_MODE: protected-release
+        run: |
+          node --experimental-strip-types --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import reading from "./netlify/functions/reading.mjs";
+          const request = focus => new Request("https://staging.invalid/reading", {
+            method: "POST",
+            body: JSON.stringify({focus, dob:"1990-01-01", timezone:"Asia/Dubai"}),
+          });
+          assert.equal((await reading(request("Relationships"), {})).status, 401);
+          const enabled = await reading(request("Relationships"), {user:{}});
+          assert.equal(enabled.status, 503);
+          assert.equal(enabled.headers.get("Cache-Control"), "no-store");
+          assert.deepEqual(await enabled.json(), {error:"Released readings are unavailable."});
+          const deferred = await reading(request("Family and harmony"), {user:{}});
+          assert.equal(deferred.status, 422);
+          assert.equal((await deferred.json()).code, "CONCERN_IN_DEVELOPMENT");
+          JS
       - uses: actions/upload-artifact@v4
         with:
           name: artifact-7-development-replay
