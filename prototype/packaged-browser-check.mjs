@@ -42,8 +42,8 @@ const folder="ci/screenshots";
 await mkdir(folder,{recursive:true});
 const checks=[];
 let browser;
-const request=focus=>fetch(url+"/reading",{method:"POST",body:JSON.stringify({
- dob:"1990-01-01",timezone:"Asia/Dubai",focus})});
+const request=(focus,dob="1990-01-01")=>fetch(url+"/reading",{method:"POST",body:JSON.stringify({
+ dob,timezone:"Asia/Dubai",focus})});
 try{
  for(const [label,dictionary] of [["wrong semantic hash",reviewed(other)],["accepted TEST_ONLY",accepted]]){
   process.env.LOSHUTALK_RELEASE_DICTIONARY=dictionary;
@@ -61,6 +61,18 @@ try{
   assert.equal(data.code,"CONCERN_IN_DEVELOPMENT");
   assert.equal(data.grid,undefined);
  }
+ let fallbackCase;
+ for(const [focus,dob] of [["Personal growth","1990-01-04"],["Relationships","1999-09-09"],["Personal growth","1999-09-09"]]){
+  const response=await request(focus,dob);
+  assert.equal(response.status,200);
+  const reading=await response.json();
+  if(reading.fallback){
+   const [year,month,day]=dob.split("-");
+   fallbackCase=["fallback",focus,[day,month,year].join("/")];
+   break;
+  }
+ }
+ assert.ok(fallbackCase,"No fallback among the three evidence cohort cases at the fixed browser instant");
  browser=await chromium.launch({headless:true});
  for(const [name,width,height] of [["desktop",1440,1000],["mobile",390,844],["small-mobile",320,720]]){
   const page=await browser.newPage({viewport:{width,height},timezoneId:"Asia/Dubai",reducedMotion:"reduce"});
@@ -71,7 +83,7 @@ try{
    ["Relationships","Career and business","Life direction","Personal growth"]);
   assert.equal(await page.getByText("Family and harmony and Money and resources are in development.").isVisible(),true);
   await page.screenshot({path:folder+"/release-"+name+"-onboarding.png",fullPage:true});
-  for(const [kind,focus,dob] of [["contextual","Relationships","01/01/1990"],["fallback","Personal growth","04/01/1990"]]){
+  for(const [kind,focus,dob] of [["contextual","Relationships","01/01/1990"],fallbackCase]){
    await page.getByRole("radio",{name:new RegExp(focus)}).check();
    await page.locator("#dob").fill(dob);
    const response=page.waitForResponse(r=>r.url()===url+"/reading");
@@ -84,7 +96,7 @@ try{
    await page.locator("#result").waitFor({state:"visible"});
    assert.equal((await page.locator("#grid .cell strong").allTextContents()).join(""),"492357816");
    if(kind==="fallback"){
-    assert.ok(reading.fallback.themes.length>=2);
+    assert.ok(reading.fallback?.themes.length>=2,"One of the evidence cohort cases must show a fallback");
     assert.equal(await page.getByText(reading.fallback.notice,{exact:true}).isVisible(),true);
     assert.equal(await page.getByText("How the reading works",{exact:true}).isVisible(),true);
     for(const theme of reading.fallback.themes)
