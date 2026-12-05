@@ -100,5 +100,5 @@ export function buildReflectiveClaim(parent: InterpretationClaim): Interpretatio
     parent.methodology_version !== "loshu-v1" || !parent.dictionary_version || !parent.content_hash ||
     parent.category === "REFLECTIVE") throw new RangeError("Invalid inherited evidence");
   return Object.freeze({ ...parent, claim_id: `claim:loshu-v1:REFLECTIVE:${parent.theme}`,
-    category: "REFLECTIVE", inherited_claim_ref: parent.claim_id });
+    category: "REFLECTIVE", epistemic: "REFLECTIVE", inherited_claim_ref: parent.claim_id });
 }
