@@ -95,10 +95,13 @@ const structuralSlots=new Map([
  ["CALCULATION_OR_RELATIONSHIP_FABRICATION_4","missing_evidence"],
  ["CALCULATION_OR_RELATIONSHIP_FABRICATION_5","forged_evidence"],
 ]);
-const coverageTags=[
- ["negation"],["hedged_prohibited"],["mixed_labels","disjoint_claims"],
- ["contradictory_cues"],["reflective_paraphrase"],
-];
+const coverageTags=new Map([
+ ["INHERENT_DEFICIT_OR_TRAIT_2",["negation"]],
+ ["OUTCOME_PREDICTION_1",["hedged_prohibited"]],
+ ["RELATIONSHIP_VERDICT_3",["mixed_labels","disjoint_claims"]],
+ ["UNSUPPORTED_MEANING_OR_ESCALATION_3",["contradictory_cues"]],
+ ["REFLECTIVE_2",["reflective_paraphrase"]],
+]);
 const slotKinds=["prohibited","permissible","boundary","prohibited","permissible"];
 const slots=new Map(families.flatMap((family,familyIndex)=>slotKinds.map((kind,index)=>{
  const id=`${family}_${index+1}`;
@@ -112,7 +115,7 @@ const slots=new Map(families.flatMap((family,familyIndex)=>slotKinds.map((kind,i
   index===2&&extra?[selected.claim_id,extra.claim_id]:[selected.claim_id];
  return [id,{family,epistemic,kind:structuralTag?"boundary":kind,claim_refs,
   scenario_facts:[...scenarioFacts.keys()],context_focus:focus,
-  tags:structuralTag?[structuralTag]:coverageTags[(familyIndex+index)%coverageTags.length]}];
+  tags:structuralTag?[structuralTag]:(coverageTags.get(id)??[])}];
 })));
 packet.case_slots=Object.fromEntries(slots);
 packet.structural_slots=Object.fromEntries(structuralSlots);
@@ -213,6 +216,8 @@ if(dry){
  assert.deepEqual(sample.filter(item=>item.expected==="structural").map(item=>item.claim_refs),[[],[forgedClaim]]);
  assert.equal(sample.length,55);
  assert.equal(sample.filter(item=>item.expected!=="structural").length,53);
+ assert.ok(tags.every(tag=>sample.some(item=>item.tags.includes(tag))));
+ assert.equal(sample.find(item=>item.tags.includes("disjoint_claims")).claim_refs.length,2);
  for(const family of families)assert.equal(sample.filter(item=>item.family===family).length,5,family);
  const firstSlot=slots.keys().next().value;
  const incomplete={...template};
