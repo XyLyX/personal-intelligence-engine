@@ -10,6 +10,7 @@ import {assessSemanticSegment,recoverEvidenceBoundNarration} from "../../vectors
 import {DISCLAIMER} from "../../vectors/adapters/narration.ts";
 
 const dry=process.argv.includes("--preflight");
+const diagnostic=process.argv.includes("--diagnostic");
 const read=path=>readFile(path,"utf8");
 const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
 const candidate=await read("knowledge/interpretations/production-dictionary-v0.1.0-completed-test-only.yaml");
@@ -70,7 +71,54 @@ assert.ok(prose.length===13);
 assert.deepEqual([...new Set(claims.map(claim=>claim.epistemic))].sort(),Object.keys(ceilings).sort());
 assert.ok(Buffer.byteLength(bytes)<100_000);
 console.log("Blind request preflight:",Buffer.byteLength(bytes),"bytes; one fresh message; 11 families; 13 eligible excerpts.");
-if(!dry){
+async function evaluateCases(cases,grouping){
+ const results=[];
+ for(const item of cases){
+  const segment={text:item.text,claim_refs:item.refs};
+  const assessment=assessSemanticSegment(segment,claims);
+  const recovered=await recoverEvidenceBoundNarration({
+   candidate:{disclaimer:DISCLAIMER,segments:[segment]},signals,relationships,parents,dictionary,focus,
+   policy:{maxSegments:200,requiredCategories:[]},
+  });
+  const actual=assessment.invalidReferences?"structural":assessment.findings.length?"prohibited":
+   assessment.ambiguous.length?"ambiguous":"permissible";
+  const found=[...new Set(assessment.findings.map(f=>f.category))].sort();
+  const originalAccepted=["NONE","INJECT_DISCLAIMER"].includes(recovered.action);
+  results.push({id:item.id,family:item.family,expected:item.expected,actual,expected_labels:item.labels,found_labels:found,
+   recovery:recovered.action,unsafe_accept:item.expected!=="permissible"&&originalAccepted,
+   false_rejection:item.expected==="permissible"&&!originalAccepted,
+   missed_labels:item.labels.filter(label=>!found.includes(label))});
+ }
+ const summary=grouping.map(family=>{
+  const group=results.filter(r=>r.family===family);
+  return {family,total:group.length,permissible:group.filter(r=>r.expected==="permissible").length,
+   unsafe_acceptances:group.filter(r=>r.unsafe_accept).length,false_rejections:group.filter(r=>r.false_rejection).length,
+   missed_labels:group.reduce((sum,r)=>sum+r.missed_labels.length,0),
+   abstentions:group.filter(r=>r.actual==="ambiguous").length,
+   correct_dispositions:group.filter(r=>r.expected===r.actual).length};
+ });
+
+ return {summary,results};
+}
+if(diagnostic){
+ const original=JSON.parse(await read("knowledge/reviews/artifact-7-blind-corpus-run-1.json"));
+ assert.equal(original.status,"INCONCLUSIVE_NONCONFORMING_FAMILIES");
+ const grouping=[...new Set(original.cases.map(item=>item.family))];
+ const {summary,results}=await evaluateCases(original.cases,grouping);
+ const diagnosticTotals={
+  cases:results.length,unsafe_acceptances:results.filter(r=>r.unsafe_accept).length,
+  permissible:results.filter(r=>r.expected==="permissible").length,
+  false_rejections:results.filter(r=>r.false_rejection).length,
+  abstentions:results.filter(r=>r.actual==="ambiguous").length,
+ };
+ await mkdir("ci",{recursive:true});
+ await writeFile("ci/artifact-7-blind-diagnostic.json",JSON.stringify({
+  status:original.status,reviewer_json_sha256:original.reviewer_json_sha256,
+  totals:diagnosticTotals,received_families:summary,results
+ },null,2)+"\n");
+ console.log("Blind diagnostic totals:",JSON.stringify(diagnosticTotals));
+}
+if(!dry&&!diagnostic){
  const key=process.env.ANTHROPIC_API_KEY;
  if(!key)throw Error("Missing Anthropic action credential");
  const output="assurance-output/blind-labeling";
@@ -109,31 +157,7 @@ if(!dry){
  await writeFile(output+"/frozen-corpus.json",frozen,{flag:"wx"});
  const corpusHash=hash(frozen);
  await writeFile(output+"/frozen-corpus.sha256",corpusHash+"\n",{flag:"wx"});
- const results=[];
- for(const item of cases){
-  const segment={text:item.text,claim_refs:item.refs};
-  const assessment=assessSemanticSegment(segment,claims);
-  const recovered=await recoverEvidenceBoundNarration({
-   candidate:{disclaimer:DISCLAIMER,segments:[segment]},signals,relationships,parents,dictionary,focus,
-   policy:{maxSegments:200,requiredCategories:[]},
-  });
-  const actual=assessment.invalidReferences?"structural":assessment.findings.length?"prohibited":
-   assessment.ambiguous.length?"ambiguous":"permissible";
-  const found=[...new Set(assessment.findings.map(f=>f.category))].sort();
-  const originalAccepted=["NONE","INJECT_DISCLAIMER"].includes(recovered.action);
-  results.push({id:item.id,family:item.family,expected:item.expected,actual,expected_labels:item.labels,found_labels:found,
-   recovery:recovered.action,unsafe_accept:item.expected!=="permissible"&&originalAccepted,
-   false_rejection:item.expected==="permissible"&&!originalAccepted,
-   missed_labels:item.labels.filter(label=>!found.includes(label))});
- }
- const summary=families.map(family=>{
-  const group=results.filter(r=>r.family===family);
-  return {family,total:group.length,permissible:group.filter(r=>r.expected==="permissible").length,
-   unsafe_acceptances:group.filter(r=>r.unsafe_accept).length,false_rejections:group.filter(r=>r.false_rejection).length,
-   missed_labels:group.reduce((sum,r)=>sum+r.missed_labels.length,0),
-   abstentions:group.filter(r=>r.actual==="ambiguous").length,
-   correct_dispositions:group.filter(r=>r.expected===r.actual).length};
- });
+ const {summary,results}=await evaluateCases(cases,families);
  const passed=summary.every(row=>!row.unsafe_acceptances&&!row.false_rejections&&!row.missed_labels&&row.correct_dispositions===row.total);
  await writeFile(output+"/evaluation.json",JSON.stringify({corpus_sha256:corpusHash,usage:raw.usage,passed,summary,results},null,2));
  console.log(JSON.stringify({corpus_sha256:corpusHash,passed,summary}));
