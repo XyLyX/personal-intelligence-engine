@@ -7,3 +7,11 @@ One fresh-context Claude Sonnet 4.6 call used schema v3 under context isolation.
 The locked rule remains zero unsafe acceptances, false rejections, missed required labels and wrong dispositions in each family. A usable corpus with a coverage shortfall would leave the gate open. This corpus produces no classifier verdict. No retry was made.
 
 Independent CI verifier access remains unproven. Netlify team-login protection requires an eligible team identity, and a separately scoped authenticator for this preview has not been identified on the current plan. No owner credentials were transferred. Rehearsal and transition remain pending. The dictionary remains TEST_ONLY.
+
+## Fixed-slot collection preflight
+
+The request schema requires a keyed object with five slots per family and rejects additional keys. The packet gives the slot-to-family mapping, and the runner assigns case IDs and families from the slots. It builds evidence references from the allowed claim pairs as before. Before the provider call it writes the SHA-256 of the exact request bytes and schema, model, slot count, and reviewer provenance into the uploadable artifact directory. Failed provider and corpus checks therefore retain the request identity.
+
+[Offline run 47566478791](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47566478791) passed the 55-slot fixture, per-family quotas, missing and extra slot rejection, array rejection, and evidence-reference checks. Provider acceptance of the new fixed-slot shape remains unverified. No paid run was triggered.
+
+Keep Navya as the named independent verifier pending a supported separate grant. The current Free team’s private-project access does not provide that grant. The project stays team-protected. A plan change or a change of access method is a founder decision. No separate verifier credential or authenticated preflight has been established.
