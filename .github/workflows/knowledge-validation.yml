@@ -48,3 +48,12 @@ jobs:
           name: dictionary-attestation-verification
           path: ci/dictionary-attestation-verification.json
           if-no-files-found: error
+      - run: node --experimental-strip-types --test knowledge/tests/beta-dictionary-scenarios.test.mjs
+        env:
+          LOSHUTALK_VERIFY_ACCEPTED_DICTIONARY: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accepted-dictionary-release-preflight
+          path: ci/accepted-dictionary-release-preflight.json
+          if-no-files-found: error
