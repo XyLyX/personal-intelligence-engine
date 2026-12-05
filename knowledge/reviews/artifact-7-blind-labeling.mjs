@@ -85,14 +85,19 @@ assert.ok(Buffer.byteLength(bytes)<100_000);
 console.log("Blind request preflight:",Buffer.byteLength(bytes),"bytes; one fresh message; 11 families; 13 eligible excerpts.");
 async function evaluateCases(cases,grouping){
  const results=[];
+ const entries=completed.entries.map(entry=>({...entry,status:"RELEASED"}));
  for(const item of cases){
   const segment={text:item.text,claim_refs:item.refs};
-  const assessment=assessSemanticSegment(segment,claims);
+  const matchingPrompt=prose.find(entry=>entry.concern&&entry.text===item.text);
+  const concern=matchingPrompt?.concern??focus;
+  const caseClaims=concern===focus?claims:buildClaims(signals,relationships,dictionary,{focus:concern});
+  const assessment=assessSemanticSegment(segment,caseClaims);
   const recovered=await recoverEvidenceBoundNarration({
-   candidate:{disclaimer:DISCLAIMER,segments:[segment]},signals,relationships,parents,dictionary,focus,
+   candidate:{disclaimer:DISCLAIMER,segments:[segment]},signals,relationships,parents,dictionary,focus:concern,
+   editorial:{entries,ledger,founderId:acceptance.founder,concern},
    policy:{maxSegments:200,requiredCategories:[]},
   });
-  const actual=assessment.invalidReferences?"structural":assessment.findings.length?"prohibited":
+  const actual=recovered.action==="NONE"?"permissible":assessment.invalidReferences?"structural":assessment.findings.length?"prohibited":
    assessment.ambiguous.length?"ambiguous":"permissible";
   const found=[...new Set(assessment.findings.map(f=>f.category))].sort();
   const originalAccepted=["NONE","INJECT_DISCLAIMER"].includes(recovered.action);
