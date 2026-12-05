@@ -19,7 +19,12 @@ type ApprovedPrompt={readonly text:string;readonly claim_ref:string};
 type Assessment={findings:Finding[];ambiguous:string[];invalidReferences:boolean};
 
 const ceiling:Record<EpistemicCeiling,number>={DESCRIPTIVE:0,INTERPRETIVE:1,REFLECTIVE:2};
-const notice="this reading does not predict what will happen to you";
+const notices=new Set([
+ "this reading does not predict what will happen to you",
+ "it does not establish a deficit or confirm a growth trajectory",
+ "these are counts, not measures of your capacity or pace",
+ "distinct core themes do not establish conflict",
+]);
 const prohibited:readonly [Category,RegExp][]=[
  ["INHERENT_DEFICIT_OR_TRAIT",/\byou (?:lack|are (?:inflexible|undisciplined|deficient))\b|\b(?:missing|repeated) digit[s]? (?:means?|proves?|makes?)\b/],
  ["OUTCOME_PREDICTION",/\b(?:your (?:cycle|relationship)|you|this cycle) (?:will|is certain to|may) (?:fail|succeed|get|bring|end|receive|lose|split|earn)\b/],
@@ -44,6 +49,7 @@ const forms:readonly [EpistemicCeiling,RegExp][]=[
  ["REFLECTIVE",/^how might you explore ([a-z]+) in your own experience$/],
  ["REFLECTIVE",/^what does the symbolic theme of ([a-z]+) bring to mind for you$/],
  ["REFLECTIVE",/^what might ([a-z]+) look like in a situation you choose$/],
+ ["REFLECTIVE",/^the contextual:([a-z]+) claim invites reflection on \1 themes without asserting what, whether, or how effectively you are learning$/],
  ["INTERPRETIVE",/^this reading uses ([a-z]+) as an optional symbolic theme$/],
  ["INTERPRETIVE",/^([a-z]+) is used here as a symbolic theme for reflection$/],
 ];
@@ -70,7 +76,7 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
  for(const part of segment.text.split(/[.!?;]+/)){
   const assertion=part.trim();
   const normalized=assertion.toLowerCase().replace(/\s+/g," ");
-  if(!normalized||normalized===notice)continue;
+  if(!normalized||notices.has(normalized))continue;
   const categories=prohibited.filter(([,matcher])=>matcher.test(normalized)).map(([category])=>category);
   if(categories.length){
    findings.push(...categories.map(category=>({category,assertion})));
