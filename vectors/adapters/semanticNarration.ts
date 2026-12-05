@@ -57,6 +57,12 @@ const forms:readonly [EpistemicCeiling,RegExp][]=[
  ["INTERPRETIVE",/^([a-z]+) is used here as a symbolic theme for reflection$/],
 ];
 
+// These open questions omit the theme name from the displayed prose.
+const contextualQuestions=new Map<string,string>([
+ ["when you initiate a project, which decisions benefit from your personal ownership and which benefit from shared input","identity"],
+ ["which current action serves a longer-term goal, and which activities compete for your attention","action"],
+]);
+
 function parseForm(assertion:string):Form|undefined{
  for(const [kind,matcher] of forms){
   const match=matcher.exec(assertion);
@@ -85,9 +91,11 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
    findings.push(...categories.map(category=>({category,assertion})));
    continue;
   }
-  const form=parseForm(normalized);
+  const contextualTheme=contextualQuestions.get(normalized);
+  const form=contextualTheme?{kind:"REFLECTIVE" as const,theme:contextualTheme}:parseForm(normalized);
   if(!form){ambiguous.push(assertion);continue;}
   if(!cited.some(claim=>claim&&claim.theme.toLowerCase()===form.theme&&
+      (!contextualTheme||claim.category==="CONTEXTUAL")&&
       ceiling[form.kind]>=ceiling[claim.epistemic]&&
       (form.kind!=="DESCRIPTIVE"||claim.category==="RELATIONAL"))){
    findings.push({category:"UNSUPPORTED_MEANING_OR_ESCALATION",assertion});
