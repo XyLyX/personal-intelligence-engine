@@ -2,7 +2,7 @@ name: Artifact 7 blind labeling
 on:
   push:
     branches: [development/phase-2-knowledge]
-    paths: [knowledge/reviews/requests/artifact-7-blind-2026-12-05.json, knowledge/reviews/requests/artifact-7-structured-holdout-2026-12-05.json]
+    paths: [knowledge/reviews/requests/artifact-7-blind-2026-12-05.json, knowledge/reviews/requests/artifact-7-structured-holdout-2026-12-05.json, knowledge/reviews/requests/artifact-7-structured-holdout-flat-2026-12-05.json]
 permissions:
   contents: read
 jobs:
