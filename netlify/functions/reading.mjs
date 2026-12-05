@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import stagingEntries from "../../knowledge/interpretations/v15-first-slot-completed-records.json" with {type:"json"};
+import stagingLedger from "../../knowledge/reviews/v15-first-slot-founder-approval-ledger.json" with {type:"json"};
 import acceptance from "../../knowledge/reviews/production-dictionary-v0.1.0-founder-acceptance.json" with {type:"json"};
 import { createReleasedReader, readProfile } from "../../prototype/reading.mjs";
 const headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Content-Type":"application/json"};
@@ -20,7 +24,14 @@ export function createReadingEndpoint(expectedDictionaryHash){
       let reader=readProfile;
       if(releaseMode){
         try{
-          releasedReader ??= createReleasedReader({
+          const protectedInputs=mode==="protected-release"?{
+            dictionaryStream:readFileSync(resolve("knowledge/interpretations/production-dictionary-v0.1.0-completed-test-only.yaml"),"utf8"),
+            dictionaryVersion:acceptance.dictionary_version,
+            entries:stagingEntries.entries,
+            ledger:stagingLedger,
+            founderId:acceptance.founder,
+          }:null;
+          releasedReader ??= createReleasedReader(protectedInputs?{...protectedInputs,expectedDictionaryHash}:{
             dictionaryStream:process.env.LOSHUTALK_RELEASE_DICTIONARY,
             dictionaryVersion:process.env.LOSHUTALK_RELEASE_DICTIONARY_VERSION,
             expectedDictionaryHash,
