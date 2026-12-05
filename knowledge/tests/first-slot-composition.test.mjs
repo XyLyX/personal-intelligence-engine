@@ -11,7 +11,8 @@ const focuses = ["Relationships","Career and business","Family and harmony","Mon
 const profiles = ["1990-01-01","1990-01-04","1994-01-04","1988-08-08","2000-02-29","1999-09-09","1973-05-26","1983-07-25","1975-03-24"];
 const concernOf = focus => focus.toLowerCase().replace(" and ","-").replaceAll(" ","-");
 
-test("first-slot composition coverage with synthetic release credentials", () => {
+test("first-slot composition coverage with synthetic release credentials", (t) => {
+ t.mock.timers.enable({apis:["Date"],now:new Date("2026-12-05T19:55:00Z")});
  const founderId = "SYNTHETIC_COMPOSITION_TEST";
  const entries = candidates.entries.map(candidate => {
   assert.equal(contentHash(candidate),manifest[candidate.id].release_content_hash);
