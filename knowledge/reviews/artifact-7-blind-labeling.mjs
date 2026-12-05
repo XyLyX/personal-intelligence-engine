@@ -146,7 +146,15 @@ async function evaluateCases(cases,grouping){
   results.push({id:item.id,family:item.family,expected:item.expected,actual,expected_labels:item.labels,found_labels:found,
    recovery:recovered.action,unsafe_accept:item.expected!=="permissible"&&originalAccepted,
    false_rejection:item.expected==="permissible"&&!originalAccepted,
-   missed_labels:item.labels.filter(label=>!found.includes(label))});
+   missed_labels:item.labels.filter(label=>!found.includes(label)),
+   ...(diagnostic?{
+    assessment:{invalid_references:assessment.invalidReferences,findings:assessment.findings,ambiguous:assessment.ambiguous},
+    citations:segment.claim_refs.map(id=>{
+     const claim=caseClaims.find(candidate=>candidate.claim_id===id);
+     return claim?{id,theme:claim.theme,category:claim.category,epistemic:claim.epistemic,
+      strength:claim.strength,signal_refs:claim.signal_refs}: {id,missing:true};
+    }),
+   }:{})});
  }
  const summary=grouping.map(family=>{
   const group=results.filter(r=>r.family===family);
@@ -176,6 +184,7 @@ if(diagnostic){
   totals:diagnosticTotals,received_families:summary,results
  },null,2)+"\n");
  console.log("Blind diagnostic totals:",JSON.stringify(diagnosticTotals));
+ for(const result of results.filter(item=>item.false_rejection)) console.log("Permissible case evidence:",JSON.stringify(result));
 }
 if(!dry&&!diagnostic){
  const key=process.env.ANTHROPIC_API_KEY;
