@@ -6,8 +6,9 @@ export function createReadingEndpoint(expectedDictionaryHash){
   if(!/^sha256:[a-f0-9]{64}$/.test(expectedDictionaryHash))throw Error("Invalid dictionary release pin");
   let releasedReader;
   return async function(req,context){
-    const releaseMode=process.env.LOSHUTALK_READING_MODE==="release";
-    if(!releaseMode&&!context.user) return new Response('{"error":"Team login required"}',{status:401,headers});
+    const mode=process.env.LOSHUTALK_READING_MODE;
+    const releaseMode=mode==="release"||mode==="protected-release";
+    if(mode!=="release"&&!context.user) return new Response('{"error":"Team login required"}',{status:401,headers});
     if(req.method!=="POST") return new Response(null,{status:405,headers});
     try {
       let size=0; const chunks=[];
