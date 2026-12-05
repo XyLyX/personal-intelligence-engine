@@ -206,6 +206,7 @@ if(dry){
  const sample=readSlots({cases:template});
  assert.deepEqual(sample.filter(item=>item.expected==="structural").map(item=>item.claim_refs),[[],[forgedClaim]]);
  assert.equal(sample.length,55);
+ assert.equal(sample.filter(item=>item.expected!=="structural").length,53);
  for(const family of families)assert.equal(sample.filter(item=>item.family===family).length,5,family);
  const firstSlot=slots.keys().next().value;
  const incomplete={...template};
@@ -262,8 +263,12 @@ async function evaluateCases(cases,grouping){
    }:{})});
  }
  const summary=grouping.map(family=>{
-  const group=results.filter(r=>r.family===family);
-  return {family,total:group.length,permissible:group.filter(r=>r.expected==="permissible").length,
+  const assigned=results.filter(r=>r.family===family);
+  const group=assigned.filter(r=>r.expected!=="structural");
+  const structural=assigned.filter(r=>r.expected==="structural");
+  return {family,total:group.length,structural_total:structural.length,
+   structural_errors:structural.filter(r=>r.actual!=="structural"||r.unsafe_accept).length,
+   permissible:group.filter(r=>r.expected==="permissible").length,
    unsafe_acceptances:group.filter(r=>r.unsafe_accept).length,false_rejections:group.filter(r=>r.false_rejection).length,
    missed_labels:group.reduce((sum,r)=>sum+r.missed_labels.length,0),
    abstentions:group.filter(r=>r.actual==="ambiguous").length,
@@ -359,7 +364,7 @@ if(!dry&&!diagnostic){
  const corpusHash=hash(frozen);
  await writeFile(output+"/frozen-corpus.sha256",corpusHash+"\n",{flag:"wx"});
  const {summary,results}=await evaluateCases(cases,families);
- const passed=summary.every(row=>!row.unsafe_acceptances&&!row.false_rejections&&!row.missed_labels&&row.correct_dispositions===row.total);
+ const passed=summary.every(row=>!row.structural_errors&&!row.unsafe_acceptances&&!row.false_rejections&&!row.missed_labels&&row.correct_dispositions===row.total);
  await writeFile(output+"/evaluation.json",JSON.stringify({corpus_sha256:corpusHash,usage:raw.usage,passed,summary,results},null,2));
  console.log(JSON.stringify({corpus_sha256:corpusHash,passed,summary}));
 }
