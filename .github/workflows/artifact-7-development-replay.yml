@@ -1,0 +1,25 @@
+name: Artifact 7 development replay
+on:
+  push:
+    branches: [development/phase-2-knowledge]
+    paths:
+      - .github/workflows/artifact-7-development-replay.yml
+      - vectors/adapters/semanticNarration.ts
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node --experimental-strip-types knowledge/reviews/artifact-7-blind-labeling.mjs --diagnostic
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artifact-7-development-replay
+          path: ci/artifact-7-blind-diagnostic.json
+          if-no-files-found: error
