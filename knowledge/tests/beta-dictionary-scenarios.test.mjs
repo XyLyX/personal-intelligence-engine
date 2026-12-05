@@ -51,7 +51,8 @@ for(const protectedBeta of [false,true])test(
  const previous=Object.fromEntries(Object.keys(scope).map(key=>[key,process.env[key]]));
  t.after(()=>{for(const [key,value] of Object.entries(previous))if(value===undefined)delete process.env[key];else process.env[key]=value;});
  Object.assign(process.env,scope);
- const request=(dob,timezone,focus)=>new Request("https://example.test/reading",{method:"POST",
+ const readingUrl=protectedBeta?"https://deploy-preview-4--loshutalk-staging.netlify.app/reading":"https://example.test/reading";
+ const request=(dob,timezone,focus)=>new Request(readingUrl,{method:"POST",
   body:JSON.stringify({dob,timezone,focus})});
  const servingEndpoint=useAccepted?endpoint:createReadingEndpoint(hash);
  if(useAccepted&&!protectedBeta){
@@ -82,7 +83,9 @@ for(const protectedBeta of [false,true])test(
   assert.equal((await endpoint(request(...profiles[0],enabled[0]),{...context,site:{id:"wrong-site"}})).status,403);
   assert.equal((await endpoint(request(...profiles[0],enabled[0]),{...context,account:{id:"wrong-team"}})).status,403);
   assert.equal((await endpoint(request(...profiles[0],enabled[0]),{...context,deploy:{context:"production"}})).status,403);
-  const generated=new Request("https://example.test/reading",{method:"POST",body:JSON.stringify({
+  const wrongHost=new Request("https://other-preview.example/reading",{method:"POST"});
+  assert.equal((await endpoint(wrongHost,context)).status,403);
+  const generated=new Request(readingUrl,{method:"POST",body:JSON.stringify({
    dob:profiles[0][0],timezone:profiles[0][1],focus:enabled[0],narration:"generated",
   })});
   assert.equal((await endpoint(generated,context)).status,400);
