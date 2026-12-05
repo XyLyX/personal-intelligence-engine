@@ -17,13 +17,14 @@ const profiles=[
  ["1984-04-24","Asia/Dubai"],["1985-05-15","Asia/Kolkata"],["1992-12-22","Pacific/Auckland"],
 ];
 
-test("approved beta selector and 72 dictionary candidate endpoint scenarios",async t=>{
+for(const protectedBeta of [false,true])test(
+ protectedBeta?"protected TEST_ONLY beta 72 endpoint scenarios":"approved beta selector and 72 dictionary candidate endpoint scenarios",async t=>{
  t.mock.timers.enable({apis:["Date"],now:Date.parse("2026-12-05T00:00:00Z")});
  const html=readFileSync(new URL("../../prototype/index.html",import.meta.url),"utf8");
  assert.deepEqual(JSON.parse(html.match(/const betaConcerns=(\[[^\n]+\]);/)[1]),enabled);
  assert.match(html,/for\(const focus of betaConcerns\)/);
  assert.match(html,/Family and harmony and Money and resources are in development/);
- const useAccepted=process.env.LOSHUTALK_VERIFY_ACCEPTED_DICTIONARY==="1";
+ const useAccepted=protectedBeta||process.env.LOSHUTALK_VERIFY_ACCEPTED_DICTIONARY==="1";
  const dictionaryFile=useAccepted?"production-dictionary-v0.1.0-completed-test-only.yaml":"production-dictionary-v0.1.0-candidate.yaml";
  const dictionary=readFileSync(new URL("../interpretations/"+dictionaryFile,import.meta.url),"utf8");
  const hash=dictionary.match(/^content_hash: (sha256:[a-f0-9]+)$/m)[1];
@@ -53,7 +54,7 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
  const request=(dob,timezone,focus)=>new Request("https://example.test/reading",{method:"POST",
   body:JSON.stringify({dob,timezone,focus})});
  const servingEndpoint=useAccepted?endpoint:createReadingEndpoint(hash);
- if(useAccepted){
+ if(useAccepted&&!protectedBeta){
   const wrong=readFileSync(new URL("../interpretations/production-dictionary-v0.1.0-candidate.yaml",import.meta.url),"utf8")
    .replace(/^release_status: TEST_ONLY$/m,"release_status: REVIEWED");
   const wrongLoaded=loadDictionary(...parseDictionaryStream(wrong),{expectedVersion:version,engineVersion:"loshu-v1"});
@@ -67,20 +68,39 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
   assert.equal((await endpoint(request(...profiles[0],enabled[0]),{})).status,503);
   process.env.LOSHUTALK_RELEASE_DICTIONARY=scope.LOSHUTALK_RELEASE_DICTIONARY;
  }
+ const context=protectedBeta?{
+  user:{id:"synthetic-team-member"},
+  site:{id:"60b7e4e9-848a-41be-b208-40f534f2b16f"},
+  account:{id:"6b11ef5f8ded50ea1a71d515"},
+  deploy:{context:"deploy-preview"},
+ }:{};
+ if(protectedBeta){
+  process.env.LOSHUTALK_READING_MODE="protected-beta";
+  process.env.LOSHUTALK_RELEASE_DICTIONARY="must not be read in protected beta";
+  process.env.LOSHUTALK_RELEASE_LEDGER="must not be read in protected beta";
+  assert.equal((await endpoint(request(...profiles[0],enabled[0]),{...context,user:undefined})).status,401);
+  assert.equal((await endpoint(request(...profiles[0],enabled[0]),{...context,site:{id:"wrong-site"}})).status,403);
+  assert.equal((await endpoint(request(...profiles[0],enabled[0]),{...context,account:{id:"wrong-team"}})).status,403);
+  assert.equal((await endpoint(request(...profiles[0],enabled[0]),{...context,deploy:{context:"production"}})).status,403);
+  const generated=new Request("https://example.test/reading",{method:"POST",body:JSON.stringify({
+   dob:profiles[0][0],timezone:profiles[0][1],focus:enabled[0],narration:"generated",
+  })});
+  assert.equal((await endpoint(generated,context)).status,400);
+ }
  const outbound=t.mock.method(globalThis,"fetch",()=>{throw Error("Beta reader must not call a narration provider");});
  const responseFields=["approvedGuidance","core","cycles","dictionaryHash","dictionaryVersion","fallback",
   "focus","grid","methodology","methodologyNotes","signalEvidence","status"].sort();
  const scenarios=[];
  for(const [index,[dob,timezone]] of profiles.entries()){
   for(const focus of [...enabled,...deferred]){
-   const response=await servingEndpoint(request(dob,timezone,focus),{});
+   const response=await servingEndpoint(request(dob,timezone,focus),context);
    const data=await response.json();
    const visible=[...(data.approvedGuidance??[]),...(data.methodologyNotes??[])];
    const flags=[];
    if(deferred.includes(focus)){
     if(response.status!==422||data.code!=="CONCERN_IN_DEVELOPMENT"||visible.length||data.grid)flags.push("DEFERRED_NOT_REJECTED");
    }else{
-    if(response.status!==200||data.status!=="RELEASED")flags.push("READING_UNAVAILABLE");
+    if(response.status!==200||data.status!==(protectedBeta?"PROTECTED_BETA":"RELEASED"))flags.push("READING_UNAVAILABLE");
     if(JSON.stringify(Object.keys(data).sort())!==JSON.stringify(responseFields))flags.push("NONDETERMINISTIC_RESPONSE_SHAPE");
     if(data.dictionaryHash!==hash||data.dictionaryVersion!==version)flags.push("DICTIONARY_IDENTITY");
     if(!data.approvedGuidance?.length){
@@ -153,8 +173,8 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
   }
  }
  mkdirSync("ci",{recursive:true});
- writeFileSync(useAccepted?"ci/accepted-dictionary-release-preflight.json":"ci/beta-dictionary-72-scenarios.json",JSON.stringify({dictionary_version:version,dictionary_hash:hash,
-  synthetic_release_status:true,accepted_hash_guard_tested:useAccepted,public_ancestry_checked:true,deterministic_response_checked:true,outbound_fetch_calls:outbound.mock.callCount(),enabled,deferred,scenarios},null,2)+"\n");
+ writeFileSync(protectedBeta?"ci/protected-beta-72-scenarios.json":useAccepted?"ci/accepted-dictionary-release-preflight.json":"ci/beta-dictionary-72-scenarios.json",JSON.stringify({dictionary_version:version,dictionary_hash:hash,
+  synthetic_release_status:!protectedBeta,synthetic_team_context:protectedBeta,accepted_hash_guard_tested:useAccepted,public_ancestry_checked:true,deterministic_response_checked:true,outbound_fetch_calls:outbound.mock.callCount(),enabled,deferred,scenarios},null,2)+"\n");
  assert.equal(outbound.mock.callCount(),0);
  assert.equal(scenarios.filter(s=>enabled.includes(s.focus)).length,48);
  assert.equal(scenarios.filter(s=>deferred.includes(s.focus)).length,24);
