@@ -24,3 +24,16 @@ For the live deferred-concern check, submit a signed-in POST to the exact previe
 - The transition rollback clause requires restoration of the **release-capable handler in TEST_ONLY mode** and its matching configuration. The current protected preview `6b14493e551e10366e9faf3a` demonstrates that behavior for the enabled-concern smoke request. Its suitability as a restoration target for the future transition has not been established or rehearsed. Record a release-capable TEST_ONLY baseline for the intended target and verify that the restoration mechanism can return to it.
 
 A rehearsal of the prototype recovery path, if separately authorized with its inventory caveat and named operator and verifier, provides prototype recovery evidence only. It does not satisfy the release-mode rollback gate.
+
+## Release-capable baseline configuration capture
+
+| Field | Observed value |
+| --- | --- |
+| Target | `loshutalk-staging`, site `60b7e4e9-848a-41be-b208-40f534f2b16f`, team `6b11ef5f8ded50ea1a71d515` |
+| Deploy and checkout | `6b14493e551e10366e9faf3a`, deploy-preview, `89d2630bea1b597878ad39018f11408438c92400` |
+| Founder approval ledger | `knowledge/reviews/v15-first-slot-founder-approval-ledger.json`, exact file bytes SHA-256 `9ec586db1ac06e5edef970b61a94b3a1e23642338abc6184e62b95adc02c3daf`, Git blob `3aff3be22ce68ead8a1928fb28a4f0d6646f8837` |
+| Build configuration | Checked-in `netlify.toml` blob `78af8d0492a09f6240f7992023231c9ede13f30a`. Node 22, esbuild, publish `staging-dist`, functions `netlify/functions`. Build runs typecheck and tests before copying the prototype HTML. Bundled files include the fixture and accepted TEST_ONLY dictionary stream. Netlify reported the deployed function runtime as nodejs22.x. |
+| Access and mode | Netlify reports team sign-in required for all deploy contexts. Current project setting `LOSHUTALK_READING_MODE=protected-release` was read back. Anonymous POST returned 401 and an authenticated enabled concern produced 503 without a reading. |
+| Operator and verifier | Pending founder designation. |
+
+This captures the observed configuration and exact source inputs for the candidate. It does not prove a deploy can be restored on the intended transition target. The authenticated live deferred-concern check and independently verified restoration remain pending.
