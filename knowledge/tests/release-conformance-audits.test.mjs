@@ -96,4 +96,15 @@ test("Audits C and G: invalid production approval bundles return no partial read
  const response=await createReadingEndpoint(acceptance.completed_hash)(request(),{});
  assert.equal(response.status,200);
  assert.equal((await response.json()).dictionaryHash,acceptance.completed_hash);
+
+ // Model a fresh runtime after restoring the previous manifest.
+ process.env.LOSHUTALK_RELEASE_DICTIONARY=dictionary.replace(/^release_status: REVIEWED$/m,"release_status: TEST_ONLY");
+ const rolledBack=await createReadingEndpoint(acceptance.completed_hash)(request(),{});
+ assert.equal(rolledBack.status,503);
+ assert.equal(rolledBack.headers.get("Cache-Control"),"no-store");
+ assert.deepEqual(await rolledBack.json(),{error:"Released readings are unavailable."});
+ const deferred=await createReadingEndpoint(acceptance.completed_hash)(new Request("https://example.test/reading",{
+  method:"POST",body:JSON.stringify({dob:profiles[0],timezone:"Asia/Dubai",focus:"Money and resources"}),
+ }),{});
+ assert.equal(deferred.status,422);
 });
