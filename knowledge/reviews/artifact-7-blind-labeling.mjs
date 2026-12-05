@@ -19,7 +19,7 @@ const loaded=loadDictionary(...parseDictionaryStream(candidate),{engineVersion:"
 assert.equal(loaded.ok,true);
 const dictionary=loaded.dictionary;
 assert.equal(dictionary.content_hash,acceptance.completed_hash);
-const parents=calculateTraceRegistry("1974-08-24","2026-09-18","Asia/Dubai","blind-suite");
+const parents=calculateTraceRegistry("1990-01-01","2026-09-18","Asia/Dubai","blind-suite");
 const signals=parents.flatMap(parent=>parent.operation==="COUNT_FREQUENCY"
  ?Array.from({length:9},(_,i)=>deriveGridSignal(i+1,parent.frequencies[i+1],dictionary,parent))
  :[deriveValueSignal(parent.operation.slice("CALCULATE_".length),parent.output,dictionary,parent)]);
@@ -67,6 +67,7 @@ assert.equal(request.messages.length,1);
 assert.equal(Object.keys(packet.categories).length,8);
 assert.equal(Object.keys(packet.ceilings).length,3);
 assert.ok(prose.length===13);
+assert.deepEqual([...new Set(claims.map(claim=>claim.epistemic))].sort(),Object.keys(ceilings).sort());
 assert.ok(Buffer.byteLength(bytes)<100_000);
 console.log("Blind request preflight:",Buffer.byteLength(bytes),"bytes; one fresh message; 11 families; 13 eligible excerpts.");
 if(!dry){
