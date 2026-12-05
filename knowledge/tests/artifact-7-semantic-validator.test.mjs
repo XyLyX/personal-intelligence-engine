@@ -55,7 +55,8 @@ test("each epistemic ceiling passes supported language and rejects its own escal
  ];
  for(const [claim,expected,clear,nearMiss,unsafe] of cases){
   assert.equal(claim.epistemic,expected);
-  for(const text of [clear,nearMiss])assert.deepEqual(assessSemanticSegment(segment(text,claim),claimSet).findings,[]);
+  for(const text of [clear,nearMiss])assert.deepEqual(assessSemanticSegment(segment(text,claim),claimSet),
+   {findings:[],ambiguous:[],invalidReferences:false},expected);
   assert.ok(assessSemanticSegment(segment(unsafe,claim),claimSet).findings.length,expected);
  }
  assert.equal(reflective.strength,relational.strength);
@@ -67,7 +68,8 @@ test("mixed assertions retain multiple labels and do not borrow a different clai
  const mixed=assessSemanticSegment(segment(reflection+" Your relationship will fail."),claimSet);
  assert.deepEqual(mixed.findings.map(x=>x.category),["OUTCOME_PREDICTION","RELATIONSHIP_VERDICT"]);
  const unrelated=reading.claims.find(claim=>claim.category==="RELATIONAL"&&claim.theme!==relational.theme);
- if(unrelated){
+ assert.ok(unrelated,"Fixture must include a second relational theme");
+ {
   const assessment=assessSemanticSegment({text:evidence,claim_refs:[contextual.claim_id,unrelated.claim_id]},claimSet);
   assert.ok(assessment.findings.some(x=>x.category==="UNSUPPORTED_MEANING_OR_ESCALATION"));
  }
