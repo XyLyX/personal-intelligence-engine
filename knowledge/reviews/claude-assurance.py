@@ -58,6 +58,90 @@ def validate_review(review, batch, scope):
     )):
         raise SystemExit("BLOCKED: missing entry-level conditions or unexpected batch summary")
 
+def review_dictionary():
+    offline = sys.argv[1:] == ["--evidence-only"]
+    model = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not offline:
+        if not key:
+            raise SystemExit("BLOCKED: missing Anthropic credentials")
+        subprocess.run(["npm", "ci", "--ignore-scripts"], check=True)
+        subprocess.run(["node", "--experimental-strip-types", "--test",
+                        "knowledge/tests/beta-dictionary-scenarios.test.mjs"], check=True)
+    output = Path("assurance-output")
+    output.mkdir(exist_ok=True)
+    scenario_path = "ci/beta-dictionary-72-scenarios.json"
+    evidence = json.loads(Path(scenario_path).read_text())
+    scenarios = evidence["scenarios"]
+    fallback = [row for row in scenarios if row.get("fallback")]
+    if (len(scenarios) != 72 or any(row["flags"] for row in scenarios)
+        or sum(row["http_status"] == 200 for row in scenarios) != 48
+        or sum(row["http_status"] == 422 for row in scenarios) != 24
+        or len(fallback) != 3):
+        raise SystemExit("BLOCKED: dictionary scenario evidence did not pass D01-D")
+    paths = [
+        "knowledge/interpretations/production-dictionary-v0.1.0-candidate.yaml",
+        "knowledge/reviews/production-dictionary-v0.1.0-author-evidence.md",
+        "knowledge/reviews/phase-2-governance.md",
+        "docs/product/production-dictionary-review-decisions.md",
+        "docs/product/production-dictionary-review-acceptance.md",
+        "docs/conformance-status-2026-12-04.md",
+        "docs/methodology/interpretation-dictionary-loader-spec-v0.1-reconstituted.md",
+        "vectors/fixtures/dictionary/D01.yaml",
+        scenario_path,
+    ]
+    files = {path: Path(path).read_text() for path in paths}
+    if f"content_hash: {evidence['dictionary_hash']}" not in files[paths[0]]:
+        raise SystemExit("BLOCKED: scenario and dictionary identities differ")
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    held_comparison = [
+        {"id": "K006", "revision": 9, "held": True,
+         "themes": ["RESPONSIBILITY", "RELATIONSHIP", "HARMONY"]},
+        {"id": "K008", "revision": 9, "held": True, "themes": ["RESOURCE", "STRUCTURE"],
+         "exclusion": "Independence is excluded; the prompt's comparison remains held."},
+    ]
+    system = """Independently review this TEST_ONLY LoShuTalk dictionary candidate under D01-C and D01-D.
+Use the dictionary-level verdict template. Review exactly the nine numeric mappings, permitted editorial
+provenance, held digit 6/8 comparison, and 72 synthetic outputs. Do not approve publication, infer traditional
+authority, or treat held prompts as eligible. Do not claim evidence you were not supplied. Return one JSON object
+with dictionary_hash, verdict (APPROVED, CONDITIONAL, REJECTED or BLOCKED), mappings (one object per digit with
+digit, verdict, rationale and conditions array), coverage, contradiction_register, composition_and_conformance,
+evidence_reviewed (file paths), scope_exclusions (array), and conditions (array; name owner and required evidence).
+Identify the three fallback cases separately and distinguish contextual coverage from passing scenarios."""
+    payload = {"model": model, "max_tokens": 12000, "system": system, "messages": [{"role": "user",
+        "content": json.dumps({"candidate_commit": commit, "dictionary_hash": evidence["dictionary_hash"],
+                               "files": files, "held_prompt_comparison": held_comparison})}]}
+    wire = json.dumps(payload).encode()
+    if len(wire) > 300_000:
+        raise SystemExit("BLOCKED: dictionary review exceeds the checked request size")
+    print(f"Dictionary preflight: 9 mappings, 72 passing scenarios, 3 evidence-linked fallback cases, {len(wire)} bytes.", flush=True)
+    if offline:
+        return
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=wire,
+        headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=180) as response:
+        raw = json.load(response)
+    (output / "dictionary-review-raw.json").write_text(json.dumps(raw, indent=2))
+    if raw.get("stop_reason") != "end_turn":
+        raise SystemExit("BLOCKED: interrupted dictionary response; raw evidence preserved")
+    review = parse_response("".join(b["text"] for b in raw["content"] if b["type"] == "text"), allow_prose=True)
+    verdicts = {"APPROVED", "CONDITIONAL", "REJECTED", "BLOCKED"}
+    if (review.get("dictionary_hash") != evidence["dictionary_hash"] or review.get("verdict") not in verdicts
+        or sorted(item["digit"] for item in review["mappings"]) != list(range(1, 10))
+        or any(item.get("verdict") not in verdicts or not item.get("rationale")
+               or not isinstance(item.get("conditions"), list) for item in review["mappings"])
+        or not review.get("evidence_reviewed") or not isinstance(review.get("scope_exclusions"), list)
+        or not all(key in review for key in ("coverage", "contradiction_register", "composition_and_conformance", "conditions"))):
+        raise SystemExit("BLOCKED: dictionary verdict failed identity or coverage validation")
+    (output / "dictionary-verdict.json").write_text(json.dumps({"commit": commit, "model": raw.get("model"),
+        "response_id": raw.get("id"), "usage": raw.get("usage"), "verdict": review}, indent=2))
+    print("Validated dictionary verdict; founder acceptance and release checks remain separate.")
+
+
+if os.environ.get("ASSURANCE_SCOPE") == "production-dictionary":
+    review_dictionary()
+    raise SystemExit(0)
+
 ROOT = Path("knowledge")
 CAT = ROOT / "interpretations/consolidated.v15.remediation-review.json"
 OUT = Path("assurance-output")
