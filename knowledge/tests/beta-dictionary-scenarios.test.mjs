@@ -18,6 +18,7 @@ const profiles=[
 ];
 
 test("approved beta selector and 72 dictionary candidate endpoint scenarios",async t=>{
+ t.mock.timers.enable({apis:["Date"],now:Date.parse("2026-12-05T00:00:00Z")});
  const html=readFileSync(new URL("../../prototype/index.html",import.meta.url),"utf8");
  assert.deepEqual(JSON.parse(html.match(/const betaConcerns=(\[[^\n]+\]);/)[1]),enabled);
  assert.match(html,/for\(const focus of betaConcerns\)/);
