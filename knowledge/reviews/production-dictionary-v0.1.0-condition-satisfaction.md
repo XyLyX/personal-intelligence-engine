@@ -22,3 +22,7 @@ LOSHUTALK-CONVENTION-6 resolves only to the pinned internal digit 6 mapping and 
 ## Disposition
 
 This is attestation-only completion, conditional on the CI evidence. The independent verdict stays labeled CONDITIONAL. The proposed application of the D01-B carry-forward mechanism is limited to the nine source verification flags on this dictionary version. It requires no substantive edit and preserves both semantic hashes. Founder acceptance of the exact completed hash, production loader promotion and separate deployment approval remain pending. No dictionary or release approval is recorded here.
+
+## Verification result
+
+[Knowledge validation #172](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47452147862) passed. Its [attestation evidence](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47452147862/artifacts/15903620168) records the nine source blobs and exact locators, the original and completed hashes, and the false-to-true field changes. It also confirmed that the completed stream loads privately and is rejected by the production loader. The completed stream has no change to digit themes, geometry, source references, source locators or methodology scope. The only hashed source-field changes are the nine verification flags. No new paid review was made.
