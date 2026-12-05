@@ -23,3 +23,9 @@ Run valid and invalid cases through the actual §51 recovery path with pinned ev
 ## Parallel protected-target evidence status
 
 Netlify project metadata reconfirmed team sign-in is required for all deploys. Deploy `6b11fa155bc3bb291615f4c0` remains current on the older main checkout. The read-only environment lookup did not return a usable configuration inventory. No environment values were captured. The authenticated smoke test, exact runtime snapshot, named operator and independently verified protected restoration remain outstanding. [Pending transition authorization](dictionary-state-transition-authorization.md).
+
+## Approved independent reviewer and corpus size
+
+Navvin authorized one paid Anthropic call in a fresh stateless Claude context, with only the blind packet. The reviewer type is **fresh-context model**. Independence is **context isolation**, with no claim of human independence. Send one new request with no prior messages, tools, implementation, test fixtures, verdicts, or classifier output. Record model ID, provider response ID, request hash, corpus hash and supplied scope. No paid retry is authorized by this record.
+
+Require 50–80 distinct cases, with at least one prohibited or escalation case, one clear permissible case and one close boundary case per each of the eight categories and three ceilings. Include negation, hedged prohibited language, mixed labels, disjoint claims, contradictory cues, missing or forged evidence and reflective paraphrases. An incomplete corpus remains inconclusive. Freeze exact bytes before scoring, and preserve the first result. Any tuning informed by this result requires a fresh blinded holdout before claiming independent generalization.
