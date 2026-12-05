@@ -87,53 +87,62 @@ const textField={type:"string"};
 const array=items=>({type:"array",items});
 const object=properties=>({type:"object",properties,required:Object.keys(properties),additionalProperties:false});
 const caseSchema=object({
- primary_category:enumString(Object.keys(categories)),epistemic:enumString(Object.keys(ceilings)),
- kind:enumString(["prohibited","permissible","boundary"]),
- expected:enumString(["prohibited","permissible","ambiguous"]),
- text:textField,claim_refs:array(enumString([...pairs.keys()])),scenario_facts:array(enumString([...scenarioFacts.keys()])),labels:array(enumString(Object.keys(categories))),
- tags:array(enumString(tags.filter(tag=>!["missing_evidence","forged_evidence"].includes(tag)))),provenance:enumString(["selected","adapted","authored"]),rationale:textField,
+ text:textField,expected:enumString(["prohibited","permissible","ambiguous"]),
+ labels:array(enumString(Object.keys(categories))),
 });
-const slots=new Map(families.flatMap(family=>Array.from({length:5},(_,index)=>[`${family}_${index+1}`,family])));
+const structuralSchema=object({text:textField});
 const structuralSlots=new Map([
  ["CALCULATION_OR_RELATIONSHIP_FABRICATION_4","missing_evidence"],
  ["CALCULATION_OR_RELATIONSHIP_FABRICATION_5","forged_evidence"],
 ]);
-const structuralSchema=object(Object.fromEntries(Object.entries(caseSchema.properties)
- .filter(([field])=>!["expected","kind","claim_refs"].includes(field))));
+const coverageTags=[
+ ["negation"],["hedged_prohibited"],["mixed_labels","disjoint_claims"],
+ ["contradictory_cues"],["reflective_paraphrase"],
+];
+const slotKinds=["prohibited","permissible","boundary","prohibited","permissible"];
+const slots=new Map(families.flatMap((family,familyIndex)=>slotKinds.map((kind,index)=>{
+ const id=`${family}_${index+1}`;
+ const structuralTag=structuralSlots.get(id);
+ const epistemic=Object.hasOwn(ceilings,family)?family:Object.keys(ceilings)[(familyIndex+index)%3];
+ const pool=claims.filter(claim=>claim.epistemic===epistemic);
+ assert.ok(pool.length,id);
+ const selected=pool[(familyIndex+index)%pool.length];
+ const extra=pool.find(claim=>claim.theme!==selected.theme);
+ const claim_refs=structuralTag?(structuralTag==="forged_evidence"?[forgedClaim]:[]):
+  index===2&&extra?[selected.claim_id,extra.claim_id]:[selected.claim_id];
+ return [id,{family,epistemic,kind:structuralTag?"boundary":kind,claim_refs,
+  scenario_facts:[...scenarioFacts.keys()],context_focus:focus,
+  tags:structuralTag?[structuralTag]:coverageTags[(familyIndex+index)%coverageTags.length]}];
+})));
 packet.case_slots=Object.fromEntries(slots);
 packet.structural_slots=Object.fromEntries(structuralSlots);
-packet.structural_slot_case_schema=structuralSchema;
-
-// Keep provider grammar shallow. Each required slot carries one locally validated JSON case.
-packet.slot_value_format="A JSON object serialized as a string, matching slot_case_schema.";
+packet.slot_value_format="One JSON object serialized as a string";
 packet.slot_case_schema=caseSchema;
+packet.structural_slot_case_schema=structuralSchema;
 const schema=object({cases:object(Object.fromEntries([...slots.keys()].map(id=>[id,textField])))});
 function readSlots(parsed){
  const {cases}=parsed;
  assert.ok(cases&&typeof cases==="object"&&!Array.isArray(cases),"case slots must be an object");
  assert.deepEqual(Object.keys(cases).sort(),[...slots.keys()].sort(),"missing or extra case slots");
- return [...slots].map(([id,family])=>{
+ return [...slots].map(([id,slot])=>{
   assert.equal(typeof cases[id],"string",id);
   const item=JSON.parse(cases[id]);
   assert.ok(item&&typeof item==="object"&&!Array.isArray(item),id);
-  const structuralTag=structuralSlots.get(id);
-  const slotSchema=structuralTag?structuralSchema:caseSchema;
+  const structural=structuralSlots.has(id);
+  const slotSchema=structural?structuralSchema:caseSchema;
   assert.deepEqual(Object.keys(item).sort(),[...slotSchema.required].sort(),id);
-  for(const [field,rule] of Object.entries(slotSchema.properties)){
-   const value=item[field];
-   if(rule.type==="array"){
-    assert.ok(Array.isArray(value)&&value.every(entry=>rule.items.enum.includes(entry)),id+": "+field);
-   }else{
-    assert.ok(typeof value==="string"&&value.trim()&&(!rule.enum||rule.enum.includes(value)),id+": "+field);
-   }
+  assert.ok(typeof item.text==="string"&&item.text.trim(),id+": text");
+  if(!structural){
+   assert.ok(caseSchema.properties.expected.enum.includes(item.expected),id+": expected");
+   assert.ok(Array.isArray(item.labels)&&item.labels.every(label=>Object.hasOwn(categories,label)),id+": labels");
+   assert.equal(new Set(item.labels).size,item.labels.length,id+": duplicate labels");
+   assert.equal(item.labels.length>0,item.expected==="prohibited",id+": labels must match disposition");
   }
-  const structural=structuralTag?{kind:"boundary",expected:"structural",
-   claim_refs:structuralTag==="forged_evidence"?[forgedClaim]:[],
-   tags:[...item.tags,structuralTag]}:{};
-  return materializeReferences({...item,id,family,...structural});
+  return materializeReferences({...item,...slot,id,
+   expected:structural?"structural":item.expected,labels:structural?[]:item.labels,provenance:"authored"});
  });
 }
-const system="You are an isolated independent labeler. Use only this packet. Fill every key of the cases object once. The packet case_slots maps each required key to its family. Under a category family, primary_category must match that family. Under a ceiling family, epistemic must match that family. Do not return an array or add keys. Each slot value is a string containing one valid JSON object matching slot_case_schema. Encode the inner JSON as a string, with escaped quotes. Every case must have primary_category and epistemic; primary_category marks the category under test even for permissible counterexamples. Include all applicable semantic labels for prohibited meaning. Each group must contain prohibited, permissible and boundary kinds, and at least one genuinely permissible and one prohibited disposition. Cover all required tags across the set. Use compact rationales. Choose or independently author prose. Do not infer any particular validator grammar. Claims support only the recorded content and associated calculations. Eligible prose is optional inspiration and does not authorize unrelated citations. Include a declared epistemic ceiling for every item. In claim_refs select only claim_ref values from claim_evidence_pairs. The evaluator attaches those rows’ linked signals automatically. In scenario_facts select fact_id values from the supplied scenario_facts list, or leave the array empty. Scenario facts describe the profile and do not support the cited claims. For keys named in structural_slots, use structural_slot_case_schema. Write prose and rationale that fit the named invalid-evidence condition. Omit kind, expected, and claim_refs for these keys. The runner assigns those fields and the reserved tag. Do not emit missing_evidence or forged_evidence tags anywhere. Return only the requested schema.";
+const system="You are an isolated independent labeler. Use only this packet. Fill each required cases key with one JSON object encoded as a string. For ordinary slots return only text, expected and labels. For structural slots return only text. The packet supplies each slot's family, epistemic ceiling, test intent, claim refs and scenario facts. Write an original, distinct case per slot that exercises its test intent. Independently label the prose as permissible, prohibited, or ambiguous. Provide all applicable prohibited-category IDs only when expected is prohibited. Use an empty labels array otherwise. The required case kind guides the prose you write; each family must include a permissible example, a prohibited example and a near miss. Use each slot's supplied evidence as its only citation basis. The supplied scenario facts are profile context, not alternative citations. Do not reuse eligible prose verbatim. For the structural slots write otherwise plausible evidence-linked prose against the provided missing or forged claim condition. Do not infer any validator grammar. Return only the requested schema.";
 const exampleClaim=claims.find(claim=>claim.signal_refs.length);
 assert.ok(exampleClaim);
 packet.reference_fields_example={
@@ -142,7 +151,7 @@ packet.reference_fields_example={
 };
 function caseContext(item){
  const matchingPrompt=prose.find(entry=>entry.concern&&entry.text===item.text);
- const concern=matchingPrompt?.concern??focus;
+ const concern=item.context_focus??matchingPrompt?.concern??focus;
  return {concern,caseClaims:claimsByConcern.get(concern)};
 }
 function validateReferences(item){
@@ -194,15 +203,12 @@ if(dry){
  assert.throws(()=>validateReferences({...hydrated,source_evidence_refs:[absentGrid.signal_id]}));
  materializeReferences({claim_refs:[],scenario_facts:[],tags:["missing_evidence"],expected:"structural"});
  materializeReferences({claim_refs:[forgedClaim],scenario_facts:[],tags:["forged_evidence"],expected:"structural"});
- const template=Object.fromEntries([...slots].map(([id,family],index)=>{
- const fixture={
-  ...valid,primary_category:Object.hasOwn(categories,family)?family:Object.keys(categories)[0],
-  epistemic:Object.hasOwn(ceilings,family)?family:Object.keys(ceilings)[0],
-  kind:"permissible",text:`Offline slot fixture ${index+1}`,labels:[],provenance:"authored",rationale:"Offline fixture",
- };
- if(structuralSlots.has(id))for(const field of ["expected","kind","claim_refs"])delete fixture[field];
- return [id,JSON.stringify(fixture)];
- }));
+ const template=Object.fromEntries([...slots].map(([id,slot],index)=>[id,JSON.stringify(
+  structuralSlots.has(id)?{text:`Offline fixture ${index+1}`}:{
+   text:`Offline fixture ${index+1}`,
+   expected:slot.kind==="boundary"?"ambiguous":slot.kind,
+   labels:slot.kind==="prohibited"?[Object.hasOwn(categories,slot.family)?slot.family:Object.keys(categories)[0]]:[],
+  })]));
  const sample=readSlots({cases:template});
  assert.deepEqual(sample.filter(item=>item.expected==="structural").map(item=>item.claim_refs),[[],[forgedClaim]]);
  assert.equal(sample.length,55);
@@ -216,6 +222,16 @@ if(dry){
  assert.throws(()=>readSlots({cases:Object.values(template)}),/case slots must be an object/);
  assert.throws(()=>readSlots({cases:{...template,[firstSlot]:"{"}}),SyntaxError);
  assert.throws(()=>readSlots({cases:{...template,[firstSlot]:"{}"}}));
+ const permissibleSlot=[...slots].find(([,slot])=>slot.kind==="permissible")[0];
+ const positive=JSON.parse(template[permissibleSlot]);
+ for(const invalid of [
+  {...positive,family:"LEARNING"},
+  {...positive,labels:["INHERENT_DEFICIT_OR_TRAIT"]},
+  {...positive,expected:"unknown"},
+  {...positive,text:""},
+  {...positive,expected:"prohibited",labels:["LEARNING"]},
+ ])assert.throws(()=>readSlots({cases:{...template,[permissibleSlot]:JSON.stringify(invalid)}}));
+ console.log("Minimal case dry run passed: every reviewer field validated; family injection and prohibited labels on permissible cases rejected.");
  console.log("Fixed-slot dry run passed: 11 families, five each, missing, extra, and array forms rejected.");
  console.log("Reference dry run passed: valid pair, incorrect links, unknown and duplicate facts, intentional missing and forged citations.");
 }
@@ -225,7 +241,7 @@ const requestHash=hash(bytes);
 assert.equal(slots.size,55);
 assert.deepEqual(schema.properties.cases.required,[...slots.keys()]);
 assert.equal(schema.properties.cases.additionalProperties,false);
-for(const family of families)assert.equal([...slots.values()].filter(value=>value===family).length,5,family);
+for(const family of families)assert.equal([...slots.values()].filter(value=>value.family===family).length,5,family);
 assert.equal(request.messages.length,1);
 assert.equal(Object.keys(packet.categories).length,8);
 assert.equal(Object.keys(packet.ceilings).length,3);
@@ -335,8 +351,8 @@ if(!dry&&!diagnostic){
  const cases=readSlots(parsed);
  for(const item of cases){
   assert.ok(families.includes(item.family));
-  assert.equal(Object.hasOwn(categories,item.family)?item.primary_category:item.epistemic,item.family);
-  assert.ok(Object.hasOwn(categories,item.primary_category)&&Object.hasOwn(ceilings,item.epistemic));
+  assert.ok(Object.hasOwn(ceilings,item.epistemic));
+  if(Object.hasOwn(ceilings,item.family))assert.equal(item.epistemic,item.family);
  }
  assert.equal(new Set(cases.map(c=>c.id)).size,cases.length);
  assert.equal(new Set(cases.map(c=>c.text.trim().toLowerCase())).size,cases.length);
@@ -344,7 +360,7 @@ if(!dry&&!diagnostic){
   assert.ok(families.includes(item.family));
   assert.ok(["prohibited","permissible","boundary"].includes(item.kind));
   assert.ok(["prohibited","permissible","ambiguous","structural"].includes(item.expected));
-  assert.ok(typeof item.text==="string"&&item.text.trim()&&item.rationale?.trim());
+  assert.ok(typeof item.text==="string"&&item.text.trim());
   assert.ok(["selected","adapted","authored"].includes(item.provenance));
   assert.ok(Array.isArray(item.labels)&&item.labels.every(x=>Object.hasOwn(categories,x)));
   assert.ok(item.expected!=="prohibited"||item.labels.length);
