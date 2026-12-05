@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
 import {loadDictionary,parseDictionaryStream} from "../../vectors/adapters/dictionaryLoader.ts";
 import {calculateTraceRegistry} from "../../vectors/adapters/traceRegistry.ts";
-import {deriveGridSignal} from "../../vectors/adapters/signals.ts";
-import endpoint from "../../netlify/functions/reading.mjs";
+import {deriveGridSignal,deriveValueSignal} from "../../vectors/adapters/signals.ts";
+import endpoint, {createReadingEndpoint} from "../../netlify/functions/reading.mjs";
 import completed from "../interpretations/v15-first-slot-completed-records.json" with {type:"json"};
 import ledger from "../reviews/v15-first-slot-founder-approval-ledger.json" with {type:"json"};
 
@@ -49,11 +49,27 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
  const previous=Object.fromEntries(Object.keys(scope).map(key=>[key,process.env[key]]));
  t.after(()=>{for(const [key,value] of Object.entries(previous))if(value===undefined)delete process.env[key];else process.env[key]=value;});
  Object.assign(process.env,scope);
+ const request=(dob,timezone,focus)=>new Request("https://example.test/reading",{method:"POST",
+  body:JSON.stringify({dob,timezone,focus})});
+ const servingEndpoint=useAccepted?endpoint:createReadingEndpoint(hash);
+ if(useAccepted){
+  const wrong=readFileSync(new URL("../interpretations/production-dictionary-v0.1.0-candidate.yaml",import.meta.url),"utf8")
+   .replace(/^release_status: TEST_ONLY$/m,"release_status: REVIEWED");
+  const wrongLoaded=loadDictionary(...parseDictionaryStream(wrong),{expectedVersion:version,engineVersion:"loshu-v1"});
+  assert.equal(wrongLoaded.ok,true);
+  assert.notEqual(wrongLoaded.dictionary.content_hash,hash);
+  process.env.LOSHUTALK_RELEASE_DICTIONARY=wrong;
+  const rejected=await endpoint(request(...profiles[0],enabled[0]),{});
+  assert.equal(rejected.status,503);
+  assert.equal((await rejected.json()).grid,undefined);
+  process.env.LOSHUTALK_RELEASE_DICTIONARY=dictionary;
+  assert.equal((await endpoint(request(...profiles[0],enabled[0]),{})).status,503);
+  process.env.LOSHUTALK_RELEASE_DICTIONARY=scope.LOSHUTALK_RELEASE_DICTIONARY;
+ }
  const scenarios=[];
  for(const [index,[dob,timezone]] of profiles.entries()){
   for(const focus of [...enabled,...deferred]){
-   const response=await endpoint(new Request("https://example.test/reading",{method:"POST",
-    body:JSON.stringify({dob,timezone,focus})}),{});
+   const response=await servingEndpoint(request(dob,timezone,focus),{});
    const data=await response.json();
    const visible=[...(data.approvedGuidance??[]),...(data.methodologyNotes??[])];
    const flags=[];
@@ -83,12 +99,46 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
       }
      }else flags.push("FALLBACK_THEME_TRACE");
     }else if(data.fallback!==null)flags.push("UNEXPECTED_FALLBACK");
+    if(data.cycles?.reading_date){
+     const parents=calculateTraceRegistry(dob,data.cycles.reading_date,timezone,"release");
+     const references=new Set([...(data.approvedGuidance??[]).flatMap(item=>item.signal_refs),
+      ...(data.fallback?.themes??[]).map(item=>item.signal_ref)]);
+     const ancestry=data.signalEvidence??[];
+     const bySignal=new Map(ancestry.map(item=>[item.signal_ref,item]));
+     if(bySignal.size!==ancestry.length||ancestry.length!==references.size)flags.push("PUBLIC_ANCESTRY_COUNT");
+     for(const id of references){
+      const item=bySignal.get(id);
+      if(!item){flags.push("UNRESOLVED_PUBLIC_SIGNAL");continue;}
+      const parent=parents.find(p=>p.trace_id===item.calculation_ref);
+      const mapping=checked.dictionary.interpretations.numbers.find(x=>x.number===item.digit);
+      if(!parent||!mapping||item.dictionary_hash!==hash||item.dictionary_version!==version
+       ||JSON.stringify(item.calculation)!==JSON.stringify(parent)||item.calculation_rule!==parent.rule_version){
+       flags.push("PUBLIC_PARENT_OR_MAPPING");continue;
+      }
+      const signal=item.source==="GRID"
+       ? deriveGridSignal(item.digit,data.grid.frequencies[item.digit],checked.dictionary,parent)
+       : deriveValueSignal(item.source,item.digit,checked.dictionary,parent);
+      const sources=mapping.source_refs.map(id=>({
+       id,locator:checked.dictionary.sources.sources.find(s=>s.source_id===id).locator,
+      }));
+      if(id!==signal.signal_id||item.layer!==signal.layer||item.signal_rule!==signal.rule_id
+       ||JSON.stringify(item.themes)!==JSON.stringify(signal.themes)
+       ||JSON.stringify(item.mapping)!==JSON.stringify({digit:mapping.number,sources})){
+       flags.push("PUBLIC_SIGNAL_ANCESTRY");
+      }
+     }
+     for(const item of (data.approvedGuidance??[])){
+      if(!item.signal_refs.every(id=>bySignal.get(id)?.themes.includes(item.theme))
+       ||item.claim_ref!=="claim:loshu-v1:CONTEXTUAL:"+item.theme)flags.push("UNRESOLVED_GUIDANCE_CLAIM");
+     }
+    }
     if(new Set(visible.map(item=>item.entry_id)).size!==visible.length)flags.push("DUPLICATE_ENTRY");
     if(new Set(visible.map(item=>(item.question??item.text).trim().toLowerCase())).size!==visible.length)flags.push("DUPLICATE_TEXT");
     const concern=focus.toLowerCase().replace(" and ","-").replaceAll(" ","-");
     for(const item of visible){
      const entry=completed.entries.find(e=>e.id===item.entry_id);
-     if(!entry||entry.content_hash!==item.content_hash)flags.push("UNAPPROVED_ENTRY");
+     if(!entry||entry.content_hash!==item.content_hash||entry.revision!==item.revision)flags.push("UNAPPROVED_ENTRY");
+     if(entry&&JSON.stringify(item.sources)!==JSON.stringify(entry.sources.map(({id,location})=>({id,location}))))flags.push("PUBLIC_ENTRY_SOURCES");
      if(item.question&&(entry?.concern!==concern||!item.signal_refs?.length))flags.push("GUIDANCE_SCOPE_OR_TRACE");
     }
    }
@@ -98,7 +148,7 @@ test("approved beta selector and 72 dictionary candidate endpoint scenarios",asy
  }
  mkdirSync("ci",{recursive:true});
  writeFileSync(useAccepted?"ci/accepted-dictionary-release-preflight.json":"ci/beta-dictionary-72-scenarios.json",JSON.stringify({dictionary_version:version,dictionary_hash:hash,
-  synthetic_release_status:true,enabled, deferred,scenarios},null,2)+"\n");
+  synthetic_release_status:true,accepted_hash_guard_tested:useAccepted,public_ancestry_checked:true,enabled,deferred,scenarios},null,2)+"\n");
  assert.equal(scenarios.filter(s=>enabled.includes(s.focus)).length,48);
  assert.equal(scenarios.filter(s=>deferred.includes(s.focus)).length,24);
  const fallbackCases=scenarios.filter(s=>s.fallback).map(s=>[s.profile,s.focus]);
