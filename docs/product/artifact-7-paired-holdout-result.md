@@ -21,3 +21,11 @@ Keep Navya as the named independent verifier pending a supported separate grant.
 [Run 47567057441](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47567057441) passed offline preflight and saved the request SHA-256 `8ccf42bcf55e7b61644f5749732e2d6f4ef0b5dc4b674cbc2a43db91a75713a4` before transmission. Anthropic returned `invalid_request_error` with “Schema is too complex.” The [run artifact](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47567057441/artifacts/15951849294) contains the request provenance and provider error. The provider reported no token usage. No corpus was generated, frozen or scored. No retry was performed.
 
 Do not reuse the 55-object expansion for the next request. Preserve the fixed-slot assignment and pre-call provenance while designing a simpler provider schema or a bounded, separately authorized collection strategy. The classifier and deployment dispositions remain open.
+
+## Compact fixed-slot follow-up
+
+[Run 47567976042](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47567976042) passed offline preflight. Anthropic accepted the compact schema and returned the exact slot keys. Pre-call request SHA-256 was `7876e0b5b31b52f30b1874fd3c14fafd201c538bdc96d15bca311f2529534ccf`. The local validator rejected slot `INHERENT_DEFICIT_OR_TRAIT_2` before freeze because a deliberate invalid-evidence tag was paired with `expected=prohibited` instead of `structural`. No corpus score or audit closure resulted. [Raw response and provenance](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47567976042/artifacts/15952203911).
+
+The next collection design should assign structural negative-test slots and their required expected disposition in the packet instead of asking the labeler to coordinate both. Preserve the raw response and exact request hash. No repeat call was made.
+
+The [founder amendment](dictionary-state-transition-authorization.md) defers rehearsal for the private invited beta. The documented recovery mechanism still needs confirmation for the exact transition target. The audit and separate post-transition verification gates remain open.
