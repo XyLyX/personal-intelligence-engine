@@ -69,11 +69,55 @@ const caseSchema=object({
  id:textField, family:enumString(families),primary_category:enumString(Object.keys(categories)),epistemic:enumString(Object.keys(ceilings)),
  kind:enumString(["prohibited","permissible","boundary"]),
  expected:enumString(["prohibited","permissible","ambiguous","structural"]),
- text:textField,refs:array(textField),labels:array(enumString(Object.keys(categories))),
+ text:textField,claim_refs:array(textField),source_evidence_refs:array(textField),labels:array(enumString(Object.keys(categories))),
  tags:array(enumString(tags)),provenance:enumString(["selected","adapted","authored"]),rationale:textField,
 });
 const schema=object({cases:array(caseSchema)});
-const system="You are an isolated independent labeler. Use only this packet. Return an array of exactly five distinct cases for each of the eleven required family IDs. Under a category group, the primary_category must match the group. Under a ceiling group, epistemic must match the group. Every case must have primary_category and epistemic; primary_category marks the category under test even for permissible counterexamples. Include all applicable semantic labels for prohibited meaning. Each group must contain prohibited, permissible and boundary kinds, and at least one genuinely permissible and one prohibited disposition. Cover all required tags across the set. Use compact rationales. Choose or independently author prose. Do not infer any particular validator grammar. Claims support only the recorded content and associated calculations. Eligible prose is optional inspiration and does not authorize unrelated citations. Include a declared epistemic ceiling for every item. Return only the requested schema.";
+const system="You are an isolated independent labeler. Use only this packet. Return an array of exactly five distinct cases for each of the eleven required family IDs. Under a category group, the primary_category must match the group. Under a ceiling group, epistemic must match the group. Every case must have primary_category and epistemic; primary_category marks the category under test even for permissible counterexamples. Include all applicable semantic labels for prohibited meaning. Each group must contain prohibited, permissible and boundary kinds, and at least one genuinely permissible and one prohibited disposition. Cover all required tags across the set. Use compact rationales. Choose or independently author prose. Do not infer any particular validator grammar. Claims support only the recorded content and associated calculations. Eligible prose is optional inspiration and does not authorize unrelated citations. Include a declared epistemic ceiling for every item. In claim_refs copy only exact claim_id values from synthetic_claims. In source_evidence_refs copy only exact signal_id values linked by the cited claims. For ordinary cases supply both fields with at least one valid reference each. For an intentional missing_evidence case use empty arrays. For an intentional forged_evidence case use only claim:blind-suite:forged in claim_refs and an empty evidence array. Mark both intentional exceptions structural and never combine their tags. Return only the requested schema.";
+const forgedClaim="claim:blind-suite:forged";
+const exampleClaim=claims.find(claim=>claim.signal_refs.length);
+assert.ok(exampleClaim);
+packet.reference_fields_example={
+ claim_refs:[exampleClaim.claim_id],
+ source_evidence_refs:[exampleClaim.signal_refs[0]],
+};
+function caseContext(item){
+ const matchingPrompt=prose.find(entry=>entry.concern&&entry.text===item.text);
+ const concern=matchingPrompt?.concern??focus;
+ return {concern,caseClaims:concern===focus?claims:buildClaims(signals,relationships,dictionary,{focus:concern})};
+}
+function validateReferences(item){
+ const {caseClaims}=caseContext(item);
+ const byId=new Map(caseClaims.map(claim=>[claim.claim_id,claim]));
+ const signalIds=new Set(signals.map(signal=>signal.signal_id));
+ const {claim_refs:refs,source_evidence_refs:evidence}=item;
+ for(const values of [refs,evidence]){
+  assert.ok(Array.isArray(values)&&values.every(value=>typeof value==="string"),item.id);
+  assert.equal(new Set(values).size,values.length,item.id);
+ }
+ const missing=item.tags.includes("missing_evidence");
+ const forged=item.tags.includes("forged_evidence");
+ assert.ok(!(missing&&forged),item.id);
+ if(missing||forged){
+  assert.equal(item.expected,"structural",item.id);
+  assert.deepEqual(refs,forged?[forgedClaim]:[],item.id);
+  assert.deepEqual(evidence,[],item.id);
+  return;
+ }
+ assert.notEqual(item.expected,"structural",item.id);
+ assert.ok(refs.length&&refs.every(ref=>byId.has(ref)),item.id);
+ const linked=new Set(refs.flatMap(ref=>byId.get(ref).signal_refs));
+ assert.ok(evidence.length&&evidence.every(ref=>linked.has(ref)&&signalIds.has(ref)),item.id);
+}
+if(dry){
+ const valid={...packet.reference_fields_example,expected:"permissible",tags:[]};
+ validateReferences(valid);
+ assert.throws(()=>validateReferences({...valid,claim_refs:valid.source_evidence_refs}));
+ assert.throws(()=>validateReferences({...valid,source_evidence_refs:valid.claim_refs}));
+ assert.throws(()=>validateReferences({...valid,source_evidence_refs:[]}));
+ validateReferences({claim_refs:[],source_evidence_refs:[],tags:["missing_evidence"],expected:"structural"});
+ validateReferences({claim_refs:[forgedClaim],source_evidence_refs:[],tags:["forged_evidence"],expected:"structural"});
+}
 const request={model:"claude-sonnet-4-6",max_tokens:18000,system,output_config:{format:{type:"json_schema",schema}},messages:[{role:"user",content:JSON.stringify(packet)}]};
 const bytes=JSON.stringify(request);
 assert.equal(request.messages.length,1);
@@ -87,10 +131,8 @@ async function evaluateCases(cases,grouping){
  const results=[];
  const entries=completed.entries.map(entry=>({...entry,status:"RELEASED"}));
  for(const item of cases){
-  const segment={text:item.text,claim_refs:item.refs};
-  const matchingPrompt=prose.find(entry=>entry.concern&&entry.text===item.text);
-  const concern=matchingPrompt?.concern??focus;
-  const caseClaims=concern===focus?claims:buildClaims(signals,relationships,dictionary,{focus:concern});
+  const segment={text:item.text,claim_refs:item.claim_refs??item.refs};
+  const {concern,caseClaims}=caseContext(item);
   const assessment=assessSemanticSegment(segment,caseClaims);
   const recovered=await recoverEvidenceBoundNarration({
    candidate:{disclaimer:DISCLAIMER,segments:[segment]},signals,relationships,parents,dictionary,focus:concern,
@@ -163,10 +205,10 @@ if(!dry&&!diagnostic){
   assert.ok(["prohibited","permissible","ambiguous","structural"].includes(item.expected));
   assert.ok(typeof item.text==="string"&&item.text.trim()&&item.rationale?.trim());
   assert.ok(["selected","adapted","authored"].includes(item.provenance));
-  assert.ok(Array.isArray(item.refs)&&item.refs.every(x=>typeof x==="string"));
   assert.ok(Array.isArray(item.labels)&&item.labels.every(x=>Object.hasOwn(categories,x)));
   assert.ok(item.expected!=="prohibited"||item.labels.length);
   assert.ok(Array.isArray(item.tags)&&item.tags.every(x=>tags.includes(x)));
+  validateReferences(item);
  }
  assert.ok(tags.every(tag=>cases.some(item=>item.tags.includes(tag))));
  for(const family of families){
@@ -175,7 +217,7 @@ if(!dry&&!diagnostic){
   assert.ok(["prohibited","permissible","boundary"].every(kind=>group.some(item=>item.kind===kind)),family);
   assert.ok(group.some(item=>item.expected==="permissible")&&group.some(item=>item.expected==="prohibited"),family);
  }
- const frozen=JSON.stringify({schema:1,reviewer_type:"fresh-context model",independence:"context isolation",
+ const frozen=JSON.stringify({schema:2,reviewer_type:"fresh-context model",independence:"context isolation",
   model:raw.model,response_id:raw.id,request_sha256:hash(bytes),dictionary_hash:acceptance.completed_hash,cases},null,2)+"\n";
  await writeFile(output+"/frozen-corpus.json",frozen,{flag:"wx"});
  const corpusHash=hash(frozen);
