@@ -27,6 +27,9 @@ jobs:
           path: ci/first-slot-composition-evidence.json
           if-no-files-found: warn
           retention-days: 30
+      - run: python3 knowledge/reviews/claude-assurance.py --evidence-only
+        env:
+          ASSURANCE_SCOPE: production-dictionary
       - run: node knowledge/reviews/verify-first-slot-attestations.mjs
       - uses: actions/upload-artifact@v4
         with:
