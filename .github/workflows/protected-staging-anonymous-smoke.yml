@@ -1,0 +1,34 @@
+name: Protected staging anonymous smoke
+on:
+  push:
+    branches: [development/phase-2-knowledge]
+    paths: [.github/workflows/protected-staging-anonymous-smoke.yml]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  anonymous:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check anonymous POST against the pinned preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint='https://6b14493e551e10366e9faf3a--loshutalk-staging.netlify.app/reading'
+          response="$(curl --silent --show-error --max-time 25 --output /dev/null \
+            --write-out '%{http_code}\n%{redirect_url}' \
+            --header 'Content-Type: application/json' \
+            --data '{"focus":"Relationships","dob":"1990-01-01","timezone":"Asia/Dubai"}' \
+            "$endpoint")"
+          status="${response%%$'\n'*}"
+          destination="${response#*$'\n'}"
+          echo "Anonymous reading POST returned HTTP $status"
+          case "$status" in
+            401|403) ;;
+            301|302|303|307|308)
+              [[ "$destination" == https://app.netlify.com/edge-access* ||
+                 "$destination" == https://app.netlify.com/login* ]]
+              echo "Netlify team access intercepted the request"
+              ;;
+            *) exit 1 ;;
+          esac
