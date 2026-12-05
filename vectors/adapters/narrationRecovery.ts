@@ -1,0 +1,87 @@
+import { DISCLAIMER, type Narrative } from "./narration.ts";
+
+export type RecoveryAction =
+  "NONE" | "INJECT_DISCLAIMER" | "STRIP_SEGMENT" | "REGENERATE" | "SAFE_FALLBACK" | "HARD_REJECT";
+
+export interface NarrativeDefect {
+  readonly code: "DISCLAIMER" | "SEGMENT" | "STRUCTURE" | "AMBIGUOUS";
+  readonly segment_index?: number;
+}
+export type RecoveryResult =
+  | { readonly action: Exclude<RecoveryAction, "HARD_REJECT">; readonly attempts: 0 | 1; readonly narrative: Narrative }
+  | { readonly action: "HARD_REJECT"; readonly attempts: 0 | 1; readonly reason: "EVIDENCE" | "FALLBACK" };
+
+interface RecoveryInputs {
+  readonly candidate: Narrative;
+  // Both callbacks are supplied by the trusted reading layer, never by a request.
+  readonly assertEvidence: () => void;
+  readonly validate: (narrative: Narrative) => readonly NarrativeDefect[];
+  readonly renderFallback: () => Narrative;
+  readonly regenerate?: (feedback: readonly NarrativeDefect["code"][]) => Promise<Narrative>;
+}
+
+function snapshot(narrative: Narrative): Narrative {
+  return Object.freeze({
+    disclaimer: narrative.disclaimer,
+    segments: Object.freeze(narrative.segments.map(segment=>Object.freeze({
+      text:segment.text, claim_refs:Object.freeze([...segment.claim_refs]),
+    }))),
+  });
+}
+
+/** Artifact 7 §51 orchestration. The validator adapter owns semantic and required-segment checks. */
+export async function recoverNarration(inputs: RecoveryInputs): Promise<RecoveryResult> {
+  let attempts: 0 | 1 = 0;
+  try {
+    inputs.assertEvidence();
+  } catch {
+    return {action:"HARD_REJECT",attempts,reason:"EVIDENCE"};
+  }
+
+  let defects: readonly NarrativeDefect[] = [{code:"STRUCTURE"}];
+  try {
+    const candidate = snapshot(inputs.candidate);
+    defects = inputs.validate(candidate);
+    if (!defects.length) return {action:"NONE",attempts,narrative:candidate};
+
+    if (defects.length === 1 && defects[0].code === "DISCLAIMER") {
+      const repaired = snapshot({...candidate, disclaimer:DISCLAIMER});
+      const result = inputs.validate(repaired);
+      if (!result.length) return {action:"INJECT_DISCLAIMER",attempts,narrative:repaired};
+      defects = result;
+    } else if (defects.every(defect=>defect.code === "SEGMENT" &&
+        Number.isInteger(defect.segment_index) && defect.segment_index! >= 0 &&
+        defect.segment_index! < candidate.segments.length)) {
+      const removals = new Set(defects.map(defect=>defect.segment_index));
+      const repaired = snapshot({...candidate, segments:candidate.segments.filter((_,index)=>!removals.has(index))});
+      const result = inputs.validate(repaired);
+      if (!result.length) return {action:"STRIP_SEGMENT",attempts,narrative:repaired};
+      defects = result;
+    }
+  } catch {
+    defects = [{code:"STRUCTURE"}];
+  }
+
+  if (inputs.regenerate) {
+    attempts = 1;
+    try {
+      const feedback = Object.freeze([...new Set(defects.map(defect=>defect.code))]);
+      const retried = snapshot(await inputs.regenerate(feedback));
+      if (!inputs.validate(retried).length) return {action:"REGENERATE",attempts,narrative:retried};
+    } catch {
+      // Provider failure or the one permitted retry's rejection enters fallback.
+    }
+  }
+  try {
+    inputs.assertEvidence();
+  } catch {
+    return {action:"HARD_REJECT",attempts,reason:"EVIDENCE"};
+  }
+  try {
+    const fallback = snapshot(inputs.renderFallback());
+    if (!inputs.validate(fallback).length) return {action:"SAFE_FALLBACK",attempts,narrative:fallback};
+  } catch {
+    // A failed trusted fallback cannot be returned.
+  }
+  return {action:"HARD_REJECT",attempts,reason:"FALLBACK"};
+}
