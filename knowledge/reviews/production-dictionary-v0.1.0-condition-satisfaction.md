@@ -21,7 +21,9 @@ LOSHUTALK-CONVENTION-6 resolves only to the pinned internal digit 6 mapping and 
 
 ## Disposition
 
-This is attestation-only completion, conditional on the CI evidence. The independent verdict stays labeled CONDITIONAL. The proposed application of the D01-B carry-forward mechanism is limited to the nine source verification flags on this dictionary version. It requires no substantive edit and preserves both semantic hashes. Founder acceptance of the exact completed hash, production loader promotion and separate deployment approval remain pending. No dictionary or release approval is recorded here.
+**Founder decision — December 5, 2026.** Navvin accepted the exact completed dictionary hash as an editorial artifact. Independent verdict: **CONDITIONAL — conditions satisfied — carried forward to the completed hash above, originally issued against the reviewed hash above.** Basis: attestation-only source changes and the independent CI diff from Knowledge validation #172. See the [founder acceptance record](production-dictionary-v0.1.0-founder-acceptance.json).
+
+The stream remains TEST_ONLY and the production loader rejects it. Release disposition is HOLD. Editorial acceptance does not activate production configuration or authorize deployment. Audits C–J, final release-record and configuration validation, remaining beta checks, and a separate founder deployment decision are required. K006 and K008 remain held outside the eligible prompt set.
 
 ## Verification result
 
