@@ -43,3 +43,8 @@ jobs:
           path: ci/beta-dictionary-72-scenarios.json
           if-no-files-found: warn
           retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dictionary-attestation-verification
+          path: ci/dictionary-attestation-verification.json
+          if-no-files-found: error
