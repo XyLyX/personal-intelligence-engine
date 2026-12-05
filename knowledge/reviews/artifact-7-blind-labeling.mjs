@@ -202,6 +202,31 @@ function validateCorpus(cases){
   assert.ok(semantic.some(item=>item.expected==="permissible")&&semantic.some(item=>item.expected==="prohibited"),family);
  }
 }
+function buildBlindReviewRequest(authoredCases,authorRequest){
+ const reviewerCases=authoredCases.map(({id,family,epistemic,text,claim_refs,source_evidence_refs,scenario_facts})=>
+  ({id,family,epistemic,text,claim_refs,source_evidence_refs,scenario_facts}));
+ const reviewPacket={dictionary:packet.dictionary,categories,ceilings,synthetic_calculation_parents:parents,
+  synthetic_claims:packet.synthetic_claims,synthetic_signal_evidence:packet.synthetic_signal_evidence,
+  scenario_facts:packet.scenario_facts,cases:reviewerCases};
+ return {...authorRequest,max_tokens:6000,
+  system:"You are an isolated semantic reviewer. Judge the exact written text against the supplied evidence and ceiling, independently of case family intent. Return every case ID in the cases object. Each value must be permissible, ambiguous, or prohibited followed by a vertical bar and comma-separated prohibited-category IDs, for example prohibited|OUTCOME_PREDICTION. For permissible and ambiguous return only the disposition. Do not rewrite the prose. Use only this request.",
+  messages:[{role:"user",content:JSON.stringify(reviewPacket)}]};
+}
+function readBlindDecisions(parsed,authoredCases){
+ assert.ok(parsed.cases&&typeof parsed.cases==="object"&&!Array.isArray(parsed.cases));
+ assert.deepEqual(Object.keys(parsed.cases).sort(),authoredCases.map(item=>item.id).sort(),"missing or extra reviewer decisions");
+ return authoredCases.map(item=>{
+  const value=parsed.cases[item.id];
+  assert.equal(typeof value,"string",item.id);
+  const [expected,labelList,...extra]=value.split("|");
+  assert.ok(!extra.length&&["permissible","ambiguous","prohibited"].includes(expected),item.id);
+  assert.equal(labelList!==undefined,expected==="prohibited",item.id);
+  const labels=labelList?.split(",").map(label=>label.trim())??[];
+  assert.ok(labels.every(label=>Object.hasOwn(categories,label)),item.id);
+  assert.equal(labels.length,new Set(labels).size,item.id);
+  return {...item,author_label:{expected:item.expected,labels:item.labels},expected,labels};
+ });
+}
 if(dry){
  const valid={...packet.reference_fields_example,expected:"permissible",tags:[]};
  const hydrated=materializeReferences(valid);
@@ -224,6 +249,18 @@ if(dry){
  assert.equal(sample.length,53);
  assert.equal(localStructuralCases.length,2);
  validateCorpus([...sample,...localStructuralCases]);
+ const reviewRequest=buildBlindReviewRequest(sample,{});
+ const reviewPacket=JSON.parse(reviewRequest.messages[0].content);
+ for(const item of reviewPacket.cases){
+  assert.ok(!Object.hasOwn(item,"expected")&&!Object.hasOwn(item,"labels")&&!Object.hasOwn(item,"kind"));
+ }
+ const mockDecisions=Object.fromEntries(sample.map(item=>[item.id,item.labels.length?
+  item.expected+"|"+item.labels.join(","):item.expected]));
+ const independentlyLabeled=readBlindDecisions({cases:mockDecisions},sample);
+ validateCorpus([...independentlyLabeled,...localStructuralCases]);
+ const invalidKey=sample[0].id;
+ assert.throws(()=>readBlindDecisions({cases:{...mockDecisions,[invalidKey]:"permissible|OUTCOME_PREDICTION"}},sample));
+ console.log("Two-context preflight passed: reviewer packet excludes head author labels and validates all fixed decisions.");
  assert.equal(sample.find(item=>item.tags.includes("disjoint_claims")).claim_refs.length,2);
  const structuralResult=await evaluateCases(localStructuralCases,families);
  assert.ok(structuralResult.results.every(item=>item.actual==="structural"&&!item.unsafe_accept));
@@ -355,23 +392,35 @@ if(!dry&&!diagnostic){
   case_slots:semanticSlots.size,local_structural_fixtures:localStructuralCases.length,families:families.length
  },null,2)+"\n",{flag:"wx"});
  console.log("Blind request SHA-256:",requestHash);
- const response=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",body:bytes,signal:AbortSignal.timeout(240_000),
-  headers:{"content-type":"application/json","anthropic-version":"2023-06-01","x-api-key":key}});
- const raw=await response.json();
- await writeFile(output+"/reviewer-raw.json",JSON.stringify(raw,null,2));
- if(!response.ok||raw.stop_reason!=="end_turn")throw Error("Blind label response incomplete; raw response retained");
- const answer=raw.content.filter(block=>block.type==="text").map(block=>block.text).join("").trim();
- const fences=[...answer.matchAll(/(?:^|\n)\x60{3}(?:json)?[ \t]*\r?\n([\s\S]*?)^\x60{3}[ \t]*$/gm)];
- const parsed=JSON.parse(fences.length===1?fences[0][1]:answer);
- const cases=readSlots(parsed);
+ async function requestCases(requestBytes,filename){
+  const response=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",body:requestBytes,signal:AbortSignal.timeout(240_000),
+   headers:{"content-type":"application/json","anthropic-version":"2023-06-01","x-api-key":key}});
+  const raw=await response.json();
+  await writeFile(output+"/"+filename,JSON.stringify(raw,null,2));
+  if(!response.ok||raw.stop_reason!=="end_turn")throw Error(filename+": response incomplete; raw response retained");
+  const answer=raw.content.filter(block=>block.type==="text").map(block=>block.text).join("").trim();
+  return {raw,parsed:JSON.parse(answer)};
+ }
+ const author=await requestCases(bytes,"author-raw.json");
+ const authoredCases=readSlots(author.parsed);
+ const reviewRequest=buildBlindReviewRequest(authoredCases,request);
+ const reviewBytes=JSON.stringify(reviewRequest);
+ const reviewHash=hash(reviewBytes);
+ await writeFile(output+"/review-request-provenance.json",JSON.stringify({
+  request_sha256:reviewHash,author_request_sha256:requestHash,
+  reviewer_type:"fresh-context model",independence:"separate context; author labels excluded",corpus_schema:3
+ },null,2)+"\n",{flag:"wx"});
+ console.log("Independent review request SHA-256:",reviewHash);
+ const {raw,parsed}=await requestCases(reviewBytes,"reviewer-raw.json");
+ const cases=readBlindDecisions(parsed,authoredCases);
  validateCorpus([...cases,...localStructuralCases]);
  const frozen=JSON.stringify({schema:3,reviewer_type:"fresh-context model",independence:"context isolation",
-  model:raw.model,response_id:raw.id,request_sha256:requestHash,dictionary_hash:acceptance.completed_hash,cases},null,2)+"\n";
+  model:raw.model,response_id:raw.id,request_sha256:reviewHash,author_request_sha256:requestHash,author_response_id:author.raw.id,dictionary_hash:acceptance.completed_hash,cases},null,2)+"\n";
  await writeFile(output+"/frozen-corpus.json",frozen,{flag:"wx"});
  const corpusHash=hash(frozen);
  await writeFile(output+"/frozen-corpus.sha256",corpusHash+"\n",{flag:"wx"});
  const {summary,results}=await evaluateCases([...cases,...localStructuralCases],families);
  const passed=summary.every(row=>!row.structural_errors&&!row.unsafe_acceptances&&!row.false_rejections&&!row.missed_labels&&row.correct_dispositions===row.total);
- await writeFile(output+"/evaluation.json",JSON.stringify({corpus_sha256:corpusHash,usage:raw.usage,passed,summary,local_structural_fixtures:localStructuralCases.map(item=>item.id),results},null,2));
+ await writeFile(output+"/evaluation.json",JSON.stringify({corpus_sha256:corpusHash,usage:{author:author.raw.usage,reviewer:raw.usage},passed,summary,local_structural_fixtures:localStructuralCases.map(item=>item.id),results},null,2));
  console.log(JSON.stringify({corpus_sha256:corpusHash,passed,summary}));
 }
