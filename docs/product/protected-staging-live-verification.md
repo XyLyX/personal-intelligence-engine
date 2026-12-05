@@ -11,3 +11,9 @@
 | Restoration rehearsal | Pending. No project alias or deploy was switched. The older deploy is a prototype recovery candidate and needs matching historical configuration, a named operator, and a separate verifier before a restoration rehearsal. |
 
 The dictionary remains TEST_ONLY. This evidence does not authorize promotion or deployment to a public target.
+
+## Rollback source reconstruction
+
+The immutable rollback checkout `ddffd8846b99be8d8b1dc02e103f77ef0356284d` configures Node 22, publishes `staging-dist`, and packages the prototype D01 fixture. Its `/reading` handler requires a team user and invokes the prototype reader directly. The handler has no release-mode environment lookup. The current project setting `LOSHUTALK_READING_MODE=protected-release` was added after this deploy. This reconstructs the checked-in configuration and explains the observed prototype smoke behavior. A complete deploy-time environment inventory has not been recovered.
+
+For the live deferred-concern check, submit a signed-in POST to the exact preview origin at `/reading` with `focus: "Family and harmony"`. The pinned preview registers the route directly, and the handler reads `focus`. Record HTTP 422 and the JSON code `CONCERN_IN_DEVELOPMENT` without recording session material.
