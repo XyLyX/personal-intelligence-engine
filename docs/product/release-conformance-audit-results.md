@@ -24,3 +24,13 @@ The accepted dictionary is still TEST_ONLY and fails closed in production mode. 
 K006 revision 9 and K008 revision 9 remain outside the public scope. The accepted dictionary preserves their ordered internal theme bases, while the prompt records still contain unresolved quarantined comparisons. For K006, attribute the family-responsibility question solely to the internal convention and retain quarantined comparisons as research history. For K008, explicitly exclude the Independence comparison from the release-facing rationale and retain the Resource/Structure convention. These are pending editorial dispositions; reassessment and exact-revision approval are still required.
 
 **Release disposition: HOLD.** No paid review or deployment was initiated.
+
+## Serving-layer fixes and verification
+
+Checkout `93333ffb9f162fc23282fc979e186a8af5e1a16f`. [Knowledge validation #184](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47457088424) · [Canonical baseline #332](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47457088432) · [Accepted-dictionary endpoint evidence](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47457088424/artifacts/15905840124)
+
+The default Netlify reader is pinned to the completed semantic hash in the committed founder acceptance record. CI supplied an internally valid REVIEWED dictionary of the same version with a different hash and verified HTTP 503 with no reading. It also confirmed the accepted TEST_ONLY stream is rejected by the release route, then exercised the exact accepted semantic content using the REVIEWED manifest flag in the test harness only.
+
+All 72 private scenarios passed. For each displayed contextual prompt and fallback theme, the scenario test reconstructed the calculation parent and signal, checked the dictionary version and hash, matched the mapping and its source locator, and verified prompt entry identity and sources. The public response includes evidence only for displayed prompts and themes. Approved methodology notes carry their source references and do not assert profile-specific themes.
+
+This closes the two specific serving defects above. The wider audits C–G and I–J and target browser/deployment checks remain open. The repository dictionary is TEST_ONLY, and release remains on hold.
