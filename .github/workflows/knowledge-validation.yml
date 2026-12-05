@@ -57,3 +57,4 @@ jobs:
           name: accepted-dictionary-release-preflight
           path: ci/accepted-dictionary-release-preflight.json
           if-no-files-found: error
+      - run: node --experimental-strip-types knowledge/reviews/artifact-7-blind-labeling.mjs --preflight
