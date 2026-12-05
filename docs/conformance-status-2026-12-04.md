@@ -19,3 +19,5 @@ Artifact 7 approval recovered from Pasted markdown(20260918-115155).md: semantic
 19 reconstructed fixtures remain proposed/test-only pending substantive provenance review. Fixture audit now included in baseline, run 47210598384 job 144626629531 confirms COMPLETE 83, SPEC_ONLY 0, MISSING 0; typecheck passed.
 Production dictionary requires traceable published sources and editorial approval. No production promotion implied.
 Prototype may use TEST_ONLY data privately; no deployment or paid launch until gates met.
+
+2026-12-05 policy update: [D01-C](../knowledge/reviews/phase-2-governance.md#amendment-d01-c--2026-12-05) replaces the published-source requirement above only for the nine original LoShuTalk digit conventions. Their pinned internal evidence must be independently reviewed, and founder dictionary acceptance is required. The remaining audits and the release hold are still open.

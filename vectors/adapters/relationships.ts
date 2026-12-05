@@ -3,6 +3,7 @@ import type { SignalEvidence, SignalLayer } from "./signals.ts";
 export const THEMES = ["IDENTITY", "RELATIONSHIP", "EXPRESSION", "STRUCTURE", "ADAPTABILITY",
   "RESPONSIBILITY", "REFLECTION", "RESOURCE", "ACTION", "LEARNING", "HARMONY", "VISION"] as const;
 export type Theme = typeof THEMES[number];
+const REPRESENTATION_STATES = ["UNDERREPRESENTED", "AVAILABLE", "EMPHASIZED", "HIGHLY_EMPHASIZED"];
 const LAYERS: readonly SignalLayer[] = ["FOUNDATION", "LONG_CYCLE", "MEDIUM_CYCLE", "IMMEDIATE_CYCLE"];
 export type RelationshipSignal = Pick<SignalEvidence, "themes" | "layer" | "state" | "trace_ref" | "rule_id" | "dictionary_version" | "content_hash">;
 export interface RelationshipEvidence {
@@ -37,7 +38,8 @@ export function detectRelationships(signals: readonly RelationshipSignal[]): {
   for (const signal of signals) {
     if (!signal.trace_ref || !signal.rule_id || !signal.dictionary_version || !signal.content_hash ||
       signal.dictionary_version !== dictionary_version || signal.content_hash !== content_hash ||
-      !LAYERS.includes(signal.layer) || !Array.isArray(signal.themes) ||
+      !LAYERS.includes(signal.layer) ||
+      (signal.state !== undefined && !REPRESENTATION_STATES.includes(signal.state)) || !Array.isArray(signal.themes) ||
       signal.themes.some(theme => !THEMES.includes(theme as Theme))) {
       throw new RangeError("Invalid or incompatible relationship signal");
     }

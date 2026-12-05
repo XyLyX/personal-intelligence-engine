@@ -3,6 +3,7 @@ import { deriveGridSignal, deriveValueSignal, type SignalEvidence, type CountFre
 import type { SignalRelationship, Theme } from "./relationships.ts";
 import { THEMES, detectRelationships } from "./relationships.ts";
 
+export type EpistemicCeiling = "DESCRIPTIVE" | "INTERPRETIVE" | "REFLECTIVE";
 export type ClaimCategory = "THEMATIC" | "RELATIONAL" | "CONTEXTUAL" | "REFLECTIVE";
 export interface InterpretationContext {
   readonly focus?: string;
@@ -14,6 +15,7 @@ export interface InterpretationClaim {
   readonly methodology_version: "loshu-v1";
   readonly dictionary_version: string;
   readonly content_hash: string;
+  readonly epistemic: EpistemicCeiling;
   readonly strength: "OBSERVED" | "ALIGNED" | "REINFORCED";
   readonly signal_refs: readonly string[];
   readonly relationship_ref: string | null;
@@ -79,13 +81,13 @@ export function buildClaims(signals: readonly SignalEvidence[], relationships: r
       content_hash: hash, signal_refs: Object.freeze([...evidence].sort()), inherited_claim_ref: null,
       context_focus: null };
     claims.push(Object.freeze({ ...base, claim_id: `claim:loshu-v1:THEMATIC:${theme}`,
-      category: "THEMATIC" as const, strength: "OBSERVED" as const, relationship_ref: null }));
+      category: "THEMATIC" as const, epistemic: "INTERPRETIVE" as const, strength: "OBSERVED" as const, relationship_ref: null }));
     const relationship = byTheme.get(theme);
     if (relationship) claims.push(Object.freeze({ ...base, claim_id: `claim:loshu-v1:RELATIONAL:${theme}`,
-      category: "RELATIONAL" as const, strength: relationship.display,
+      category: "RELATIONAL" as const, epistemic: "DESCRIPTIVE" as const, strength: relationship.display,
       relationship_ref: relationship.relationship_id }));
     if (context.focus) claims.push(Object.freeze({ ...base, claim_id: `claim:loshu-v1:CONTEXTUAL:${theme}`,
-      category: "CONTEXTUAL" as const, strength: "OBSERVED" as const, relationship_ref: null,
+      category: "CONTEXTUAL" as const, epistemic: "REFLECTIVE" as const, strength: "OBSERVED" as const, relationship_ref: null,
       context_focus: context.focus }));
   }
   return Object.freeze(claims);
@@ -98,5 +100,5 @@ export function buildReflectiveClaim(parent: InterpretationClaim): Interpretatio
     parent.methodology_version !== "loshu-v1" || !parent.dictionary_version || !parent.content_hash ||
     parent.category === "REFLECTIVE") throw new RangeError("Invalid inherited evidence");
   return Object.freeze({ ...parent, claim_id: `claim:loshu-v1:REFLECTIVE:${parent.theme}`,
-    category: "REFLECTIVE", inherited_claim_ref: parent.claim_id });
+    category: "REFLECTIVE", epistemic: "REFLECTIVE", inherited_claim_ref: parent.claim_id });
 }

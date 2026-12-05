@@ -1,0 +1,66 @@
+name: Knowledge validation
+on:
+  push:
+    branches: [development/phase-2-knowledge]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  knowledge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --experimental-strip-types --test knowledge/tests/*.test.mjs
+      - run: python3 knowledge/reviews/claude-assurance.py --evidence-only
+        env:
+          ASSURANCE_SCOPE: first-slot-unreviewed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-slot-composition-evidence
+          path: ci/first-slot-composition-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
+      - run: python3 knowledge/reviews/claude-assurance.py --evidence-only
+        env:
+          ASSURANCE_SCOPE: production-dictionary
+      - run: node knowledge/reviews/verify-first-slot-attestations.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first-slot-attestation-verification
+          path: ci/first-slot-attestation-verification.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beta-dictionary-72-scenarios
+          path: ci/beta-dictionary-72-scenarios.json
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dictionary-attestation-verification
+          path: ci/dictionary-attestation-verification.json
+          if-no-files-found: error
+      - run: node --experimental-strip-types --test knowledge/tests/beta-dictionary-scenarios.test.mjs
+        env:
+          LOSHUTALK_VERIFY_ACCEPTED_DICTIONARY: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accepted-dictionary-release-preflight
+          path: ci/accepted-dictionary-release-preflight.json
+          if-no-files-found: error
+      - run: node --experimental-strip-types knowledge/reviews/artifact-7-blind-labeling.mjs --preflight
+      - run: node --experimental-strip-types knowledge/reviews/artifact-7-blind-labeling.mjs --diagnostic
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artifact-7-blind-diagnostic
+          path: ci/artifact-7-blind-diagnostic.json
+          if-no-files-found: error

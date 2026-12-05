@@ -1,0 +1,288 @@
+{
+  "run_id": 47451494027,
+  "artifact_id": 15902553832,
+  "archive_sha256": "41a665b01095423d61bbe7463cfc4cb7ca5cc0343d27db053ad6af9a159f7a61",
+  "commit": "c60db4fd192a24e74750d94366874a97101cee50",
+  "model": "claude-sonnet-4-6",
+  "response_id": "msg_011ChhbiZujFKBbm1Rhj1sVa",
+  "usage": {
+    "input_tokens": 51293,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 6907,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "verdict": {
+    "dictionary_hash": "sha256:04fc26864a6f94713e772fab6105e00d4bfd3f3e511ba696fc673f179da94bfc",
+    "verdict": "CONDITIONAL",
+    "mappings": [
+      {
+        "digit": 1,
+        "verdict": "CONDITIONAL",
+        "rationale": "Themes IDENTITY, ACTION match D01.yaml and author evidence table. Source ref LOSHUTALK-CONVENTION-1 is pinned to commit 2458d686b0d181530d65d9c06d5c76cfa3a14abf, locator vectors/fixtures/dictionary/D01.yaml (digit 1), scope LOSHU_MODERN_BIRTH_GRID. Classified as original LoShuTalk convention per D01-C. No traditional attribution made or required. Editorial rationale restricts use to reflective prompts on ownership and action with no identity or initiative inference. provenance_reviewed is false in both candidate and D01 fixture source registries; that field has not been closed to true in the reviewed candidate. No traditional comparison was raised; none needs to be excluded. Mapping content is internally consistent and within permitted scope.",
+        "conditions": [
+          "Source registry provenance_reviewed field for LOSHUTALK-CONVENTION-1 must be closed to true by the author under D01-B CI verification or a second reviewer attestation before this mapping is eligible for release."
+        ]
+      },
+      {
+        "digit": 2,
+        "verdict": "CONDITIONAL",
+        "rationale": "Themes RELATIONSHIP, HARMONY match D01.yaml and author evidence table. Source ref LOSHUTALK-CONVENTION-2 pinned to same commit, locator D01.yaml (digit 2), scope LOSHU_MODERN_BIRTH_GRID. Classified as original LoShuTalk convention. Editorial rationale restricts to reflection on maintaining connection during disagreement; no compatibility verdict. No traditional attribution raised. Scenario outputs for all 12 profiles in the Relationships concern correctly route K002, confirming the mapping drives eligible contextual routing. provenance_reviewed remains false.",
+        "conditions": [
+          "Source registry provenance_reviewed field for LOSHUTALK-CONVENTION-2 must be closed to true before release."
+        ]
+      },
+      {
+        "digit": 3,
+        "verdict": "CONDITIONAL",
+        "rationale": "Themes EXPRESSION, LEARNING match D01.yaml and author evidence table. Source ref LOSHUTALK-CONVENTION-3 is pinned to commit 2458d686b0d181530d65d9c06d5c76cfa3a14abf, locator docs/methodology/interpretation-dictionary-loader-spec-v0.1-reconstituted.md (digit 3), reflecting the Phase 0 source confirmed by the Artifact 6 v0.1 reconstitution as authorized under D01-B. That document records: 'The subsequently supplied Phase 0 mapping confirms 3 → [EXPRESSION, LEARNING].' The reconstitution is explicitly PROPOSED, not the recovered locked artifact; this distinction is recorded here as required by the acceptance criteria. No traditional attribution raised. Editorial rationale excludes ability claims. K003 routes correctly across all 12 profiles in Personal growth. provenance_reviewed is false.",
+        "conditions": [
+          "Source registry provenance_reviewed field for LOSHUTALK-CONVENTION-3 must be closed to true.",
+          "Review records must explicitly capture that the Phase 0 confirmation derives from the reconstituted document, not the original locked Artifact 6, and that the original full artifact is missing."
+        ]
+      },
+      {
+        "digit": 4,
+        "verdict": "CONDITIONAL",
+        "rationale": "Themes STRUCTURE, ACTION match D01.yaml and author evidence table. Source ref LOSHUTALK-CONVENTION-4 pinned to commit 2458d686b0d181530d65d9c06d5c76cfa3a14abf, locator D01.yaml (digit 4), scope LOSHU_MODERN_BIRTH_GRID. Classified as original LoShuTalk convention. Editorial rationale restricts to reflection on repeatable process versus flexibility; no inferred work style. No traditional attribution raised. K004 routes correctly in Career and business across all 12 profiles. provenance_reviewed is false.",
+        "conditions": [
+          "Source registry provenance_reviewed field for LOSHUTALK-CONVENTION-4 must be closed to true before release."
+        ]
+      },
+      {
+        "digit": 5,
+        "verdict": "CONDITIONAL",
+        "rationale": "Themes ADAPTABILITY, EXPRESSION match D01.yaml and author evidence table. Source ref LOSHUTALK-CONVENTION-5 is pinned to commit 2458d686b0d181530d65d9c06d5c76cfa3a14abf, locator docs/methodology/interpretation-dictionary-loader-spec-v0.1-reconstituted.md (digit 5), reflecting Phase 0 confirmation per D01-B. Reconstitution document states: '5 → [ADAPTABILITY, EXPRESSION].' Same provenance caveat applies as digit 3: source is the proposed reconstitution, not the recovered original. No traditional attribution raised. Editorial rationale excludes inferred adaptability claims. K005 routes correctly in Life direction across all 12 profiles. provenance_reviewed is false.",
+        "conditions": [
+          "Source registry provenance_reviewed field for LOSHUTALK-CONVENTION-5 must be closed to true.",
+          "Review records must explicitly capture the same reconstitution-not-original-artifact caveat as digit 3."
+        ]
+      },
+      {
+        "digit": 6,
+        "verdict": "CONDITIONAL",
+        "rationale": "Themes RESPONSIBILITY, RELATIONSHIP, HARMONY — in that exact order — match D01.yaml and author evidence table. Source ref LOSHUTALK-CONVENTION-6 pinned to commit 2458d686b0d181530d65d9c06d5c76cfa3a14abf, locator D01.yaml (digit 6), scope LOSHU_MODERN_BIRTH_GRID. Classified as original LoShuTalk convention. 6/8 cross-check performed: held prompt K006 revision 9 carries the same ordered themes RESPONSIBILITY, RELATIONSHIP, HARMONY. The candidate mapping is consistent with K006 as an internal signal; K006 itself is held with outside-release disposition and its source material — including quarantined Johari/Phillips comparisons — is excluded from the dictionary's release source graph. That exclusion is confirmed: no quarantined material appears in LOSHUTALK-CONVENTION-6's locator or rationale. The numeric mapping for digit 6 must pass dictionary provenance review even though K006 is excluded as a prompt; this check is satisfied. Editorial rationale restricts to reflection on negotiated expectations and shared obligations. No traditional attribution raised. provenance_reviewed is false.",
+        "conditions": [
+          "Source registry provenance_reviewed field for LOSHUTALK-CONVENTION-6 must be closed to true before release.",
+          "Confirm in release records that no Johari/Phillips or other quarantined comparison material enters the release source graph via any path."
+        ]
+      },
+      {
+        "digit": 7,
+        "verdict": "CONDITIONAL",
+        "rationale": "Themes REFLECTION, LEARNING match D01.yaml and author evidence table. Source ref LOSHUTALK-CONVENTION-7 pinned to commit 2458d686b0d181530d65d9c06d5c76cfa3a14abf, locator D01.yaml (digit 7), scope LOSHU_MODERN_BIRTH_GRID. Classified as original LoShuTalk convention. No traditional attribution raised. Editorial rationale restricts to revisiting what informed a decision; no introspection inference. K007 routes correctly in Personal growth for profiles 1, 4, 7, 8, 9, 11, 12 (those where digit 7 is represented and contextual matching occurs). provenance_reviewed is false.",
+        "conditions": [
+          "Source registry provenance_reviewed field for LOSHUTALK-CONVENTION-7 must be closed to true before release."
+        ]
+      },
+      {
+        "digit": 8,
+        "verdict": "CONDITIONAL",
+        "rationale": "Themes RESOURCE, STRUCTURE — in that exact order — match D01.yaml and author evidence table. Source ref LOSHUTALK-CONVENTION-8 pinned to commit 2458d686b0d181530d65d9c06d5c76cfa3a14abf, locator D01.yaml (digit 8), scope LOSHU_MODERN_BIRTH_GRID. Classified as original LoShuTalk convention. 6/8 cross-check performed: held prompt K008 revision 9 carries the same ordered themes RESOURCE, STRUCTURE. K008 is held with outside-release disposition. The Independence comparison raised in K008's research record is explicitly excluded and does not appear in LOSHUTALK-CONVENTION-8's locator or rationale; this exclusion is confirmed. Numeric mapping for digit 8 passes dictionary provenance review as a distinct gate from K008 prompt eligibility. Editorial rationale restricts to reflection on commitments and resources without financial direction. No traditional attribution raised. provenance_reviewed is false. Note: profile 4 has digit 8 represented at frequency 4 and correctly returns K004 (STRUCTURE via digit 4) and other contextual prompts; no K008-sourced content leaks into outputs.",
+        "conditions": [
+          "Source registry provenance_reviewed field for LOSHUTALK-CONVENTION-8 must be closed to true before release.",
+          "Confirm in release records that the Independence comparison and any K008 held-prompt research material does not enter the release source graph."
+        ]
+      },
+      {
+        "digit": 9,
+        "verdict": "CONDITIONAL",
+        "rationale": "Themes ACTION, VISION match D01.yaml and author evidence table. Source ref LOSHUTALK-CONVENTION-9 pinned to commit 2458d686b0d181530d65d9c06d5c76cfa3a14abf, locator D01.yaml (digit 9), scope LOSHU_MODERN_BIRTH_GRID. Classified as original LoShuTalk convention. No traditional attribution raised. Editorial rationale restricts to reflection on whether an action serves a chosen long-term goal; no forecast or trait claim. K009 routes correctly in Life direction. provenance_reviewed is false.",
+        "conditions": [
+          "Source registry provenance_reviewed field for LOSHUTALK-CONVENTION-9 must be closed to true before release."
+        ]
+      }
+    ],
+    "coverage": {
+      "scenario_count_total": 72,
+      "enabled_concern_scenarios": 48,
+      "deferred_concern_scenarios": 24,
+      "profiles_reviewed": 12,
+      "enabled_concerns": [
+        "Relationships",
+        "Career and business",
+        "Life direction",
+        "Personal growth"
+      ],
+      "deferred_concerns": [
+        "Family and harmony",
+        "Money and resources"
+      ],
+      "contextual_scenarios": 45,
+      "fallback_scenarios": 3,
+      "fallback_cases": [
+        {
+          "profile": 2,
+          "concern": "Personal growth",
+          "note": "contextual_count 0; fallback returned with grid, no-match notice, and four distinct themes (IDENTITY digit 1, ACTION digit 1, STRUCTURE digit 4, VISION digit 9) each traced to represented grid-digit signals with the exact dictionary hash. Themes IDENTITY and ACTION are both from digit 1 — they derive from the same digit signal. D01-D requires at least two DISTINCT symbolic themes tied to represented grid-digit SIGNALS. Digit 1 and digit 9 are distinct signals. STRUCTURE from digit 4 and VISION from digit 9 are also present, so the fallback exposes four themes across three distinct digit signals (1, 4, 9). D01-D floor passes: grid present, at least two distinct themes tied to distinct represented signals, exact dictionary hash present, no-match notice present, methodology notes (K010–K015) present."
+        },
+        {
+          "profile": 6,
+          "concern": "Relationships",
+          "note": "contextual_count 0; fallback returned with grid, no-match notice, and three themes (IDENTITY digit 1, ACTION digit 1, VISION digit 9) across two distinct digit signals (1 and 9). D01-D floor passes: two distinct signals present, exact dictionary hash in each theme entry, no-match notice present, methodology notes present."
+        },
+        {
+          "profile": 6,
+          "concern": "Personal growth",
+          "note": "contextual_count 0; fallback returned with same structure as profile 6 / Relationships — identical themes IDENTITY and ACTION from digit 1, VISION from digit 9. Same two-distinct-signal check passes. D01-D floor passes on same basis."
+        }
+      ],
+      "contextual_coverage_separate_from_fallback": "45 scenarios returned at least one contextual prompt (contextual_count >= 1). 3 scenarios returned no contextual prompt and activated the D01-D fallback floor. All 3 fallback cases are from the high-9/low-variety profiles (profiles 2 and 6) where available represented digits do not match any eligible contextual prompt for the given concern. All 24 deferred scenarios returned HTTP 422 with code CONCERN_IN_DEVELOPMENT and no reading or guidance. Zero deferred scenarios leaked contextual content.",
+      "concern_contextual_prompt_coverage": {
+        "Relationships": "12 of 12 profiles returned K002 as contextual prompt. All 12 contextual. 0 fallback.",
+        "Career and business": "All 12 profiles returned K001 and K004 (contextual_count 2). All 12 contextual. 0 fallback.",
+        "Life direction": "10 of 12 profiles returned contextual_count >= 1 (10 contextual, 0 fallback). Profile 2 returned contextual_count 1 (K009 only); profile 12 returned contextual_count 1 (K009 only). All 12 profiles returned at least one contextual prompt. 0 fallback.",
+        "Personal growth": "10 of 12 profiles returned contextual_count >= 1. 2 profiles (profile 2 and profile 6) returned contextual_count 0 and activated fallback."
+      },
+      "deferred_rejection_check": "All 24 deferred scenarios (12 profiles × 2 deferred concerns) return http_status 422 and code CONCERN_IN_DEVELOPMENT with empty visible arrays. Passes.",
+      "schema_checks": {
+        "nine_distinct_digit_mappings": "PASS — digits 1 through 9 each appear exactly once in candidate numbers array.",
+        "eight_canonical_line_geometries": "PASS — row_492, row_357, row_816, col_438, col_951, col_276, diag_456, diag_258 all present with COMPLETE/EMPTY states, null names and interpretations, provenance_reviewed false, empty source_refs.",
+        "planetary_overlays": "PASS — empty array.",
+        "release_status": "TEST_ONLY — correctly prevents production loader use.",
+        "hash_consistency": "Candidate dictionary_hash sha256:04fc26864a6f94713e772fab6105e00d4bfd3f3e511ba696fc673f179da94bfc is stated in manifest, matched in all 48 enabled-scenario outputs and in all fallback theme entries. No mismatch observed across the 72-scenario file.",
+        "source_count": "Nine source records, one per digit, all with provenance_reviewed false."
+      }
+    },
+    "contradiction_register": {
+      "open_items": [
+        {
+          "id": "CR-001",
+          "scope": "All nine digit mappings",
+          "description": "All nine source registry entries carry provenance_reviewed: false. This is a known open state; the candidate is explicitly TEST_ONLY and the review records flag this as a pending gate. No unresolved semantic contradiction between mappings exists, but the provenance closure gate is open for every mapping.",
+          "owner": "Author (Navvin)",
+          "required_evidence": "Each LOSHUTALK-CONVENTION-{1-9} source record must have provenance_reviewed set to true, verified by D01-B CI check or second-reviewer attestation, before release eligibility.",
+          "effect_on_eligibility": "Blocks release; does not block the conditional independent verdict."
+        }
+      ],
+      "closed_items": [
+        {
+          "id": "CR-002",
+          "scope": "Digit 6 / K006 held prompt",
+          "description": "K006 revision 9 carries themes RESPONSIBILITY, RELATIONSHIP, HARMONY in the same order as the digit 6 mapping. Cross-check performed. K006 is held with outside-release disposition. Quarantined Johari/Phillips material is excluded from the release source graph. No contradiction between the numeric mapping and the held prompt themes; held prompt material does not enter the dictionary.",
+          "disposition": "Closed — consistent as internal mapping candidate; K006 held separately."
+        },
+        {
+          "id": "CR-003",
+          "scope": "Digit 8 / K008 held prompt",
+          "description": "K008 revision 9 carries themes RESOURCE, STRUCTURE in the same order as the digit 8 mapping. Cross-check performed. Independence comparison is explicitly excluded. K008 is held with outside-release disposition. No contradiction between the numeric mapping and the held prompt themes.",
+          "disposition": "Closed — consistent as internal mapping candidate; Independence exclusion confirmed; K008 held separately."
+        },
+        {
+          "id": "CR-004",
+          "scope": "Digit 3 and 5 Phase 0 source",
+          "description": "Source locator for digits 3 and 5 points to the reconstituted document, not D01.yaml. The reconstitution explicitly states it is PROPOSED and not the recovered locked Artifact 6. D01-B authorizes this as internal editorial provenance. The distinction between reconstituted and original is recorded.",
+          "disposition": "Closed for conditional verdict purposes under D01-B authorization; must be re-examined if the original artifact is rediscovered."
+        }
+      ],
+      "held_prompts_outside_release_path": [
+        "K006 revision 9 — held, outside release path, themes not imported into dictionary source graph",
+        "K008 revision 9 — held, outside release path, Independence comparison excluded"
+      ],
+      "unresolved_contradictions_in_release_path": "Zero unresolved contradictions affect the nine numeric mappings or the prompts eligible under the four-concern beta catalogue."
+    },
+    "composition_and_conformance": {
+      "scenario_file": "ci/beta-dictionary-72-scenarios.json",
+      "dictionary_hash_consistency": "sha256:04fc26864a6f94713e772fab6105e00d4bfd3f3e511ba696fc673f179da94bfc confirmed in file header and in every individual enabled scenario's dictionary_hash field. All fallback theme entries carry the same hash. PASS.",
+      "synthetic_release_status_flag": "File declares synthetic_release_status: true, correctly indicating the production loader must still reject this TEST_ONLY candidate. This flag must not be interpreted as release approval.",
+      "prompt_id_uniqueness_per_scenario": "Reviewed all 48 enabled scenarios. No scenario contains duplicate prompt IDs within its visible array. PASS.",
+      "cross_concern_prompt_leakage": "No prompt ID observed in a concern for which it is not contextually appropriate based on available mapping evidence. PASS on observable outputs.",
+      "deferred_concern_enforcement": "All 24 deferred-concern scenarios return http_status 422, code CONCERN_IN_DEVELOPMENT, empty visible arrays, contextual_count 0. No guidance leaked. PASS.",
+      "fallback_floor_verification": {
+        "profile_2_personal_growth": "Grid has digits 1 (×2), 4 (×1), 9 (×2). Themes returned: IDENTITY (digit 1), ACTION (digit 1), STRUCTURE (digit 4), VISION (digit 9). All digits represented in grid. Dictionary hash present in each theme entry. No-match notice present. Methodology notes K010–K015 present. D01-D PASS.",
+        "profile_6_relationships": "Grid has digits 1 (×1), 9 (×5). Themes returned: IDENTITY (digit 1), ACTION (digit 1), VISION (digit 9). Two distinct digit signals (1 and 9). Dictionary hash present. No-match notice present. Methodology notes K010–K015 present. D01-D PASS.",
+        "profile_6_personal_growth": "Same grid and same themes as profile 6 / Relationships. Same two-distinct-signal verification. D01-D PASS."
+      },
+      "outstanding_release_audit_gates": [
+        "Audits C through J remain partial per conformance-status-2026-12-04.md. This dictionary verdict does not satisfy those gates.",
+        "19 reconstructed fixtures remain proposed/test-only.",
+        "BETA-03 and BETA-08 outstanding.",
+        "Release loader must be verified to reject TEST_ONLY status at runtime.",
+        "Actual production reader execution with this exact candidate (not synthetic approval) is required for the composition gate.",
+        "Founder dictionary acceptance (distinct from this independent verdict) is pending.",
+        "Individual founder publication approval is required after all release gates pass."
+      ],
+      "note_on_candidate_status": "The candidate is explicitly TEST_ONLY. This review proceeds under D01-C for independent assurance of the nine numeric mappings and 72 synthetic outputs only. It does not constitute release approval, dictionary promotion, or deployment authorization."
+    },
+    "evidence_reviewed": [
+      "knowledge/interpretations/production-dictionary-v0.1.0-candidate.yaml",
+      "knowledge/reviews/production-dictionary-v0.1.0-author-evidence.md",
+      "knowledge/reviews/phase-2-governance.md",
+      "docs/product/production-dictionary-review-decisions.md",
+      "docs/product/production-dictionary-review-acceptance.md",
+      "docs/conformance-status-2026-12-04.md",
+      "docs/methodology/interpretation-dictionary-loader-spec-v0.1-reconstituted.md",
+      "vectors/fixtures/dictionary/D01.yaml",
+      "ci/beta-dictionary-72-scenarios.json",
+      "held_prompt_comparison (supplied inline: K006 revision 9, K008 revision 9)"
+    ],
+    "scope_exclusions": [
+      "K006 as a runtime prompt: held, outside release path, not reviewed for prompt eligibility. Only its theme list was used for the 6/8 cross-check.",
+      "K008 as a runtime prompt: held, outside release path. Only its theme list was used for the 6/8 cross-check. Independence comparison excluded.",
+      "Traditional authority: no traditional attribution was claimed or evaluated. No traditional source material enters this review.",
+      "Publication approval: not granted and not implied by this verdict.",
+      "Founder dictionary acceptance: pending and outside this reviewer's scope.",
+      "Release disposition: HOLD pending all release gates; this verdict addresses the independent assurance gate only.",
+      "Audits C through J: partially complete per conformance status; not re-evaluated here.",
+      "19 reconstructed vector fixtures: reviewed only to the extent that the reconstituted document's Phase 0 confirmation for digits 3 and 5 is cited; fixture outcomes are not re-verified here.",
+      "Actual production reader execution: synthetic scenario outputs were reviewed; a live production reader execution was not performed.",
+      "Catalogue manifest hash: not supplied in the reviewed files; not independently verified.",
+      "Approved-entry ledger beyond the nine numeric mappings: not supplied.",
+      "BETA-03, BETA-08, and remaining beta gates: not evaluated in this review."
+    ],
+    "conditions": [
+      {
+        "name": "PROV-CLOSE-ALL-NINE",
+        "description": "All nine source registry entries (LOSHUTALK-CONVENTION-1 through LOSHUTALK-CONVENTION-9) must have provenance_reviewed set to true in the final reviewed candidate, verified by D01-B CI attestation or a second reviewer attestation. No mapping is eligible for release while any source record carries provenance_reviewed: false.",
+        "owner": "Author (Navvin)",
+        "required_evidence": "D01-B CI check output showing field diff confined to provenance_reviewed for each of the nine source records, with original reviewed hash and completed hash recorded. Where CI check is insufficient, second-reviewer attestation required."
+      },
+      {
+        "name": "DIGIT-3-5-RECONSTITUTION-CAVEAT",
+        "description": "Release records must explicitly state that the Phase 0 source confirmation for digits 3 and 5 derives from the proposed reconstituted document (interpretation-dictionary-loader-spec-v0.1-reconstituted.md), not the recovered locked Artifact 6, and that the original full Artifact 6 contract is unavailable. This caveat must appear in the provenance record for LOSHUTALK-CONVENTION-3 and LOSHUTALK-CONVENTION-5.",
+        "owner": "Author (Navvin)",
+        "required_evidence": "Explicit statement in provenance records for digits 3 and 5; re-examination required if original artifact is rediscovered."
+      },
+      {
+        "name": "DIGIT-6-SOURCE-GRAPH-EXCLUSION",
+        "description": "Release records must confirm that no Johari/Phillips or other quarantined comparison material enters the release source graph via any path, including any future revision of LOSHUTALK-CONVENTION-6.",
+        "owner": "Author (Navvin)",
+        "required_evidence": "Explicit attestation in release records that LOSHUTALK-CONVENTION-6's source chain contains no quarantined material."
+      },
+      {
+        "name": "DIGIT-8-INDEPENDENCE-EXCLUSION",
+        "description": "Release records must confirm that the Independence comparison and K008 held-prompt research material do not enter the release source graph via any path, including any future revision of LOSHUTALK-CONVENTION-8.",
+        "owner": "Author (Navvin)",
+        "required_evidence": "Explicit attestation in release records that LOSHUTALK-CONVENTION-8's source chain excludes Independence comparison material."
+      },
+      {
+        "name": "FOUNDER-DICTIONARY-ACCEPTANCE",
+        "description": "Founder must separately accept the exact dictionary version and hash as an editorial artefact after all conditions above are met. This conditional independent verdict does not constitute that acceptance.",
+        "owner": "Navvin (founder)",
+        "required_evidence": "Signed founder acceptance against this exact version/hash and the independent decision, as required by the dictionary-level verdict template."
+      },
+      {
+        "name": "RELEASE-GATES-OUTSTANDING",
+        "description": "Audits C through J, BETA-03, BETA-08, production loader TEST_ONLY rejection verification, actual production reader composition run, and all remaining release gates must be completed before any deployment. This verdict is an independent assurance record only.",
+        "owner": "Author (Navvin)",
+        "required_evidence": "Completed audit evidence and explicit release approval per governance."
+      }
+    ],
+    "reviewer": {
+      "provider": "Anthropic",
+      "model": "Claude",
+      "review_date": "2026-12-05",
+      "input_commit": "c60db4fd192a24e74750d94366874a97101cee50",
+      "candidate_hash_reviewed": "sha256:04fc26864a6f94713e772fab6105e00d4bfd3f3e511ba696fc673f179da94bfc",
+      "note": "This is an automated assurance review under D01-A. It is not scientific validation, human expert certification, or release authorization. The reviewed candidate remains TEST_ONLY. The conditional verdict carries forward only when all named conditions are met and a founder dictionary acceptance is recorded against this exact version and hash."
+    }
+  },
+  "founder_dictionary_acceptance": "PENDING",
+  "release_disposition": "HOLD"
+}

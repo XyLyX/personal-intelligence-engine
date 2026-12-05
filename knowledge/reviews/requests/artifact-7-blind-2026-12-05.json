@@ -1,0 +1,10 @@
+{
+  "decision": "one paid fresh-context Claude labeling request",
+  "authorized_by": "Navvin",
+  "date": "2026-12-05",
+  "scope": "Artifact 7 definitions and synthetic evidence only",
+  "reviewer_type": "fresh-context model",
+  "independence": "context isolation",
+  "preflight_run": 47531705003,
+  "automatic_retry": false
+}

@@ -1,0 +1,145 @@
+[
+  {
+    "id": "K001",
+    "revision": 10,
+    "content_hash": "bc27e29d5638b16d71b2d187f622a76f6d5e4fe0642793154f818f78f300ad96",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K002",
+    "revision": 10,
+    "content_hash": "ff1d2620281898edc7652fdce141c9b6691931c9c1e0efda5649cb41abf7c607",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K003",
+    "revision": 10,
+    "content_hash": "7b239bb6dc1b96e3d4ca93819d6924d6920ab949f0a0f2704d54e71f6c364661",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K004",
+    "revision": 10,
+    "content_hash": "81b5f289ce5f1187e7e523d1bdaac6ef5f4f650250a43a04d711a56556556677",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K005",
+    "revision": 10,
+    "content_hash": "13c8b0320f23b1ebf0bfc7db902f8a909e27eff4ce219d282220ff9299d94b98",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K007",
+    "revision": 11,
+    "content_hash": "f858c17eb3680da8185e88dd6f4281b32fec66bd18e180bf2097a48272f5b2bf",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K009",
+    "revision": 10,
+    "content_hash": "c25fe39084978d4290e7a3db5547299fd41baf2d7a528663ab81ce4399c3c8d5",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K010",
+    "revision": 8,
+    "content_hash": "04c77a0d810522eec1384685e865116d80e6f6da5c1ea541bdc7f0f4e21e95d3",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K011",
+    "revision": 8,
+    "content_hash": "59eac39eeefbb46333f1ca460797478f57cfe549c3c218af5f6d68c2b27cfae7",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K012",
+    "revision": 8,
+    "content_hash": "7882865d38e117a221304c639450aabe0f1107399cd51c40553127c036ee5085",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K013",
+    "revision": 8,
+    "content_hash": "32b736d00bc8cc875f5d268a5c78d33f1cebca249ff0cad94ac83941f24c907b",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K014",
+    "revision": 8,
+    "content_hash": "1fdeec58aadd752d8d27ea20ffc5cdd3723f114ca0dfeee208ffafd4c8d5b0ee",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  },
+  {
+    "id": "K015",
+    "revision": 8,
+    "content_hash": "92337da30db42e680807d59054de481dc8b19a34c29b564bbeff3bfc59e5d8a7",
+    "reviewer": "Navvin",
+    "decision": "APPROVED",
+    "date": "2026-12-05",
+    "scope": "Editorial basis accepted for future publication, pending reviewed production dictionary and remaining release checks.",
+    "verification_run": 47441407374,
+    "independent_review_run": 47404377071
+  }
+]

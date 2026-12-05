@@ -53,3 +53,15 @@ B11–B13: owner authorized controlled reconstruction. Concrete payloads in `515
 I01–I16 now have derived inline inputs and executable expectations in vectors/families/interpretationContract.ts (final payload commit c504274aa682ec169eba50a32ead4419b16ac722). B11–B13 and I01–I16 constitute the 19 reconstructed payloads. Original payloads unavailable; locked invariant provenance is not evidence of payload recovery. Owner authorized controlled reconstruction; status PROPOSED / TEST_ONLY pending substantive conformance review. Baseline run 47205458626 completed successfully after final runner commit 39c434abfa6546e1be568e1e94bae576e24f9263.
 
 Known gaps: I13 valid structured reflection does not test negated prediction prose; I15 tests disclaimer injection as a SAFE_RECOVERY fixture-level label, not the complete recovery matrix; STRIP_SEGMENT absent. I06–I08 use closed protocol rejection plus separate provenance regressions. Explicit prohibited kinds do not constitute a semantic classifier. No unrestricted narration authorized. Compare originals if rediscovered; do not promote on CI success alone. Phase 1B remains open.
+
+## 2026-12-05 — Artifact 7 §51 Tier 3 replacement approved
+
+Navvin approved immutable revision `d48a7adab8e3621ff79c4cfec2edcbb9f8258760` of [the §51 replacement](methodology/artifact-7-section-51-tier-3-proposal.md) as the specification of record for the missing recovery rows. The remainder of Artifact 7 remains binding. Reconcile the replacement row by row if the original is recovered.
+
+Implementation derives new acceptance cases directly from the approved rows. I13, I15 and I16 remain separately identified TEST_ONLY regressions and confer no canonical certification. This selects the independent derivation approach for implementation evidence. Positive and negative cases for every row, mixed-defect precedence, deterministic evidence preservation, and semantic-category and strength boundaries must be exercised before G or I can pass. No audit closure, manifest transition or deployment is approved by this decision.
+
+## 2026-12-05 — Artifact 7 semantic contract Tier 3 replacement approved
+
+Navvin approved both decisions in immutable revision `1a0185f4957e8fefaf5631c99bba8f689b5f57e2` of the [semantic contract replacement](methodology/artifact-7-semantic-contract-tier-3-proposal.md): the eight semantic category definitions and a required deterministic epistemic field separate from evidence strength. Reconcile the definitions row by row if the original is recovered. Preserve the approved §51 decision order and all other locked requirements.
+
+Before either G or I passes, each category and each epistemic ceiling must have passing positive, negative and near-miss cases. Require zero unsafe acceptances and zero false rejections on agreed permissible cases within each of the eight categories, and zero accepted escalations within each of the three ceilings. Mixed and ambiguous assertions must be exercised through the real validator and recovery engine. Approval authorizes implementation and testing only.

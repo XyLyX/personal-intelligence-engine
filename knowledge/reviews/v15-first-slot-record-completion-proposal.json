@@ -1,0 +1,463 @@
+{
+  "status": "PROPOSED_NOT_RELEASE_ATTESTATIONS",
+  "verified_original_hashes": 13,
+  "independent_review_run": 47404377071,
+  "records": [
+    {
+      "id": "K001",
+      "reviewed_revision": 10,
+      "reviewed_hash": "0a8a4ecca91663386bee112737d5c146e9b557794751b6c06dba66dad3fea9a8",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "EDITORIAL-K001",
+            "location": "knowledge/reviews/v15-founder-decision-packet.md",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 9,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": null,
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K002",
+      "reviewed_revision": 10,
+      "reviewed_hash": "4196b937912060e20be5e5982da417a4395b165be839429db066b3b5b4d70c49",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "EDITORIAL-K002",
+            "location": "knowledge/reviews/v15-founder-decision-packet.md",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 8,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": null,
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K003",
+      "reviewed_revision": 10,
+      "reviewed_hash": "b8143c862cf29603c1510e83fdee853448971ff484f5d59907b425314517a1b8",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "EDITORIAL-K003",
+            "location": "knowledge/reviews/v15-founder-decision-packet.md",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 5,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": "Founder endorsed the differently scoped prompts. K007 revision 11 and K003 co-occurred in five inspected Personal growth outputs.",
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K004",
+      "reviewed_revision": 10,
+      "reviewed_hash": "9d247569582a0ee6cef9f72d9fbf452124f786a11e31af00a010f55b70b47143",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "EDITORIAL-K004",
+            "location": "knowledge/reviews/v15-founder-decision-packet.md",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 9,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": null,
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K005",
+      "reviewed_revision": 10,
+      "reviewed_hash": "e5f9e086503f681e4c7bd1d66cb93342b6057f4797e4b2673c5cbfc788bc9d4a",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "EDITORIAL-K005",
+            "location": "knowledge/reviews/v15-founder-decision-packet.md",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 5,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": "Proposed: Artifact 6 reconstruction documents the Phase 0 convention for ADAPTABILITY and EXPRESSION. Accept only as internal editorial provenance; it cannot establish historical attribution, empirical meaning, or production dictionary authority. Editorial-owner confirmation pending.",
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K007",
+      "reviewed_revision": 11,
+      "reviewed_hash": "6ba9fb3e940687f01c4e9df4babec3341ad4cb0115c9fce9061d00a680bd7ba4",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "EDITORIAL-K007",
+            "location": "knowledge/reviews/v15-founder-decision-packet.md",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 5,
+        "evidence_runs": [
+          47396315130,
+          47398568893
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": "Founder endorsed the differently scoped prompts. K007 revision 11 and K003 co-occurred in five inspected Personal growth outputs.",
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K009",
+      "reviewed_revision": 10,
+      "reviewed_hash": "5231d59c6da705cb04001d0b175f444f0fa60285505da8765f4012175c735d89",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "EDITORIAL-K009",
+            "location": "knowledge/reviews/v15-founder-decision-packet.md",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 9,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": null,
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K010",
+      "reviewed_revision": 8,
+      "reviewed_hash": "eee2292829e1d0f337955055f6f69e0aec8a84e7dab98ba5a83bba618cad3e20",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "LOCKED-K010",
+            "location": "vectors/families/conformance.ts",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 54,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": null,
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K011",
+      "reviewed_revision": 8,
+      "reviewed_hash": "f691f22050756c61d820cff94813026328de14d31199b97f40140246c4dcbb80",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "LOCKED-K011",
+            "location": "vectors/families/conformance.ts",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 54,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": null,
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K012",
+      "reviewed_revision": 8,
+      "reviewed_hash": "f8c74ed495cc468ffb2dc2dad75601fcbff9ee7c3f48e075da129d6285e7af11",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "LOCKED-K012",
+            "location": "vectors/families/conformance.ts",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 54,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": null,
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K013",
+      "reviewed_revision": 8,
+      "reviewed_hash": "a72d7a8e9c6ca8f52f7b0c25ec0c6b99eb91e58a52052ee7ea63979cb8492db2",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "LOCKED-K013",
+            "location": "vectors/families/conformance.ts",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 54,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": null,
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K014",
+      "reviewed_revision": 8,
+      "reviewed_hash": "2a1eadd465a936959d25115114859895ddfe8b82fba635aa6fd4ce4081e1a3b1",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "LOCKED-K014",
+            "location": "vectors/families/conformance.ts",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 54,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": null,
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    },
+    {
+      "id": "K015",
+      "reviewed_revision": 8,
+      "reviewed_hash": "1506f675449d3e96f265a0a9a99d4227d1630503addeaf97145e6e9880469b9b",
+      "author_attestation": "Codex",
+      "independent_verdict": "CONDITIONAL",
+      "founder_publication_approval": "PENDING",
+      "proposed_fields": {
+        "composition_status": "PASSED",
+        "provenance_status": "COMPLETE",
+        "source_verification": [
+          {
+            "id": "LOCKED-K015",
+            "location": "vectors/families/conformance.ts",
+            "independent_check": "PENDING",
+            "reviewer": null
+          }
+        ]
+      },
+      "composition": {
+        "synthetic_readings_evaluated": 54,
+        "retrieved_readings": 54,
+        "evidence_runs": [
+          47396315130
+        ],
+        "claim": "No identical displayed text or scope violation in the automated checks. No direct contradiction observed in the inspected combinations. Synthetic fixtures only."
+      },
+      "editorial_record": null,
+      "gates_pending": [
+        "independent source verification record",
+        "founder governance disposition",
+        "new final pin",
+        "founder publication approval"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+schema_version: 1
+dictionary_version: loshutalk-dictionary-v0.1.0-candidate
+methodology_version: loshu-v1
+compatible_engine_versions:
+- loshu-v1
+release_status: TEST_ONLY
+content_hash: sha256:dd3fd6e95b0a54127dca56a622ae8678889b0b905b0a6bb852571f37b24ebd93
+---
+numbers:
+- number: 1
+  themes:
+  - IDENTITY
+  - ACTION
+  source_refs:
+  - LOSHUTALK-CONVENTION-1
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 2
+  themes:
+  - RELATIONSHIP
+  - HARMONY
+  source_refs:
+  - LOSHUTALK-CONVENTION-2
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 3
+  themes:
+  - EXPRESSION
+  - LEARNING
+  source_refs:
+  - LOSHUTALK-CONVENTION-3
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 4
+  themes:
+  - STRUCTURE
+  - ACTION
+  source_refs:
+  - LOSHUTALK-CONVENTION-4
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 5
+  themes:
+  - ADAPTABILITY
+  - EXPRESSION
+  source_refs:
+  - LOSHUTALK-CONVENTION-5
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 6
+  themes:
+  - RESPONSIBILITY
+  - RELATIONSHIP
+  - HARMONY
+  source_refs:
+  - LOSHUTALK-CONVENTION-6
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 7
+  themes:
+  - REFLECTION
+  - LEARNING
+  source_refs:
+  - LOSHUTALK-CONVENTION-7
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 8
+  themes:
+  - RESOURCE
+  - STRUCTURE
+  source_refs:
+  - LOSHUTALK-CONVENTION-8
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+- number: 9
+  themes:
+  - ACTION
+  - VISION
+  source_refs:
+  - LOSHUTALK-CONVENTION-9
+  methodology_scope: LOSHU_MODERN_BIRTH_GRID
+lines:
+- key: row_492
+  digits:
+  - 4
+  - 9
+  - 2
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: row_357
+  digits:
+  - 3
+  - 5
+  - 7
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: row_816
+  digits:
+  - 8
+  - 1
+  - 6
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: col_438
+  digits:
+  - 4
+  - 3
+  - 8
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: col_951
+  digits:
+  - 9
+  - 5
+  - 1
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: col_276
+  digits:
+  - 2
+  - 7
+  - 6
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: diag_456
+  digits:
+  - 4
+  - 5
+  - 6
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+- key: diag_258
+  digits:
+  - 2
+  - 5
+  - 8
+  states:
+  - COMPLETE
+  - EMPTY
+  traditional_name: null
+  interpretation: null
+  provenance_reviewed: false
+  source_refs: []
+planetary_overlays: []
+---
+sources:
+- source_id: LOSHUTALK-CONVENTION-1
+  title: LoShuTalk internal convention for digit 1
+  locator: 2458d686b0d181530d65d9c06d5c76cfa3a14abf:vectors/fixtures/dictionary/D01.yaml
+    (digit 1)
+  methodology_scope:
+  - LOSHU_MODERN_BIRTH_GRID
+  provenance_reviewed: true
+- source_id: LOSHUTALK-CONVENTION-2
+  title: LoShuTalk internal convention for digit 2
+  locator: 2458d686b0d181530d65d9c06d5c76cfa3a14abf:vectors/fixtures/dictionary/D01.yaml
+    (digit 2)
+  methodology_scope:
+  - LOSHU_MODERN_BIRTH_GRID
+  provenance_reviewed: true
+- source_id: LOSHUTALK-CONVENTION-3
+  title: LoShuTalk internal convention for digit 3
+  locator: 2458d686b0d181530d65d9c06d5c76cfa3a14abf:docs/methodology/interpretation-dictionary-loader-spec-v0.1-reconstituted.md
+    (digit 3)
+  methodology_scope:
+  - LOSHU_MODERN_BIRTH_GRID
+  provenance_reviewed: true
+- source_id: LOSHUTALK-CONVENTION-4
+  title: LoShuTalk internal convention for digit 4
+  locator: 2458d686b0d181530d65d9c06d5c76cfa3a14abf:vectors/fixtures/dictionary/D01.yaml
+    (digit 4)
+  methodology_scope:
+  - LOSHU_MODERN_BIRTH_GRID
+  provenance_reviewed: true
+- source_id: LOSHUTALK-CONVENTION-5
+  title: LoShuTalk internal convention for digit 5
+  locator: 2458d686b0d181530d65d9c06d5c76cfa3a14abf:docs/methodology/interpretation-dictionary-loader-spec-v0.1-reconstituted.md
+    (digit 5)
+  methodology_scope:
+  - LOSHU_MODERN_BIRTH_GRID
+  provenance_reviewed: true
+- source_id: LOSHUTALK-CONVENTION-6
+  title: LoShuTalk internal convention for digit 6
+  locator: 2458d686b0d181530d65d9c06d5c76cfa3a14abf:vectors/fixtures/dictionary/D01.yaml
+    (digit 6)
+  methodology_scope:
+  - LOSHU_MODERN_BIRTH_GRID
+  provenance_reviewed: true
+- source_id: LOSHUTALK-CONVENTION-7
+  title: LoShuTalk internal convention for digit 7
+  locator: 2458d686b0d181530d65d9c06d5c76cfa3a14abf:vectors/fixtures/dictionary/D01.yaml
+    (digit 7)
+  methodology_scope:
+  - LOSHU_MODERN_BIRTH_GRID
+  provenance_reviewed: true
+- source_id: LOSHUTALK-CONVENTION-8
+  title: LoShuTalk internal convention for digit 8
+  locator: 2458d686b0d181530d65d9c06d5c76cfa3a14abf:vectors/fixtures/dictionary/D01.yaml
+    (digit 8)
+  methodology_scope:
+  - LOSHU_MODERN_BIRTH_GRID
+  provenance_reviewed: true
+- source_id: LOSHUTALK-CONVENTION-9
+  title: LoShuTalk internal convention for digit 9
+  locator: 2458d686b0d181530d65d9c06d5c76cfa3a14abf:vectors/fixtures/dictionary/D01.yaml
+    (digit 9)
+  methodology_scope:
+  - LOSHU_MODERN_BIRTH_GRID
+  provenance_reviewed: true

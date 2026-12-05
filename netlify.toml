@@ -8,7 +8,7 @@
 
 [functions]
   node_bundler = "esbuild"
-  included_files = ["vectors/fixtures/dictionary/D01.yaml"]
+  included_files = ["vectors/fixtures/dictionary/D01.yaml", "knowledge/interpretations/production-dictionary-v0.1.0-completed-test-only.yaml"]
 
 [[headers]]
   for = "/*"

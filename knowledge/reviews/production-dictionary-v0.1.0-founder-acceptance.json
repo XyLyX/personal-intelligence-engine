@@ -1,0 +1,26 @@
+{
+  "dictionary_version": "loshutalk-dictionary-v0.1.0-candidate",
+  "completed_hash": "sha256:dd3fd6e95b0a54127dca56a622ae8678889b0b905b0a6bb852571f37b24ebd93",
+  "completed_blob": "c98b587a7dec5a7783485ec6aca7f6b448f6b165",
+  "decision": "EDITORIAL_ACCEPTED",
+  "founder": "Navvin",
+  "date": "2026-12-05",
+  "independent_verdict": {
+    "verdict": "CONDITIONAL",
+    "conditions_satisfied": true,
+    "carried_forward": true,
+    "issued_against_hash": "sha256:04fc26864a6f94713e772fab6105e00d4bfd3f3e511ba696fc673f179da94bfc",
+    "carried_forward_to_hash": "sha256:dd3fd6e95b0a54127dca56a622ae8678889b0b905b0a6bb852571f37b24ebd93",
+    "run_id": 47451494027,
+    "diff_classification": "ATTESTATION_ONLY",
+    "verification_run_id": 47452147862,
+    "verification_artifact_id": 15903620168
+  },
+  "runtime_status": "TEST_ONLY",
+  "release_disposition": "HOLD",
+  "deployment_authorization": "PENDING",
+  "held_prompts": [
+    "K006",
+    "K008"
+  ]
+}

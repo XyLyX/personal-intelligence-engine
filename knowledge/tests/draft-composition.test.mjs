@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {readProfile} from "../../prototype/reading.mjs";
+import {composeDrafts} from "../schemas/private-composition.mjs";
+import {releasedEntries} from "../schemas/release-gate.mjs";
+const {entries}=JSON.parse(readFileSync(new URL("../interpretations/initial-15.review.json",import.meta.url)));
+test("all actual drafts invisible to release gate",()=>assert.deepEqual(releasedEntries(entries,[],"TEST_FOUNDER"),[]));
+test("status promotion alone rejected",()=>assert.throws(()=>releasedEntries([{...entries[0],status:"RELEASED"}],[],"TEST_FOUNDER")));
+const profiles=["1984-04-24","1990-01-01","1988-08-08","1999-09-09","2000-02-29"];
+const focuses=[["Career and business","career-business"],["Relationships","relationships"],["Personal growth","personal-growth"]];
+for(const dob of profiles)for(const [focus,concern] of focuses)test(dob+" "+focus,(t)=>{
+ t.mock.timers.enable({apis:["Date"],now:new Date("2026-12-04T09:00:00Z")});
+ const r=readProfile(JSON.stringify({dob,timezone:"Asia/Kolkata",focus}));
+ const result=composeDrafts(r,entries,concern);
+ const selected=result.reflections;
+ assert.ok(selected.length<=3);
+ assert.equal(result.unavailable,selected.length===0);
+ assert.equal(new Set(selected.map(e=>e.theme)).size,selected.length);
+ assert.equal(new Set(selected.map(e=>e.question)).size,selected.length);
+ assert.ok(selected.every(e=>e.id!=="K010"&&e.id!=="K013"));
+ for(const e of selected)assert.ok(e.signal_refs.length&&e.signal_refs.every(ref=>r.signals.some(s=>s.signal_id===ref&&s.themes.includes(e.theme))));
+ console.log(JSON.stringify({dob,focus,private_only:true,...result,coherence:"HUMAN_REVIEW_PENDING",personal_relevance:"HUMAN_REVIEW_PENDING"}));
+});

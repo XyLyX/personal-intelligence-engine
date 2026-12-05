@@ -1,0 +1,1044 @@
+{
+  "release_status": "TEST_ONLY",
+  "entries": [
+    {
+      "id": "K001",
+      "revision": 5,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT",
+      "number": 1,
+      "themes": [
+        "IDENTITY",
+        "ACTION"
+      ],
+      "concern": "career-business",
+      "question": "When you initiate a project, which decisions benefit from your personal ownership and which benefit from shared input?",
+      "traditional_association": "Sun",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 1
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 1 associated with Sun",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 1",
+          "evidence": "IDENTITY, ACTION",
+          "scope": "Internal test mapping only"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "author": "David A. Phillips",
+          "title": "The Complete Book of Numerology",
+          "edition": "Hay House 2005 ISBN 9781401907273; third-party transcription",
+          "tradition": "Modern Western numerology",
+          "location": "Chapter 3, number 1",
+          "url": "https://studylib.net/doc/28490559/david-phillips-the-complete-book-of-num",
+          "evidence": "Self-expression overlaps identity; action not established."
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        },
+        {
+          "resolution": "OPEN",
+          "description": "Phillips comparison: Self-expression overlaps identity; action not established."
+        }
+      ],
+      "approval": null,
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "source_verification": [
+        {
+          "id": "JOHARI-1990",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "edition_status": "REPOSITORY_TEST_FIXTURE",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        }
+      ],
+      "editorial_content": {
+        "symbolic_association": "Identity and action",
+        "reflection_lens": "Taking ownership versus sharing decisions",
+        "illustrative_scenario": "A project has stalled because nobody has clear ownership. Consider whether assigning responsibility or inviting more input would help.",
+        "reflection_question": "Which decision needs a clear owner, and which needs collaboration?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K002",
+      "revision": 5,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT",
+      "number": 2,
+      "themes": [
+        "RELATIONSHIP",
+        "HARMONY"
+      ],
+      "concern": "relationships",
+      "question": "When you and someone close disagree, what helps you preserve connection without giving up your own perspective?",
+      "traditional_association": "Moon",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 2
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 2 associated with Moon",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 2",
+          "evidence": "RELATIONSHIP, HARMONY",
+          "scope": "Internal test mapping only"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "author": "David A. Phillips",
+          "title": "The Complete Book of Numerology",
+          "edition": "Hay House 2005 ISBN 9781401907273; third-party transcription",
+          "tradition": "Modern Western numerology",
+          "location": "Chapter 3, number 2",
+          "url": "https://studylib.net/doc/28490559/david-phillips-the-complete-book-of-num",
+          "evidence": "Pairing overlaps relationship; harmony is editorial."
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        },
+        {
+          "resolution": "OPEN",
+          "description": "Phillips comparison: Pairing overlaps relationship; harmony is editorial."
+        }
+      ],
+      "approval": null,
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "source_verification": [
+        {
+          "id": "JOHARI-1990",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "edition_status": "REPOSITORY_TEST_FIXTURE",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        }
+      ],
+      "editorial_content": {
+        "symbolic_association": "Relationship and harmony",
+        "reflection_lens": "Connection versus agreement",
+        "illustrative_scenario": "A disagreement can be explored without assuming that maintaining connection requires accepting the other person's view.",
+        "reflection_question": "What would respectful disagreement look like in this relationship?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K003",
+      "revision": 5,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT",
+      "number": 3,
+      "themes": [
+        "EXPRESSION",
+        "LEARNING"
+      ],
+      "concern": "personal-growth",
+      "question": "What have you learned recently that you would like to explain, practise or share rather than simply retain?",
+      "traditional_association": "Jupiter",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 3
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 3 associated with Jupiter",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 3",
+          "evidence": "EXPRESSION, LEARNING",
+          "scope": "Internal test mapping only"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "author": "David A. Phillips",
+          "title": "The Complete Book of Numerology",
+          "edition": "Hay House 2005 ISBN 9781401907273; third-party transcription",
+          "tradition": "Modern Western numerology",
+          "location": "Chapter 3, number 3",
+          "url": "https://studylib.net/doc/28490559/david-phillips-the-complete-book-of-num",
+          "evidence": "Mental understanding overlaps learning; expression is editorial."
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        },
+        {
+          "resolution": "OPEN",
+          "description": "Phillips comparison: Mental understanding overlaps learning; expression is editorial."
+        }
+      ],
+      "approval": null,
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "source_verification": [
+        {
+          "id": "JOHARI-1990",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "edition_status": "REPOSITORY_TEST_FIXTURE",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        }
+      ],
+      "editorial_content": {
+        "symbolic_association": "Expression and learning",
+        "reflection_lens": "Understanding versus communicating",
+        "illustrative_scenario": "Consider a skill you have acquired but not yet put into practice or explained to another person.",
+        "reflection_question": "What could you practise or explain to discover gaps in your understanding?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K004",
+      "revision": 5,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT",
+      "number": 4,
+      "themes": [
+        "STRUCTURE",
+        "ACTION"
+      ],
+      "concern": "career-business",
+      "question": "Which recurring professional task benefits from a clear process, and where does improvisation work better?",
+      "traditional_association": "Rahu",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 4
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 4 associated with Rahu",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 4",
+          "evidence": "STRUCTURE, ACTION",
+          "scope": "Internal test mapping only"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "author": "David A. Phillips",
+          "title": "The Complete Book of Numerology",
+          "edition": "Hay House 2005 ISBN 9781401907273; third-party transcription",
+          "tradition": "Modern Western numerology",
+          "location": "Chapter 3, number 4",
+          "url": "https://studylib.net/doc/28490559/david-phillips-the-complete-book-of-num",
+          "evidence": "Practical organization closely overlaps structure."
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        },
+        {
+          "resolution": "OPEN",
+          "description": "Phillips comparison: Practical organization closely overlaps structure."
+        }
+      ],
+      "approval": null,
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "source_verification": [
+        {
+          "id": "JOHARI-1990",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "edition_status": "REPOSITORY_TEST_FIXTURE",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        }
+      ],
+      "editorial_content": {
+        "symbolic_association": "Structure and action",
+        "reflection_lens": "Planning versus improvisation",
+        "illustrative_scenario": "Consider a recurring task where inconsistent handoffs create avoidable work, alongside a task that genuinely benefits from flexibility.",
+        "reflection_question": "Where would a simple repeatable process help, and where would it get in the way?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K005",
+      "revision": 5,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT",
+      "number": 5,
+      "themes": [
+        "ADAPTABILITY",
+        "EXPRESSION"
+      ],
+      "concern": "life-direction",
+      "question": "When your plans change, what helps you distinguish a useful adjustment from abandoning a priority too soon?",
+      "traditional_association": "Mercury",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 5
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 5 associated with Mercury",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 5",
+          "evidence": "ADAPTABILITY, EXPRESSION",
+          "scope": "Internal test mapping only"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "author": "David A. Phillips",
+          "title": "The Complete Book of Numerology",
+          "edition": "Hay House 2005 ISBN 9781401907273; third-party transcription",
+          "tradition": "Modern Western numerology",
+          "location": "Chapter 3, number 5",
+          "url": "https://studylib.net/doc/28490559/david-phillips-the-complete-book-of-num",
+          "evidence": "Freedom of expression overlaps expression; adaptability is editorial."
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        },
+        {
+          "resolution": "OPEN",
+          "description": "Phillips comparison: Freedom of expression overlaps expression; adaptability is editorial."
+        }
+      ],
+      "approval": null,
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "source_verification": [
+        {
+          "id": "JOHARI-1990",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "edition_status": "REPOSITORY_TEST_FIXTURE",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        }
+      ],
+      "editorial_content": {
+        "symbolic_association": "Adaptability and expression",
+        "reflection_lens": "Changing course versus maintaining priorities",
+        "illustrative_scenario": "When circumstances change, compare the original objective with the new information rather than treating every change as progress.",
+        "reflection_question": "Which priority remains important even if your approach changes?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K006",
+      "revision": 5,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT",
+      "number": 6,
+      "themes": [
+        "RESPONSIBILITY",
+        "RELATIONSHIP",
+        "HARMONY"
+      ],
+      "concern": "family-harmony",
+      "question": "Which family responsibilities feel mutually agreed, and which would benefit from a clearer conversation about expectations?",
+      "traditional_association": "Venus",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 6
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 6 associated with Venus",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 6",
+          "evidence": "RESPONSIBILITY, RELATIONSHIP, HARMONY",
+          "scope": "Internal test mapping only"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "author": "David A. Phillips",
+          "title": "The Complete Book of Numerology",
+          "edition": "Hay House 2005 ISBN 9781401907273; third-party transcription",
+          "tradition": "Modern Western numerology",
+          "location": "Chapter 3, number 6",
+          "url": "https://studylib.net/doc/28490559/david-phillips-the-complete-book-of-num",
+          "evidence": "Creativity differs from responsibility and harmony."
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        },
+        {
+          "resolution": "OPEN",
+          "description": "Phillips comparison: Creativity differs from responsibility and harmony."
+        }
+      ],
+      "approval": null,
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "source_verification": [
+        {
+          "id": "JOHARI-1990",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "edition_status": "REPOSITORY_TEST_FIXTURE",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        }
+      ],
+      "editorial_content": {
+        "symbolic_association": "Responsibility, relationship and harmony",
+        "reflection_lens": "Care versus mutually agreed expectations",
+        "illustrative_scenario": "Consider a household responsibility that one person routinely assumes without discussing how it should be shared.",
+        "reflection_question": "Which expectation would benefit from a conversation rather than an assumption?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K007",
+      "revision": 5,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT",
+      "number": 7,
+      "themes": [
+        "REFLECTION",
+        "LEARNING"
+      ],
+      "concern": "personal-growth",
+      "question": "Which recent experience deserves a closer look before you decide what lesson to carry forward?",
+      "traditional_association": "Ketu",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 7
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 7 associated with Ketu",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 7",
+          "evidence": "REFLECTION, LEARNING",
+          "scope": "Internal test mapping only"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "author": "David A. Phillips",
+          "title": "The Complete Book of Numerology",
+          "edition": "Hay House 2005 ISBN 9781401907273; third-party transcription",
+          "tradition": "Modern Western numerology",
+          "location": "Chapter 3, number 7",
+          "url": "https://studylib.net/doc/28490559/david-phillips-the-complete-book-of-num",
+          "evidence": "Experiential learning overlaps learning; reflection is editorial."
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        },
+        {
+          "resolution": "OPEN",
+          "description": "Phillips comparison: Experiential learning overlaps learning; reflection is editorial."
+        }
+      ],
+      "approval": null,
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "source_verification": [
+        {
+          "id": "JOHARI-1990",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "edition_status": "REPOSITORY_TEST_FIXTURE",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        }
+      ],
+      "editorial_content": {
+        "symbolic_association": "Reflection and learning",
+        "reflection_lens": "Reviewing experience versus repeating habits",
+        "illustrative_scenario": "Consider a recent decision and distinguish what you knew at the time from what became clear afterward.",
+        "reflection_question": "What would you carry forward from that experience, and what remains uncertain?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K008",
+      "revision": 5,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT",
+      "number": 8,
+      "themes": [
+        "RESOURCE",
+        "STRUCTURE"
+      ],
+      "concern": "money-resources",
+      "question": "How do your current commitments reflect the way you want to allocate time, money and attention?",
+      "traditional_association": "Saturn",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 8
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 8 associated with Saturn",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 8",
+          "evidence": "RESOURCE, STRUCTURE",
+          "scope": "Internal test mapping only"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "author": "David A. Phillips",
+          "title": "The Complete Book of Numerology",
+          "edition": "Hay House 2005 ISBN 9781401907273; third-party transcription",
+          "tradition": "Modern Western numerology",
+          "location": "Chapter 3, number 8",
+          "url": "https://studylib.net/doc/28490559/david-phillips-the-complete-book-of-num",
+          "evidence": "Independence differs from resource and structure."
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        },
+        {
+          "resolution": "OPEN",
+          "description": "Phillips comparison: Independence differs from resource and structure."
+        }
+      ],
+      "approval": null,
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "source_verification": [
+        {
+          "id": "JOHARI-1990",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "edition_status": "REPOSITORY_TEST_FIXTURE",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        }
+      ],
+      "editorial_content": {
+        "symbolic_association": "Resources and structure",
+        "reflection_lens": "Allocating resources versus accumulating commitments",
+        "illustrative_scenario": "Compare a recurring expense or time commitment with the purpose it was intended to serve.",
+        "reflection_question": "Which commitment still serves your priorities, and which deserves review?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K009",
+      "revision": 5,
+      "methodology_version": "loshu-v1",
+      "status": "DRAFT",
+      "number": 9,
+      "themes": [
+        "ACTION",
+        "VISION"
+      ],
+      "concern": "life-direction",
+      "question": "Which current action serves a longer-term goal, and which activity merely keeps you busy?",
+      "traditional_association": "Mars",
+      "applicability": {
+        "source": "GRID_OR_CORE",
+        "represented": true,
+        "number": 9
+      },
+      "sources": [
+        {
+          "id": "JOHARI-1990",
+          "author": "Harish Johari",
+          "title": "Numerology: With Tantra, Ayurveda, and Astrology",
+          "edition": "1990 work; electronic ISBN 9781620550762; online excerpt edition not independently authenticated",
+          "tradition": "Indian numerology",
+          "location": "Introduction / NUMBERS AND ASTROLOGY / Planet Number Behavioral Qualities table",
+          "evidence": "Number 9 associated with Mars",
+          "url": "https://studylib.net/doc/25665334/numerology--with-tantra-ayurveda-and-astrology-",
+          "bibliography_url": "https://books.google.co.in/books?id=414oDwAAQBAJ",
+          "scope": "Planetary association only; not evidence for canonical themes or grid traits"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "author": "LoShuTalk project",
+          "title": "Test interpretation dictionary",
+          "edition": "interpretation-dictionary-v1.0.0-test",
+          "tradition": "Product-specific modern birth grid",
+          "location": "vectors/fixtures/dictionary/D01.yaml / numbers / 9",
+          "evidence": "ACTION, VISION",
+          "scope": "Internal test mapping only"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "author": "David A. Phillips",
+          "title": "The Complete Book of Numerology",
+          "edition": "Hay House 2005 ISBN 9781401907273; third-party transcription",
+          "tradition": "Modern Western numerology",
+          "location": "Chapter 3, number 9",
+          "url": "https://studylib.net/doc/28490559/david-phillips-the-complete-book-of-num",
+          "evidence": "Purposeful activity and ideals overlap action and vision."
+        }
+      ],
+      "rationale": "Original editorial question using canonical symbolic themes, not a traditional quotation or empirical inference.",
+      "exclusions": [
+        "No trait inference",
+        "No prediction",
+        "No remedy",
+        "No inference from absent grid digit"
+      ],
+      "contradictions": [
+        {
+          "resolution": "OPEN",
+          "description": "External planetary association does not establish canonical thematic mapping; independent thematic source review pending."
+        },
+        {
+          "resolution": "OPEN",
+          "description": "Phillips comparison: Purposeful activity and ideals overlap action and vision."
+        }
+      ],
+      "approval": null,
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "source_verification": [
+        {
+          "id": "JOHARI-1990",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "INTERNAL-D01",
+          "edition_status": "REPOSITORY_TEST_FIXTURE",
+          "independent_check": "PENDING"
+        },
+        {
+          "id": "PHILLIPS-2005",
+          "edition_status": "UNAUTHENTICATED_TRANSCRIPTION",
+          "independent_check": "PENDING"
+        }
+      ],
+      "editorial_content": {
+        "symbolic_association": "Action and vision",
+        "reflection_lens": "Activity versus direction",
+        "illustrative_scenario": "Compare a task that keeps you occupied with one that contributes to a longer-term objective.",
+        "reflection_question": "What evidence would tell you that your current effort serves the goal you chose?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K010",
+      "revision": 3,
+      "status": "DRAFT",
+      "methodology_version": "loshu-v1",
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "question": "Which qualities matter to you regardless of whether a digit appears in this grid?",
+      "source_verification": [
+        {
+          "id": "INTERNAL-METHODOLOGY",
+          "location": "knowledge/reviews/initial-editorial-drafts.md",
+          "independent_check": "PENDING",
+          "locked_artifact_locator": "PENDING"
+        }
+      ],
+      "approval": null,
+      "editorial_content": {
+        "symbolic_association": "Grid representation",
+        "reflection_lens": "Presence and absence are counts, not abilities",
+        "illustrative_scenario": "A digit absent from a birth-date grid does not establish a missing personal quality.",
+        "reflection_question": "Which qualities matter to you independently of this symbolic grid?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K011",
+      "revision": 3,
+      "status": "DRAFT",
+      "methodology_version": "loshu-v1",
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "question": "What experiences would you consider before assigning personal meaning to a repeated symbol?",
+      "source_verification": [
+        {
+          "id": "INTERNAL-METHODOLOGY",
+          "location": "knowledge/reviews/initial-editorial-drafts.md",
+          "independent_check": "PENDING",
+          "locked_artifact_locator": "PENDING"
+        }
+      ],
+      "approval": null,
+      "editorial_content": {
+        "symbolic_association": "Repetition",
+        "reflection_lens": "Repeated digits are observations, not intensity scores",
+        "illustrative_scenario": "A repeated digit can provide a prompt for examining a symbolic association, without implying that the associated quality is stronger.",
+        "reflection_question": "What experience supports or challenges the relevance of this symbolic theme?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K012",
+      "revision": 3,
+      "status": "DRAFT",
+      "methodology_version": "loshu-v1",
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "question": "How, if at all, does this shared symbolic theme relate to your own experience?",
+      "source_verification": [
+        {
+          "id": "INTERNAL-METHODOLOGY",
+          "location": "knowledge/reviews/initial-editorial-drafts.md",
+          "independent_check": "PENDING",
+          "locked_artifact_locator": "PENDING"
+        }
+      ],
+      "approval": null,
+      "editorial_content": {
+        "symbolic_association": "Shared core themes",
+        "reflection_lens": "Two core calculations can share a theme within one layer",
+        "illustrative_scenario": "Driver and Conductor can share a dictionary theme without establishing cross-layer reinforcement.",
+        "reflection_question": "Where, if anywhere, does the shared theme relate to your selected concern?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K013",
+      "revision": 3,
+      "status": "DRAFT",
+      "methodology_version": "loshu-v1",
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "question": "How do you make room for different priorities in your everyday life?",
+      "source_verification": [
+        {
+          "id": "INTERNAL-METHODOLOGY",
+          "location": "knowledge/reviews/initial-editorial-drafts.md",
+          "independent_check": "PENDING",
+          "locked_artifact_locator": "PENDING"
+        }
+      ],
+      "approval": null,
+      "editorial_content": {
+        "symbolic_association": "Distinct core themes",
+        "reflection_lens": "Different themes are not evidence of conflict",
+        "illustrative_scenario": "Driver and Conductor may have different symbolic themes; these do not establish incompatible personal tendencies.",
+        "reflection_question": "How might these different themes offer separate perspectives on your concern?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K014",
+      "revision": 3,
+      "status": "DRAFT",
+      "methodology_version": "loshu-v1",
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "question": "What would you like to reflect on this year in relation to this shared theme?",
+      "source_verification": [
+        {
+          "id": "INTERNAL-METHODOLOGY",
+          "location": "knowledge/reviews/initial-editorial-drafts.md",
+          "independent_check": "PENDING",
+          "locked_artifact_locator": "PENDING"
+        }
+      ],
+      "approval": null,
+      "editorial_content": {
+        "symbolic_association": "Foundation and annual cycle",
+        "reflection_lens": "Shared symbolic themes across foundation and annual cycle",
+        "illustrative_scenario": "A shared theme can be used as a reflection prompt for the selected calendar year, not as a forecast.",
+        "reflection_question": "What aspect of your concern would you like to examine this year through that theme?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    },
+    {
+      "id": "K015",
+      "revision": 3,
+      "status": "DRAFT",
+      "methodology_version": "loshu-v1",
+      "provenance_status": "INCOMPLETE",
+      "composition_status": "NOT_TESTED",
+      "question": "What examples from your life help you assess whether this shared theme is meaningful to you?",
+      "source_verification": [
+        {
+          "id": "INTERNAL-METHODOLOGY",
+          "location": "knowledge/reviews/initial-editorial-drafts.md",
+          "independent_check": "PENDING",
+          "locked_artifact_locator": "PENDING"
+        }
+      ],
+      "approval": null,
+      "editorial_content": {
+        "symbolic_association": "Multi-layer reinforcement",
+        "reflection_lens": "A theme occurs across qualifying calculation layers",
+        "illustrative_scenario": "Multiple qualifying layers sharing a theme establish a calculation relationship, not increased predictive certainty.",
+        "reflection_question": "What concrete experience would help you decide whether this theme is useful to explore?",
+        "classification": "ORIGINAL_EDITORIAL_DRAFT",
+        "empirical_claim": false
+      }
+    }
+  ]
+}

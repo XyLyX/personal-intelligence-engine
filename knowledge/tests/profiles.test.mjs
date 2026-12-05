@@ -1,0 +1,26 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readProfile} from "../../prototype/reading.mjs";
+import {compose,contentHash,concerns} from "../schemas/catalogue.mjs";
+const labels=["Relationships","Career and business","Family and harmony","Money and resources","Life direction","Personal growth"];
+const dates=["1974-08-24","1984-04-24","1990-01-01","1988-08-08","1999-09-09","2000-02-29","1985-05-15","1970-10-10","1996-06-16","1987-07-27","1992-12-21","2001-03-03"];
+const founder="SYNTHETIC_ONLY";
+for(const dob of dates) for(const [i,focus] of labels.entries()) test(dob+" "+focus,()=>{
+ const reading=readProfile(JSON.stringify({dob,timezone:"Asia/Kolkata",focus}));
+ const concern=concerns[i];
+ assert.equal(reading.status,"TEST_ONLY");
+ const claims=reading.claims.filter(c=>c.category==="CONTEXTUAL").map(c=>({...c,context_focus:concern}));
+ assert.ok(claims.length);
+ const c=claims[0];
+ const e={id:"K001",revision:1,methodology_version:"loshu-v1",status:"APPROVED",theme:c.theme,concern,question:"What does this theme mean to you?",rationale:"Synthetic test only",sources:[{id:"TEST",author:"Synthetic",title:"Synthetic",edition:"Test",tradition:"Test",location:"Test",evidence:"Test"}],exclusions:[],contradictions:[]};
+ e.content_hash=contentHash(e);
+ const ledger=[{id:e.id,revision:1,content_hash:e.content_hash,reviewer:founder,decision:"APPROVED",date:"2026-12-04"}];
+ const output=compose([e],claims,concern,ledger,founder);
+ assert.equal(output.length,1);
+ assert.equal(output[0].claim_ref,c.claim_id);
+ assert.deepEqual(output[0].signal_refs,c.signal_refs);
+ assert.ok(output[0].signal_refs.every(ref=>reading.signals.some(s=>s.signal_id===ref)));
+ assert.deepEqual(compose([{...e,status:"DRAFT_TEST_ONLY"}],claims,concern,ledger,founder),[]);
+ const baseline=readProfile(JSON.stringify({dob,timezone:"Asia/Kolkata",focus:labels[0]}));
+ for(const key of ["grid","core","cycles","relationships"])assert.deepEqual(reading[key],baseline[key]);
+});

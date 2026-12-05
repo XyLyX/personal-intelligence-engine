@@ -1,0 +1,30 @@
+name: Artifact 7 blind labeling
+on:
+  push:
+    branches: [development/phase-2-knowledge]
+    paths: [knowledge/reviews/requests/artifact-7-blind-2026-12-05.json, knowledge/reviews/requests/artifact-7-structured-holdout-2026-12-05.json, knowledge/reviews/requests/artifact-7-structured-holdout-flat-2026-12-05.json]
+permissions:
+  contents: read
+jobs:
+  blinded-model:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node --experimental-strip-types knowledge/reviews/artifact-7-blind-labeling.mjs --preflight
+      - name: Collect one blind response and freeze it before evaluation
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node --experimental-strip-types knowledge/reviews/artifact-7-blind-labeling.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artifact-7-blind-labeling
+          path: assurance-output/blind-labeling/
+          if-no-files-found: warn
+          retention-days: 30

@@ -6,6 +6,14 @@ on:
         description: Exact Anthropic model ID enabled for your account
         required: true
         type: string
+      scope:
+        description: Targeted audit scope
+        type: choice
+        default: pilot
+        options:
+          - pilot
+          - first-slot-unreviewed
+          - production-dictionary
 permissions:
   contents: read
 jobs:
@@ -16,10 +24,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: development/phase-2-knowledge
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Run independent assurance
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ASSURANCE_SCOPE: ${{ inputs.scope }}
           ANTHROPIC_MODEL: ${{ inputs.model }}
         run: python3 knowledge/reviews/claude-assurance.py
       - uses: actions/upload-artifact@v4
