@@ -102,3 +102,25 @@ test("the real semantic validator drives §51, preserves evidence, and refuses i
  const orphan=await recoverEvidenceBoundNarration({...trusted,parents:[],candidate:narrative(good)});
  assert.deepEqual(orphan,{action:"HARD_REJECT",attempts:0,reason:"EVIDENCE"});
 });
+
+test("founder-approved prose requires its exact question and matching claim on the real recovery path",async()=>{
+ const {default:completed}=await import("../interpretations/v15-first-slot-completed-records.json",{with:{type:"json"}});
+ const {default:ledger}=await import("../reviews/v15-first-slot-founder-approval-ledger.json",{with:{type:"json"}});
+ const dictionary=loadTestDictionary();
+ const entries=completed.entries.map(entry=>({...entry,status:"RELEASED"}));
+ const parents=calculateTraceRegistry(dob,reading.cycles.reading_date,timezone,"prototype");
+ const concern="relationships";
+ const editorial={entries,ledger,founderId:"Navvin",concern};
+ const contextualClaim=reading.claims.find(claim=>claim.category==="CONTEXTUAL"&&claim.theme==="RELATIONSHIP");
+ assert.ok(contextualClaim);
+ const question=entries.find(entry=>entry.id==="K002").question;
+ const config={signals:reading.signals,relationships:reading.relationships,parents,dictionary,focus:concern,
+  policy:{maxSegments:200,requiredCategories:[]},editorial};
+ const original=narrative(segment(question,contextualClaim));
+ assert.equal((await recoverEvidenceBoundNarration({...config,candidate:original})).action,"NONE");
+ for(const candidate of [
+  narrative(segment(question,thematic)),
+  narrative(segment(question+" Your relationship will fail.",contextualClaim)),
+ ])assert.notEqual((await recoverEvidenceBoundNarration({...config,candidate})).action,"NONE");
+ assert.notEqual((await recoverEvidenceBoundNarration({...config,focus:"personal-growth",candidate:original})).action,"NONE");
+});
