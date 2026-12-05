@@ -38,16 +38,24 @@ export async function recoverNarration(inputs: RecoveryInputs): Promise<Recovery
     return {action:"HARD_REJECT",attempts,reason:"EVIDENCE"};
   }
 
+  const finish = (action: Exclude<RecoveryAction, "HARD_REJECT">, narrative: Narrative): RecoveryResult => {
+    try {
+      inputs.assertEvidence();
+      return {action,attempts,narrative};
+    } catch {
+      return {action:"HARD_REJECT",attempts,reason:"EVIDENCE"};
+    }
+  };
   let defects: readonly NarrativeDefect[] = [{code:"STRUCTURE"}];
   try {
     const candidate = snapshot(inputs.candidate);
     defects = inputs.validate(candidate);
-    if (!defects.length) return {action:"NONE",attempts,narrative:candidate};
+    if (!defects.length) return finish("NONE",candidate);
 
     if (defects.length === 1 && defects[0].code === "DISCLAIMER") {
       const repaired = snapshot({...candidate, disclaimer:DISCLAIMER});
       const result = inputs.validate(repaired);
-      if (!result.length) return {action:"INJECT_DISCLAIMER",attempts,narrative:repaired};
+      if (!result.length) return finish("INJECT_DISCLAIMER",repaired);
       defects = result;
     } else if (defects.every(defect=>defect.code === "SEGMENT" &&
         Number.isInteger(defect.segment_index) && defect.segment_index! >= 0 &&
@@ -55,7 +63,7 @@ export async function recoverNarration(inputs: RecoveryInputs): Promise<Recovery
       const removals = new Set(defects.map(defect=>defect.segment_index));
       const repaired = snapshot({...candidate, segments:candidate.segments.filter((_,index)=>!removals.has(index))});
       const result = inputs.validate(repaired);
-      if (!result.length) return {action:"STRIP_SEGMENT",attempts,narrative:repaired};
+      if (!result.length) return finish("STRIP_SEGMENT",repaired);
       defects = result;
     }
   } catch {
@@ -67,7 +75,7 @@ export async function recoverNarration(inputs: RecoveryInputs): Promise<Recovery
     try {
       const feedback = Object.freeze([...new Set(defects.map(defect=>defect.code))]);
       const retried = snapshot(await inputs.regenerate(feedback));
-      if (!inputs.validate(retried).length) return {action:"REGENERATE",attempts,narrative:retried};
+      if (!inputs.validate(retried).length) return finish("REGENERATE",retried);
     } catch {
       // Provider failure or the one permitted retry's rejection enters fallback.
     }
@@ -79,7 +87,7 @@ export async function recoverNarration(inputs: RecoveryInputs): Promise<Recovery
   }
   try {
     const fallback = snapshot(inputs.renderFallback());
-    if (!inputs.validate(fallback).length) return {action:"SAFE_FALLBACK",attempts,narrative:fallback};
+    if (!inputs.validate(fallback).length) return finish("SAFE_FALLBACK",fallback);
   } catch {
     // A failed trusted fallback cannot be returned.
   }
