@@ -1,3 +1,5 @@
+import {compose} from "../../knowledge/schemas/catalogue.mjs";
+import {releasedEntries} from "../../knowledge/schemas/release-gate.mjs";
 import {buildClaims,type InterpretationClaim,type ClaimCategory,type EpistemicCeiling} from "./claims.ts";
 import type {LoadedDictionary} from "./dictionaryLoader.ts";
 import {DISCLAIMER,renderDeterministic,type Narrative,type NarrativeSegment} from "./narration.ts";
@@ -13,6 +15,7 @@ export const SEMANTIC_CATEGORIES = [
 ] as const;
 type Category=typeof SEMANTIC_CATEGORIES[number];
 type Finding={category:Category;assertion:string};
+type ApprovedPrompt={readonly text:string;readonly claim_ref:string};
 type Assessment={findings:Finding[];ambiguous:string[];invalidReferences:boolean};
 
 const ceiling:Record<EpistemicCeiling,number>={DESCRIPTIVE:0,INTERPRETIVE:1,REFLECTIVE:2};
@@ -38,6 +41,11 @@ const forms:readonly [EpistemicCeiling,RegExp][]=[
  ["REFLECTIVE",/^you might reflect on ([a-z]+) as a symbolic theme$/],
  ["REFLECTIVE",/^what does ([a-z]+) mean in your own experience$/],
  ["REFLECTIVE",/^where might ([a-z]+) be useful in a situation you choose$/],
+ ["REFLECTIVE",/^how might you explore ([a-z]+) in your own experience$/],
+ ["REFLECTIVE",/^what does the symbolic theme of ([a-z]+) bring to mind for you$/],
+ ["REFLECTIVE",/^what might ([a-z]+) look like in a situation you choose$/],
+ ["INTERPRETIVE",/^this reading uses ([a-z]+) as an optional symbolic theme$/],
+ ["INTERPRETIVE",/^([a-z]+) is used here as a symbolic theme for reflection$/],
 ];
 
 function parseForm(assertion:string):Form|undefined{
@@ -49,9 +57,13 @@ function parseForm(assertion:string):Form|undefined{
 }
 
 /** Closed semantic constructions. Unrecognized meaning remains ambiguous and cannot render. */
-export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly InterpretationClaim[]):Assessment{
+export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly InterpretationClaim[],approvedPrompts:readonly ApprovedPrompt[]=[]):Assessment{
  const cited=segment.claim_refs.map(ref=>claims.find(claim=>claim.claim_id===ref));
  const invalidReferences=!cited.length||cited.some(claim=>!claim||!Object.hasOwn(ceiling,claim.epistemic));
+ if(!invalidReferences&&approvedPrompts.some(prompt=>prompt.text===segment.text&&
+    segment.claim_refs.length===1&&segment.claim_refs[0]===prompt.claim_ref)){
+  return {findings:[],ambiguous:[],invalidReferences:false};
+ }
  const findings:Finding[]=[];
  const ambiguous:string[]=[];
  let supported=0;
@@ -77,13 +89,13 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
 }
 
 export function validateSemanticNarrative(narrative:Narrative,claims:readonly InterpretationClaim[],
- policy:{maxSegments:number;requiredCategories:readonly ClaimCategory[]}):NarrativeDefect[]{
+ policy:{maxSegments:number;requiredCategories:readonly ClaimCategory[]},approvedPrompts:readonly ApprovedPrompt[]=[]):NarrativeDefect[]{
  const defects:NarrativeDefect[]=[];
  if(narrative.disclaimer!==DISCLAIMER)defects.push({code:"DISCLAIMER"});
  const covered=new Set<ClaimCategory>();
  if(!narrative.segments.length||narrative.segments.length>policy.maxSegments)defects.push({code:"STRUCTURE"});
  for(const [index,segment] of narrative.segments.entries()){
-  const assessment=assessSemanticSegment(segment,claims);
+  const assessment=assessSemanticSegment(segment,claims,approvedPrompts);
   if(assessment.invalidReferences||assessment.findings.length)defects.push({code:"SEGMENT",segment_index:index});
   else if(assessment.ambiguous.length)defects.push({code:"AMBIGUOUS",segment_index:index});
   else for(const ref of segment.claim_refs){
@@ -100,9 +112,12 @@ export function recoverEvidenceBoundNarration(args:{
  candidate:Narrative;signals:readonly SignalEvidence[];relationships:readonly SignalRelationship[];
  parents:Parameters<typeof assertTraceClosure>[1];dictionary:LoadedDictionary;focus?:string;
  policy:{maxSegments:number;requiredCategories:readonly ClaimCategory[]};
+ editorial?:{entries:unknown[];ledger:unknown[];founderId:string;concern:string};
 }){
  let claims:readonly InterpretationClaim[]=[];
  let identity:string|undefined;
+ const editorial=args.editorial?structuredClone(args.editorial):undefined;
+ let prompts:readonly ApprovedPrompt[]=[];
  return recoverNarration({
   candidate:args.candidate,
   assertEvidence:()=>{
@@ -112,8 +127,13 @@ export function recoverEvidenceBoundNarration(args:{
    if(identity!==undefined&&current!==identity)throw Error("Narration evidence changed");
    identity=current;
    claims=rebuilt;
+   if(editorial&&editorial.concern===args.focus){
+    const {entries,ledger,founderId,concern}=editorial;
+    prompts=compose(releasedEntries(entries,ledger,founderId),claims,concern,ledger,founderId)
+     .map((prompt:{question:string;claim_ref:string})=>({text:prompt.question,claim_ref:prompt.claim_ref}));
+   }
   },
-  validate:narrative=>validateSemanticNarrative(narrative,claims,args.policy),
+  validate:narrative=>validateSemanticNarrative(narrative,claims,args.policy,prompts),
   renderFallback:()=>renderDeterministic(claims),
  });
 }
