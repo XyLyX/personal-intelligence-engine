@@ -21,12 +21,21 @@ interface RecoveryInputs {
 }
 
 function snapshot(narrative: Narrative): Narrative {
-  return Object.freeze({
-    disclaimer: narrative.disclaimer,
-    segments: Object.freeze(narrative.segments.map(segment=>Object.freeze({
-      text:segment.text, claim_refs:Object.freeze([...segment.claim_refs]),
-    }))),
+  if (!narrative || typeof narrative!=="object" ||
+      Object.keys(narrative).some(key=>key!=="disclaimer" && key!=="segments") ||
+      (narrative.disclaimer!==undefined && typeof narrative.disclaimer!=="string") ||
+      !Array.isArray(narrative.segments)) throw new TypeError("Invalid narrative structure");
+  const segments=narrative.segments.map(segment=>{
+    if (!segment || typeof segment!=="object" ||
+        Object.keys(segment).some(key=>key!=="text" && key!=="claim_refs") ||
+        typeof segment.text!=="string" || !segment.text.trim() ||
+        !Array.isArray(segment.claim_refs) || !segment.claim_refs.length ||
+        segment.claim_refs.some(ref=>typeof ref!=="string" || !ref.trim())) {
+      throw new TypeError("Invalid narrative segment structure");
+    }
+    return Object.freeze({text:segment.text,claim_refs:Object.freeze([...segment.claim_refs])});
   });
+  return Object.freeze({disclaimer:narrative.disclaimer??"",segments:Object.freeze(segments)});
 }
 
 /** Artifact 7 §51 orchestration. The validator adapter owns semantic and required-segment checks. */
