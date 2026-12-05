@@ -17,3 +17,10 @@ The dictionary remains TEST_ONLY. This evidence does not authorize promotion or 
 The immutable rollback checkout `ddffd8846b99be8d8b1dc02e103f77ef0356284d` configures Node 22, publishes `staging-dist`, and packages the prototype D01 fixture. Its `/reading` handler requires a team user and invokes the prototype reader directly. The handler has no release-mode environment lookup. The current project setting `LOSHUTALK_READING_MODE=protected-release` was added after this deploy. This reconstructs the checked-in configuration and explains the observed prototype smoke behavior. A complete deploy-time environment inventory has not been recovered.
 
 For the live deferred-concern check, submit a signed-in POST to the exact preview origin at `/reading` with `focus: "Family and harmony"`. The pinned preview registers the route directly, and the handler reads `focus`. Record HTTP 422 and the JSON code `CONCERN_IN_DEVELOPMENT` without recording session material.
+
+## Recovery target classification
+
+- `6b11fa155bc3bb291615f4c0` is a team-protected **prototype recovery candidate**. The source configuration is recovered, and the authenticated smoke test passed. The historical deploy-time environment inventory is unverified. Restoring this deploy would recover prototype behavior and its bundled fixture.
+- The transition rollback clause requires restoration of the **release-capable handler in TEST_ONLY mode** and its matching configuration. The current protected preview `6b14493e551e10366e9faf3a` demonstrates that behavior for the enabled-concern smoke request. Its suitability as a restoration target for the future transition has not been established or rehearsed. Record a release-capable TEST_ONLY baseline for the intended target and verify that the restoration mechanism can return to it.
+
+A rehearsal of the prototype recovery path, if separately authorized with its inventory caveat and named operator and verifier, provides prototype recovery evidence only. It does not satisfy the release-mode rollback gate.
