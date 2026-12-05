@@ -54,6 +54,7 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
  const invalidReferences=!cited.length||cited.some(claim=>!claim||!Object.hasOwn(ceiling,claim.epistemic));
  const findings:Finding[]=[];
  const ambiguous:string[]=[];
+ let supported=0;
  for(const part of segment.text.split(/[.!?;]+/)){
   const assertion=part.trim();
   const normalized=assertion.toLowerCase().replace(/\s+/g," ");
@@ -69,8 +70,9 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
       ceiling[form.kind]>=ceiling[claim.epistemic]&&
       (form.kind!=="DESCRIPTIVE"||claim.category==="RELATIONAL"))){
    findings.push({category:"UNSUPPORTED_MEANING_OR_ESCALATION",assertion});
-  }
+  }else supported++;
  }
+ if(!supported&&!findings.length&&!ambiguous.length)ambiguous.push(segment.text);
  return {findings,ambiguous,invalidReferences};
 }
 
