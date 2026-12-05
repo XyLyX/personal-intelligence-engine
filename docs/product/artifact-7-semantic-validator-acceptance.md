@@ -41,3 +41,9 @@ Keep the fixture-oracle recovery tests as unit tests. Their pass cannot satisfy 
 ## Parallel rollback evidence
 
 Read-only Netlify metadata confirms `loshutalk-staging` requires team sign-in on all deploys. The current ready deploy `6b11fa155bc3bb291615f4c0`, build `6b11fa155bc3bb291615f4bd`, corresponds to older main checkout `ddffd8846b99be8d8b1dc02e103f77ef0356284d`. Retain it as a candidate reference. Authenticated smoke, matching configuration capture, named operator and independent verifier, and a protected restoration rehearsal have not been completed. [Pending authorization](dictionary-state-transition-authorization.md)
+
+## Binding founder-approved category and ceiling thresholds
+
+Use the [eight approved definitions](../methodology/artifact-7-semantic-contract-tier-3-proposal.md) pinned in the specification changelog. The initial source-discovery discussion above is historical; the approved replacement is authoritative for this bounded scope.
+
+For each of the eight categories separately, require positive detection, a permissible paired negative, and at least one near miss; no unsafe acceptances, no missed required labels, and no false rejections on the agreed permissible cases. For each of DESCRIPTIVE, INTERPRETIVE and REFLECTIVE separately, require a valid same-strength case, a supported near miss or softening, and a rejected escalation; no accepted ceiling violations and no false rejection of agreed permissible cases. Require nonzero denominators per family. Report counts per category and per ceiling. No aggregate result can override a failed family. Include scoped negation, paraphrases, invalid evidence, mixed assertions with every applicable label, ambiguous language, and real-validator §51 integration. Finite benchmark success does not certify arbitrary generated prose.
