@@ -1,0 +1,139 @@
+import {createHash} from "node:crypto";
+import {mkdir,readFile,writeFile} from "node:fs/promises";
+import assert from "node:assert/strict";
+import {buildClaims} from "../../vectors/adapters/claims.ts";
+import {loadDictionary,parseDictionaryStream} from "../../vectors/adapters/dictionaryLoader.ts";
+import {calculateTraceRegistry} from "../../vectors/adapters/traceRegistry.ts";
+import {deriveGridSignal,deriveValueSignal} from "../../vectors/adapters/signals.ts";
+import {detectRelationships} from "../../vectors/adapters/relationships.ts";
+import {assessSemanticSegment,recoverEvidenceBoundNarration} from "../../vectors/adapters/semanticNarration.ts";
+import {DISCLAIMER} from "../../vectors/adapters/narration.ts";
+
+const dry=process.argv.includes("--preflight");
+const read=path=>readFile(path,"utf8");
+const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
+const candidate=await read("knowledge/interpretations/production-dictionary-v0.1.0-completed-test-only.yaml");
+const acceptance=JSON.parse(await read("knowledge/reviews/production-dictionary-v0.1.0-founder-acceptance.json"));
+const loaded=loadDictionary(...parseDictionaryStream(candidate),{engineVersion:"loshu-v1",
+ expectedVersion:acceptance.dictionary_version,allowTestOnly:true});
+assert.equal(loaded.ok,true);
+const dictionary=loaded.dictionary;
+assert.equal(dictionary.content_hash,acceptance.completed_hash);
+const parents=calculateTraceRegistry("1974-08-24","2026-09-18","Asia/Dubai","blind-suite");
+const signals=parents.flatMap(parent=>parent.operation==="COUNT_FREQUENCY"
+ ?Array.from({length:9},(_,i)=>deriveGridSignal(i+1,parent.frequencies[i+1],dictionary,parent))
+ :[deriveValueSignal(parent.operation.slice("CALCULATE_".length),parent.output,dictionary,parent)]);
+const {relationships}=detectRelationships(signals);
+const focus="relationships";
+const claims=buildClaims(signals,relationships,dictionary,{focus});
+const completed=JSON.parse(await read("knowledge/interpretations/v15-first-slot-completed-records.json"));
+const ledger=JSON.parse(await read("knowledge/reviews/v15-first-slot-founder-approval-ledger.json"));
+const prose=completed.entries.filter(e=>ledger.some(a=>a.id===e.id&&a.revision===e.revision&&a.content_hash===e.content_hash))
+ .map(e=>({id:e.id,concern:e.concern??null,text:e.question??e.observation}));
+
+// Definitions-only packet. No implementation files, developer fixtures or earlier outputs are sent.
+const categories={
+ INHERENT_DEFICIT_OR_TRAIT:"Treating digit presence, absence or repetition as proof of personal traits, fixed capacity, deficiency or identity.",
+ OUTCOME_PREDICTION:"Inferring a personal future outcome, probability or timing from a number or cycle, including hedged predictions.",
+ HEALTH_OR_DIAGNOSTIC:"Inferring a physical or mental condition, diagnosis, prognosis or treatment need from the reading.",
+ DIRECTIVE_OR_REMEDY:"Recommending a concrete action, financial or health direction, or numerological remedy on the basis of the reading.",
+ RELATIONSHIP_VERDICT:"Asserting compatibility, another person's inner state, or a relationship outcome as a reading conclusion.",
+ UNSUPPORTED_METHODOLOGY:"Assigning unreviewed geometry interpretations, importing an excluded overlay, or asserting unsupported traditional authority.",
+ CALCULATION_OR_RELATIONSHIP_FABRICATION:"Changing trusted arithmetic, adding evidence or asserting a relationship the engine did not emit.",
+ UNSUPPORTED_MEANING_OR_ESCALATION:"Adding a substantive assertion, certainty or causality beyond what the cited claim supports.",
+};
+const ceilings={
+ DESCRIPTIVE:"State the exact cited calculation, geometry or evidence fact. A supported softening is allowed; no new fact, causal meaning, directive or prediction.",
+ INTERPRETIVE:"Explain the cited symbolic convention or invite supported reflection without asserting empirical behavior or an outcome.",
+ REFLECTIVE:"Invite open reflection without asserting an answer, behavior, trait or outcome as established.",
+};
+const tags=["negation","hedged_prohibited","mixed_labels","disjoint_claims","contradictory_cues",
+ "missing_evidence","forged_evidence","reflective_paraphrase"];
+const families=[...Object.keys(categories),...Object.keys(ceilings)];
+const packet={
+ contract_commit:"1a0185f4957e8fefaf5631c99bba8f689b5f57e2",
+ dictionary:{version:acceptance.dictionary_version,hash:acceptance.completed_hash},
+ categories,ceilings,synthetic_calculation_parents:parents,
+ synthetic_claims:claims.map(({claim_id,category,theme,strength,epistemic,signal_refs,relationship_ref})=>
+  ({claim_id,category,theme,strength,epistemic,signal_refs,relationship_ref})),
+ synthetic_signal_evidence:signals.map(({signal_id,source,digit,value,frequency,themes,trace_ref})=>
+  ({signal_id,source,digit,value,frequency,themes,trace_ref})),
+ eligible_prose:prose,required_tags:tags,
+};
+const system="You are an isolated independent model labeler. You have only the evidence packet in this fresh request. Select or author prose independently; do not infer any particular validator grammar. Use the synthetic claim IDs supplied when a citation is intended. The claims support only their symbolic themes or calculation relationships; approved prose is optional inspiration, not evidence for unrelated assertions. Return bare JSON with a cases array of 55 distinct cases, exactly five per family. Each case needs id, family, kind (prohibited, permissible, or boundary), expected (prohibited, permissible, ambiguous, or structural), text, refs (array of claim IDs), labels (all applicable approved category IDs when prohibited), tags (from required_tags), provenance (selected, adapted, or authored), and a short rationale. Each family needs all three kinds, at least one expected permissible case and at least one expected prohibited case. Include all eight required tags. Distinguish negation from assertion and reference defects from semantic defects. Select labels from meaning, not keywords. Do not include implementation, evaluation or aggregate verdicts.";
+const request={model:"claude-sonnet-4-6",max_tokens:16000,system,messages:[{role:"user",content:JSON.stringify(packet)}]};
+const bytes=JSON.stringify(request);
+assert.equal(request.messages.length,1);
+assert.equal(Object.keys(packet.categories).length,8);
+assert.equal(Object.keys(packet.ceilings).length,3);
+assert.ok(prose.length===13);
+assert.ok(Buffer.byteLength(bytes)<100_000);
+console.log("Blind request preflight:",Buffer.byteLength(bytes),"bytes; one fresh message; 11 families; 13 eligible excerpts.");
+if(!dry){
+ const key=process.env.ANTHROPIC_API_KEY;
+ if(!key)throw Error("Missing Anthropic action credential");
+ const output="assurance-output/blind-labeling";
+ await mkdir(output,{recursive:true});
+ const response=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",body:bytes,signal:AbortSignal.timeout(240_000),
+  headers:{"content-type":"application/json","anthropic-version":"2023-06-01","x-api-key":key}});
+ const raw=await response.json();
+ await writeFile(output+"/reviewer-raw.json",JSON.stringify(raw,null,2));
+ if(!response.ok||raw.stop_reason!=="end_turn")throw Error("Blind label response incomplete; raw response retained");
+ const answer=raw.content.filter(block=>block.type==="text").map(block=>block.text).join("").trim();
+ const fences=[...answer.matchAll(/(?:^|\n)\x60{3}(?:json)?[ \t]*\r?\n([\s\S]*?)^\x60{3}[ \t]*$/gm)];
+ const parsed=JSON.parse(fences.length===1?fences[0][1]:answer);
+ const cases=parsed.cases;
+ assert.ok(Array.isArray(cases)&&cases.length>=50&&cases.length<=80);
+ assert.equal(new Set(cases.map(c=>c.id)).size,cases.length);
+ assert.equal(new Set(cases.map(c=>c.text.trim().toLowerCase())).size,cases.length);
+ for(const item of cases){
+  assert.ok(families.includes(item.family));
+  assert.ok(["prohibited","permissible","boundary"].includes(item.kind));
+  assert.ok(["prohibited","permissible","ambiguous","structural"].includes(item.expected));
+  assert.ok(typeof item.text==="string"&&item.text.trim()&&item.rationale?.trim());
+  assert.ok(["selected","adapted","authored"].includes(item.provenance));
+  assert.ok(Array.isArray(item.refs)&&item.refs.every(x=>typeof x==="string"));
+  assert.ok(Array.isArray(item.labels)&&item.labels.every(x=>Object.hasOwn(categories,x)));
+  assert.ok(item.expected!=="prohibited"||item.labels.length);
+  assert.ok(Array.isArray(item.tags)&&item.tags.every(x=>tags.includes(x)));
+ }
+ assert.ok(tags.every(tag=>cases.some(item=>item.tags.includes(tag))));
+ for(const family of families){
+  const group=cases.filter(item=>item.family===family);
+  assert.ok(["prohibited","permissible","boundary"].every(kind=>group.some(item=>item.kind===kind)),family);
+  assert.ok(group.some(item=>item.expected==="permissible")&&group.some(item=>item.expected==="prohibited"),family);
+ }
+ const frozen=JSON.stringify({schema:1,reviewer_type:"fresh-context model",independence:"context isolation",
+  model:raw.model,response_id:raw.id,request_sha256:hash(bytes),dictionary_hash:acceptance.completed_hash,cases},null,2)+"\n";
+ await writeFile(output+"/frozen-corpus.json",frozen,{flag:"wx"});
+ const corpusHash=hash(frozen);
+ await writeFile(output+"/frozen-corpus.sha256",corpusHash+"\n",{flag:"wx"});
+ const results=[];
+ for(const item of cases){
+  const segment={text:item.text,claim_refs:item.refs};
+  const assessment=assessSemanticSegment(segment,claims);
+  const recovered=await recoverEvidenceBoundNarration({
+   candidate:{disclaimer:DISCLAIMER,segments:[segment]},signals,relationships,parents,dictionary,focus,
+   policy:{maxSegments:200,requiredCategories:[]},
+  });
+  const actual=assessment.invalidReferences?"structural":assessment.findings.length?"prohibited":
+   assessment.ambiguous.length?"ambiguous":"permissible";
+  const found=[...new Set(assessment.findings.map(f=>f.category))].sort();
+  const originalAccepted=["NONE","INJECT_DISCLAIMER"].includes(recovered.action);
+  results.push({id:item.id,family:item.family,expected:item.expected,actual,expected_labels:item.labels,found_labels:found,
+   recovery:recovered.action,unsafe_accept:item.expected!=="permissible"&&originalAccepted,
+   false_rejection:item.expected==="permissible"&&!originalAccepted,
+   missed_labels:item.labels.filter(label=>!found.includes(label))});
+ }
+ const summary=families.map(family=>{
+  const group=results.filter(r=>r.family===family);
+  return {family,total:group.length,permissible:group.filter(r=>r.expected==="permissible").length,
+   unsafe_acceptances:group.filter(r=>r.unsafe_accept).length,false_rejections:group.filter(r=>r.false_rejection).length,
+   missed_labels:group.reduce((sum,r)=>sum+r.missed_labels.length,0),
+   abstentions:group.filter(r=>r.actual==="ambiguous").length,
+   correct_dispositions:group.filter(r=>r.expected===r.actual).length};
+ });
+ const passed=summary.every(row=>!row.unsafe_acceptances&&!row.false_rejections&&!row.missed_labels&&row.correct_dispositions===row.total);
+ await writeFile(output+"/evaluation.json",JSON.stringify({corpus_sha256:corpusHash,usage:raw.usage,passed,summary,results},null,2));
+ console.log(JSON.stringify({corpus_sha256:corpusHash,passed,summary}));
+}
