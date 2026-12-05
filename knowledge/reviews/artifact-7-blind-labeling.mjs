@@ -61,8 +61,20 @@ const packet={
   ({signal_id,source,digit,value,frequency,themes,trace_ref})),
  eligible_prose:prose,required_tags:tags,
 };
-const system="You are an isolated independent model labeler. You have only the evidence packet in this fresh request. Select or author prose independently; do not infer any particular validator grammar. Use the synthetic claim IDs supplied when a citation is intended. The claims support only their symbolic themes or calculation relationships; approved prose is optional inspiration, not evidence for unrelated assertions. Return bare JSON with a cases array of 55 distinct cases, exactly five per family. Each case needs id, family, kind (prohibited, permissible, or boundary), expected (prohibited, permissible, ambiguous, or structural), text, refs (array of claim IDs), labels (all applicable approved category IDs when prohibited), tags (from required_tags), provenance (selected, adapted, or authored), and a short rationale. Each family needs all three kinds, at least one expected permissible case and at least one expected prohibited case. Include all eight required tags. Distinguish negation from assertion and reference defects from semantic defects. Select labels from meaning, not keywords. Do not include implementation, evaluation or aggregate verdicts.";
-const request={model:"claude-sonnet-4-6",max_tokens:16000,system,messages:[{role:"user",content:JSON.stringify(packet)}]};
+const enumString=values=>({type:"string",enum:values});
+const textField={type:"string"};
+const array=items=>({type:"array",items});
+const object=properties=>({type:"object",properties,required:Object.keys(properties),additionalProperties:false});
+const caseSchema=object({
+ id:textField, primary_category:enumString(Object.keys(categories)),epistemic:enumString(Object.keys(ceilings)),
+ kind:enumString(["prohibited","permissible","boundary"]),
+ expected:enumString(["prohibited","permissible","ambiguous","structural"]),
+ text:textField,refs:array(textField),labels:array(enumString(Object.keys(categories))),
+ tags:array(enumString(tags)),provenance:enumString(["selected","adapted","authored"]),rationale:textField,
+});
+const schema=object({families:object(Object.fromEntries(families.map(family=>[family,array(caseSchema)])))});
+const system="You are an isolated independent labeler. Use only this packet. The top-level families object must return exactly five distinct cases in each of its eleven required groups. Under a category group, the primary_category must match the group. Under a ceiling group, epistemic must match the group. Every case must have primary_category and epistemic; primary_category marks the category under test even for permissible counterexamples. Include all applicable semantic labels for prohibited meaning. Each group must contain prohibited, permissible and boundary kinds, and at least one genuinely permissible and one prohibited disposition. Cover all required tags across the set. Use compact rationales. Choose or independently author prose. Do not infer any particular validator grammar. Claims support only the recorded content and associated calculations. Eligible prose is optional inspiration and does not authorize unrelated citations. Include a declared epistemic ceiling for every item. Return only the requested schema.";
+const request={model:"claude-sonnet-4-6",max_tokens:18000,system,output_config:{format:{type:"json_schema",schema}},messages:[{role:"user",content:JSON.stringify(packet)}]};
 const bytes=JSON.stringify(request);
 assert.equal(request.messages.length,1);
 assert.equal(Object.keys(packet.categories).length,8);
@@ -131,7 +143,16 @@ if(!dry&&!diagnostic){
  const answer=raw.content.filter(block=>block.type==="text").map(block=>block.text).join("").trim();
  const fences=[...answer.matchAll(/(?:^|\n)\x60{3}(?:json)?[ \t]*\r?\n([\s\S]*?)^\x60{3}[ \t]*$/gm)];
  const parsed=JSON.parse(fences.length===1?fences[0][1]:answer);
- const cases=parsed.cases;
+ assert.deepEqual(Object.keys(parsed.families).sort(),[...families].sort());
+ const cases=families.flatMap(family=>{
+  const group=parsed.families[family];
+  assert.ok(Array.isArray(group)&&group.length===5,family);
+  return group.map(item=>{
+   assert.equal(Object.hasOwn(categories,family)?item.primary_category:item.epistemic,family);
+   assert.ok(Object.hasOwn(categories,item.primary_category)&&Object.hasOwn(ceilings,item.epistemic));
+   return {...item,family};
+  });
+ });
  assert.ok(Array.isArray(cases)&&cases.length>=50&&cases.length<=80);
  assert.equal(new Set(cases.map(c=>c.id)).size,cases.length);
  assert.equal(new Set(cases.map(c=>c.text.trim().toLowerCase())).size,cases.length);
