@@ -29,3 +29,11 @@ Do not reuse the 55-object expansion for the next request. Preserve the fixed-sl
 The next collection design should assign structural negative-test slots and their required expected disposition in the packet instead of asking the labeler to coordinate both. Preserve the raw response and exact request hash. No repeat call was made.
 
 The [founder amendment](dictionary-state-transition-authorization.md) defers rehearsal for the private invited beta. The documented recovery mechanism still needs confirmation for the exact transition target. The audit and separate post-transition verification gates remain open.
+
+## Preassigned structural slots — LoshuNine beta
+
+[Offline preflight 47569228337](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47569228337) verified 55 exact slots, five per family, with two structural checks outside the 53 semantic cases. Structural failures still block acceptance. The locked zero-error threshold per family remains in force.
+
+[Fresh-context Claude run 47569331885](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47569331885) used schema v3 and logged exact request SHA-256 `3b2975de11471c1fe1b4b827dc4175deb2366aabf2279102b35c26ee84dd8028` before calling the provider. Claude returned all 55 slots. The local shape check rejected `REFLECTIVE_3` because its primary category was LEARNING, which is a theme rather than one of the prohibited-category IDs. The corpus did not freeze or reach the classifier. [Raw response and provenance](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47569331885/artifacts/15953119896). No retry was made.
+
+The next contract correction should derive the declared semantic family from its slot. A ceiling-only permissible case should not be required to pick an unrelated prohibited category. Validate actual prohibited meaning labels separately. The dictionary remains TEST_ONLY.
