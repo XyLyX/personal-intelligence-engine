@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>LoshuNine beta updates</title>
+    <link>https://loshunine.com/</link>
+    <description>Updates about the LoshuNine invited beta.</description>
+    <language>en</language>
+    <atom:link href="https://loshunine.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>What’s in the LoshuNine invited beta</title>
+      <link>https://loshunine.com/about.html</link>
+      <guid isPermaLink="false">loshunine:invited-beta-overview:2026-12-06</guid>
+      <description>The invited beta offers a Lo Shu grid, readings for four concerns, and a guided reflection. Family and harmony and Money and resources are in development.</description>
+    </item>
+  </channel>
+</rss>

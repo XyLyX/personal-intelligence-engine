@@ -41,18 +41,28 @@ export function readProfile(body){
     return {...reading,guidance:readingGuidance(reading),composition:composeConsolidated(reading,catalogue,concern)};
 }
 
-export function createReleasedReader({dictionaryStream,dictionaryVersion,expectedDictionaryHash,entries,ledger,founderId}){
+export function createReleasedReader(inputs){
+    return createDeterministicReader(inputs,false);
+}
+
+export function createProtectedBetaReader(inputs){
+    if(!/^sha256:[a-f0-9]{64}$/.test(inputs.expectedDictionaryHash??""))throw Error("Missing protected beta dictionary pin");
+    return createDeterministicReader(inputs,true);
+}
+
+function createDeterministicReader({dictionaryStream,dictionaryVersion,expectedDictionaryHash,entries,ledger,founderId},protectedBeta){
     if (typeof dictionaryVersion!=="string" || !dictionaryVersion.trim()
         || typeof dictionaryStream!=="string" || !dictionaryStream.trim()) throw Error("Missing release dictionary");
     const [manifest,interpretations,sources]=parseDictionaryStream(dictionaryStream);
     const result=loadDictionary(manifest,interpretations,sources,
-        {expectedVersion:dictionaryVersion,engineVersion:"loshu-v1"});
-    if(!result.ok)throw Error("Invalid release dictionary");
+        {expectedVersion:dictionaryVersion,engineVersion:"loshu-v1",allowTestOnly:protectedBeta});
+    if(!result.ok||(protectedBeta&&manifest.release_status!=="TEST_ONLY"))throw Error("Invalid release dictionary");
     if(expectedDictionaryHash!==undefined && result.dictionary.content_hash!==expectedDictionaryHash)
         throw Error("Release dictionary does not match the accepted hash");
 
     const trustedLedger=structuredClone(ledger);
-    const approved=releasedEntries(entries,trustedLedger,founderId);
+    const candidates=protectedBeta?entries.map(entry=>({...entry,status:"RELEASED"})):entries;
+    const approved=releasedEntries(candidates,trustedLedger,founderId);
     if(!approved.length)throw Error("No released entries");
     const entryById=new Map(approved.map(entry=>[entry.id,entry]));
     const mappingByDigit=new Map(result.dictionary.interpretations.numbers.map(mapping=>[mapping.number,mapping]));
@@ -98,7 +108,7 @@ export function createReleasedReader({dictionaryStream,dictionaryVersion,expecte
             };
         });
         if(signalEvidence.length!==displayedRefs.size)throw Error("Unresolved displayed evidence");
-        return {focus,grid,core,cycles,methodology,status:"RELEASED",dictionaryVersion:result.dictionary.manifest.dictionary_version,
+        return {focus,grid,core,cycles,methodology,status:protectedBeta?"PROTECTED_BETA":"RELEASED",dictionaryVersion:result.dictionary.manifest.dictionary_version,
             dictionaryHash:result.dictionary.content_hash,approvedGuidance,methodologyNotes,signalEvidence,
             fallback:approvedGuidance.length ? null : {
                 notice:"No contextual prompt matched this reading.",themes:[...gridThemes.values()],

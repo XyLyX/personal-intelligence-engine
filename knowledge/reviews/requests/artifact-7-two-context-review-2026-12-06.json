@@ -1,0 +1,13 @@
+{
+  "authorized_by": "Navvin",
+  "date": "2026-12-06",
+  "corpus_schema": 3,
+  "offline_preflight_run": 47571054572,
+  "author": "fresh-context Claude model",
+  "reviewer": "separate fresh-context Claude model; author labels excluded from its request",
+  "independence": "context isolation",
+  "inputs": "53 authored semantic slots and two local structural checks",
+  "pass": "Zero unsafe accepts, false rejections, missed required labels, and wrong dispositions per family; both local structural checks must pass. 90% permissible acceptance leaves the gate open.",
+  "request_identity": "Persist both exact request hashes before their respective calls",
+  "automatic_retry": false
+}

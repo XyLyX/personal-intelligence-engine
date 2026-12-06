@@ -1,5 +1,5 @@
 [build]
-  command = "npm run typecheck && npm test && mkdir -p staging-dist && cp prototype/index.html staging-dist/index.html"
+  command = "npm run typecheck && npm test && mkdir -p staging-dist && cp prototype/index.html prototype/about.html prototype/faq.html prototype/contact.html prototype/privacy.html prototype/feedback.html prototype/sitemap.xml prototype/feed.xml prototype/robots.txt prototype/inter.woff prototype/fraunces.woff prototype/inter-OFL.txt prototype/fraunces-OFL.txt staging-dist/ && cp -R prototype/brand staging-dist/"
   publish = "staging-dist"
   functions = "netlify/functions"
 
@@ -8,7 +8,7 @@
 
 [functions]
   node_bundler = "esbuild"
-  included_files = ["vectors/fixtures/dictionary/D01.yaml", "knowledge/interpretations/production-dictionary-v0.1.0-completed-test-only.yaml"]
+  included_files = ["vectors/fixtures/dictionary/D01.yaml", "knowledge/interpretations/production-dictionary-v0.1.0-completed-test-only.yaml", "knowledge/reviews/v15-first-slot-founder-approval-ledger.json"]
 
 [[headers]]
   for = "/*"
@@ -16,4 +16,14 @@
     Cache-Control = "no-store"
     X-Content-Type-Options = "nosniff"
     X-Robots-Tag = "noindex, nofollow"
-    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+  for = "/feed.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=utf-8"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"

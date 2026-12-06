@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/artifact-7-development-replay.yml
       - vectors/adapters/semanticNarration.ts
+      - knowledge/reviews/artifact-7-blind-labeling.mjs
       - netlify/functions/reading.mjs
       - netlify.toml
   workflow_dispatch:
@@ -19,6 +20,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - run: node --experimental-strip-types knowledge/reviews/artifact-7-blind-labeling.mjs --preflight
       - run: node --experimental-strip-types knowledge/reviews/artifact-7-blind-labeling.mjs --diagnostic
       - name: Exercise protected endpoint with bundled TEST_ONLY inputs
         env:

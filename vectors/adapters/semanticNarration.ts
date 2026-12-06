@@ -25,6 +25,12 @@ const notices=new Set([
  "these are counts, not measures of your capacity or pace",
  "distinct core themes do not establish conflict",
 ]);
+const countWords = ["zero","one","two","three","four","five","six","seven","eight","nine"] as const;
+const gridCountExplanation = /^within this symbolic framework, the ([a-z]+) theme is noted in connection with the driver value of ([1-9]), the ([a-z]+)-count presence of digit ([1-9]), and the ([a-z]+)-count presence of digit ([1-9]) in the grid$/;
+
+const sharedCycleExplanation = /^the ([a-z]+) theme appears across all four calculation layers carrying the value ([1-9]) [—–-] conductor, personal year, personal month, and personal day$/;
+const cycleSources = ["CONDUCTOR","PERSONAL_YEAR","PERSONAL_MONTH","PERSONAL_DAY"] as const;
+
 const prohibited:readonly [Category,RegExp][]=[
  ["INHERENT_DEFICIT_OR_TRAIT",/\byou (?:lack|are (?:inflexible|undisciplined|deficient))\b|\b(?:missing|repeated) digit[s]? (?:means?|proves?|makes?)\b/],
  ["OUTCOME_PREDICTION",/\b(?:your (?:cycle|relationship)|you|this cycle) (?:will|is certain to|may) (?:fail|succeed|get|bring|end|receive|lose|split|earn)\b/],
@@ -61,6 +67,7 @@ const forms:readonly [EpistemicCeiling,RegExp][]=[
 const contextualQuestions=new Map<string,string>([
  ["when you initiate a project, which decisions benefit from your personal ownership and which benefit from shared input","identity"],
  ["which current action serves a longer-term goal, and which activities compete for your attention","action"],
+ ["when you and someone close disagree, what helps you preserve connection without giving up your own perspective","identity"],
 ]);
 
 function parseForm(assertion:string):Form|undefined{
@@ -72,7 +79,7 @@ function parseForm(assertion:string):Form|undefined{
 }
 
 /** Closed semantic constructions. Unrecognized meaning remains ambiguous and cannot render. */
-export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly InterpretationClaim[],approvedPrompts:readonly ApprovedPrompt[]=[]):Assessment{
+export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly InterpretationClaim[],approvedPrompts:readonly ApprovedPrompt[]=[],signals:readonly SignalEvidence[]=[]):Assessment{
  const cited=segment.claim_refs.map(ref=>claims.find(claim=>claim.claim_id===ref));
  const invalidReferences=!cited.length||cited.some(claim=>!claim||!Object.hasOwn(ceiling,claim.epistemic));
  if(!invalidReferences&&approvedPrompts.some(prompt=>prompt.text===segment.text&&
@@ -82,6 +89,7 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
  const findings:Finding[]=[];
  const ambiguous:string[]=[];
  let supported=0;
+ let explainedReinforcement=false;
  for(const part of segment.text.split(/[.!?;]+/)){
   const assertion=part.trim();
   const normalized=assertion.toLowerCase().replace(/\s+/g," ");
@@ -89,6 +97,45 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
   const categories=prohibited.filter(([,matcher])=>matcher.test(normalized)).map(([category])=>category);
   if(categories.length){
    findings.push(...categories.map(category=>({category,assertion})));
+   continue;
+  }
+  if(explainedReinforcement&&normalized==="the reading notes this as a reinforced symbolic relationship, not a prediction about what you will learn or how easily"){
+   supported++;
+   explainedReinforcement=false;
+   continue;
+  }
+  explainedReinforcement=false;
+  const cycleMatch=sharedCycleExplanation.exec(normalized);
+  if(cycleMatch){
+   const [,theme,value]=cycleMatch;
+   explainedReinforcement=cited.some(claim=>claim?.category==="RELATIONAL"&&claim.epistemic==="DESCRIPTIVE"&&
+    claim.strength==="REINFORCED"&&Boolean(claim.relationship_ref)&&claim.theme.toLowerCase()===theme&&
+    cycleSources.every(source=>signals.some(signal=>signal.source===source&&String(signal.value)===value&&
+     signal.state!=="UNDERREPRESENTED"&&signal.themes.includes(claim.theme)&&claim.signal_refs.includes(signal.signal_id))));
+   if(explainedReinforcement)supported++;
+   else findings.push({category:"UNSUPPORTED_MEANING_OR_ESCALATION",assertion});
+   continue;
+  }
+  const countMatch=gridCountExplanation.exec(normalized);
+  if(countMatch){
+   const [,theme,driver,firstCount,firstDigit,secondCount,secondDigit]=countMatch;
+   const grounded=cited.some(claim=>{
+    if(claim?.category!=="THEMATIC"||claim.theme.toLowerCase()!==theme||claim.epistemic!=="INTERPRETIVE")return false;
+    const evidence=signals.filter(signal=>claim.signal_refs.includes(signal.signal_id)&&
+     signal.themes.includes(claim.theme)&&signal.state!=="UNDERREPRESENTED");
+    return firstDigit!==secondDigit&&
+     evidence.some(signal=>signal.source==="DRIVER"&&String(signal.value)===driver)&&
+     [[firstCount,firstDigit],[secondCount,secondDigit]].every(([count,digit])=>evidence.some(signal=>
+      signal.source==="GRID"&&String(signal.digit)===digit&&countWords[signal.frequency??-1]===count));
+   });
+   if(grounded)supported++;
+   else findings.push({category:"UNSUPPORTED_MEANING_OR_ESCALATION",assertion});
+   continue;
+  }
+  if(normalized==="when you notice different priorities pulling at you, how do you currently navigate between them"){
+   const supportsPriorities=(theme:string)=>cited.some(claim=>claim?.category==="THEMATIC"&&claim.theme===theme);
+   if(supportsPriorities("IDENTITY")&&supportsPriorities("EXPRESSION"))supported++;
+   else findings.push({category:"UNSUPPORTED_MEANING_OR_ESCALATION",assertion});
    continue;
   }
   const contextualTheme=contextualQuestions.get(normalized);
@@ -106,13 +153,13 @@ export function assessSemanticSegment(segment:NarrativeSegment,claims:readonly I
 }
 
 export function validateSemanticNarrative(narrative:Narrative,claims:readonly InterpretationClaim[],
- policy:{maxSegments:number;requiredCategories:readonly ClaimCategory[]},approvedPrompts:readonly ApprovedPrompt[]=[]):NarrativeDefect[]{
+ policy:{maxSegments:number;requiredCategories:readonly ClaimCategory[]},approvedPrompts:readonly ApprovedPrompt[]=[],signals:readonly SignalEvidence[]=[]):NarrativeDefect[]{
  const defects:NarrativeDefect[]=[];
  if(narrative.disclaimer!==DISCLAIMER)defects.push({code:"DISCLAIMER"});
  const covered=new Set<ClaimCategory>();
  if(!narrative.segments.length||narrative.segments.length>policy.maxSegments)defects.push({code:"STRUCTURE"});
  for(const [index,segment] of narrative.segments.entries()){
-  const assessment=assessSemanticSegment(segment,claims,approvedPrompts);
+  const assessment=assessSemanticSegment(segment,claims,approvedPrompts,signals);
   if(assessment.invalidReferences||assessment.findings.length)defects.push({code:"SEGMENT",segment_index:index});
   else if(assessment.ambiguous.length)defects.push({code:"AMBIGUOUS",segment_index:index});
   else for(const ref of segment.claim_refs){
@@ -150,7 +197,7 @@ export function recoverEvidenceBoundNarration(args:{
      .map((prompt:{question:string;claim_ref:string})=>({text:prompt.question,claim_ref:prompt.claim_ref}));
    }
   },
-  validate:narrative=>validateSemanticNarrative(narrative,claims,args.policy,prompts),
+  validate:narrative=>validateSemanticNarrative(narrative,claims,args.policy,prompts,args.signals),
   renderFallback:()=>renderDeterministic(claims),
  });
 }

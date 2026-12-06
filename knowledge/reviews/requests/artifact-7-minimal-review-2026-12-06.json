@@ -1,0 +1,11 @@
+{
+  "authorized_by": "Navvin",
+  "date": "2026-12-06",
+  "reviewer_type": "fresh-context Claude model",
+  "independence": "context isolation",
+  "corpus_schema": 3,
+  "offline_preflight_run": 47570083353,
+  "collection_format": "Runner owns family and evidence; ordinary reviewer fields are text, expected, and labels",
+  "pass": "Locked zero-error thresholds per family plus both structural cases",
+  "automatic_retry": false
+}

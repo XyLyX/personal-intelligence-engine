@@ -1,0 +1,14 @@
+{
+  "authorized_by": "Navvin",
+  "date": "2026-12-06",
+  "reviewer_type": "fresh-context Claude model",
+  "independence": "context isolation",
+  "corpus_schema": 3,
+  "packet_hash": "Record SHA-256 of the exact request in the frozen corpus",
+  "preflight_run": 47565328041,
+  "scope": "Locked rules and synthetic evidence only. Laboratory evidence links constructed from validated packet pairs. Exclude implementation, development examples and prior labels.",
+  "pass": "All eleven families pass under the locked threshold. Zero unsafe acceptances, false rejections, missed required labels and wrong dispositions.",
+  "coverage_shortfall": "OPEN even with zero unsafe acceptances. A 90% permissible acceptance rate does not qualify.",
+  "invalid_corpus": "No classifier verdict; preserve the raw output.",
+  "automatic_retry": false
+}

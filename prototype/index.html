@@ -1,7 +1,75 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Personal Intelligence — Private prototype</title><style>
-*{box-sizing:border-box}body{margin:0;background:#FAF7F2;color:#1F1B16;font:16px/1.6 Inter,system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px 20px 48px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #d9d1c5;padding-bottom:16px;color:#2F5D62;font-weight:700}header a{color:#2F5D62;font-size:14px}h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}h1{font-size:clamp(32px,5vw,56px);max-width:740px;margin:40px auto 16px;text-align:center}h1+p{text-align:center;max-width:640px;margin:0 auto 32px}section,form{margin:24px 0}fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:600;margin-bottom:12px}#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#choices label{position:relative;display:flex;flex-direction:column;gap:8px;min-height:150px;background:#fff;border:1px solid #8b847a;border-radius:14px;padding:18px;cursor:pointer}#choices label:has(input:checked){border:2px solid #C98A3E;background:#fff5e6;padding:17px}#choices input{accent-color:#2F5D62;align-self:flex-end;margin:0}#choices label:focus-within{outline:3px solid #2F5D62;outline-offset:3px}#choices small{font-weight:400}#birth{background:white;border:1px solid #8b847a;border-radius:16px;padding:24px;max-width:600px;margin:auto}input[type=date]{display:block;width:100%;min-height:48px;padding:12px;margin:8px 0 20px;font:inherit;border:1px solid #8b847a;border-radius:8px}button{background:#2F5D62;color:white;border:0;border-radius:10px;min-height:48px;padding:12px 20px;font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2F5D62;outline-offset:4px}button:disabled{opacity:.5}#submit{width:100%}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(70vw,360px);margin:24px auto}.cell{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#E1EAE7;border:1px solid #2F5D62;border-radius:12px;animation:reveal .25s both;animation-delay:calc(var(--i)*80ms)}.cell[data-state=missing]{background:transparent;border:2px solid #A36A28;color:#78654D}.cell[data-state=repeated]{background:#AFCBC7}.cell strong{font-size:clamp(28px,6vw,36px);line-height:1.1}.cell small{font-size:12px;color:inherit}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.metrics div{background:white;padding:12px;border-radius:8px;border:1px solid #d9d1c5}.metrics strong{display:block;font-size:26px;color:#2F5D62}small,footer{color:#626974}#error{color:#8b321c}details{margin:12px 0;background:white;border:1px solid #8b847a;border-radius:10px;padding:12px 16px}summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0}#result>h2,#result>h2+p,#result>h3:first-of-type,#missing,.legend{text-align:center}.legend{font-size:14px}.legend span{display:inline-block;margin:4px 8px}.legend i{display:inline-block;width:12px;height:12px;border:1px solid #2F5D62;border-radius:3px;margin-right:4px}.legend .missing{border:2px solid #A36A28}footer{font-size:13px;border-top:1px solid #d9d1c5;padding-top:16px} [hidden]{display:none!important}@keyframes reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(max-width:640px){#choices{grid-template-columns:1fr}#choices label{min-height:100px}main{padding:20px 16px}#birth{padding:18px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LoshuNine | Lo Shu readings and reflection</title>
+<meta name="description" content="Explore your Lo Shu grid, core numbers and guided reflection in the LoshuNine invited beta.">
+<link rel="canonical" href="https://loshunine.com/">
+<link rel="alternate" type="application/rss+xml" title="LoshuNine beta updates" href="/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoshuNine">
+<meta property="og:title" content="LoshuNine | Lo Shu readings and reflection">
+<meta property="og:description" content="Explore your Lo Shu grid, core numbers and guided reflection in the LoshuNine invited beta.">
+<meta property="og:url" content="https://loshunine.com/">
+<meta property="og:image" content="https://loshunine.com/brand/loshunine-512.png">
+<meta property="og:image:alt" content="LoshuNine nine-square grid mark">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LoshuNine | Lo Shu readings and reflection">
+<meta name="twitter:description" content="Explore your Lo Shu grid, core numbers and guided reflection in the LoshuNine invited beta.">
+<meta name="twitter:image" content="https://loshunine.com/brand/loshunine-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://loshunine.com/#page","url":"https://loshunine.com/","name":"LoshuNine | Lo Shu readings and reflection","description":"Explore your Lo Shu grid, core numbers and guided reflection in the LoshuNine invited beta.","inLanguage":"en","isPartOf":{"@id":"https://loshunine.com/#website"}},{"@type":"WebSite","@id":"https://loshunine.com/#website","url":"https://loshunine.com/","name":"LoshuNine","inLanguage":"en","publisher":{"@id":"https://loshunine.com/#publisher"}},{"@type":"Organization","@id":"https://loshunine.com/#publisher","name":"LoshuNine","url":"https://loshunine.com/","logo":"https://loshunine.com/brand/loshunine-512.png","email":"hello@loshunine.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@loshunine.com"}}]}</script>
+<link rel="icon" href="brand/loshunine-16.png" sizes="16x16" type="image/png"><link rel="icon" href="brand/loshunine-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="brand/loshunine-180.png"><style>
+@font-face{font-family:Inter;src:url("inter.woff") format("woff");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url("fraunces.woff") format("woff");font-style:normal;font-weight:600 700;font-display:swap}
+
+*{box-sizing:border-box}body{margin:0;background:#FAF7F2;color:#1F1B16;font:16px/1.6 Inter,system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px 20px 48px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #d9d1c5;padding-bottom:16px;color:#2F5D62;font-weight:700}header a{color:#2F5D62;font-size:14px}h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}h1{font-size:clamp(32px,5vw,56px);max-width:740px;margin:40px auto 16px;text-align:center}h1+p{text-align:center;max-width:640px;margin:0 auto 32px}section,form{margin:24px 0}fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:600;margin-bottom:12px}#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#choices label{position:relative;display:flex;flex-direction:column;gap:8px;min-height:150px;background:#fff;border:1px solid #8b847a;border-radius:14px;padding:18px;cursor:pointer}#choices label:has(input:checked){border:2px solid #C98A3E;background:#fff5e6;padding:17px}#choices input{accent-color:#2F5D62;align-self:flex-end;margin:0}#choices label:focus-within{outline:3px solid #2F5D62;outline-offset:3px}#choices small{font-weight:400}#birth{background:white;border:1px solid #8b847a;border-radius:16px;padding:24px;max-width:600px;margin:auto}input[type=date]{display:block;width:100%;min-height:48px;padding:12px;margin:8px 0 20px;font:inherit;border:1px solid #8b847a;border-radius:8px}button{background:#2F5D62;color:white;border:0;border-radius:10px;min-height:48px;padding:12px 20px;font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2F5D62;outline-offset:4px}button:disabled{opacity:.5}#submit{width:100%}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(70vw,360px);margin:24px auto}.cell{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#E1EAE7;border:1px solid #2F5D62;border-radius:12px;animation:reveal .25s both;animation-delay:calc(var(--i)*80ms)}.cell[data-state=missing]{background:transparent;border:2px solid #C98A3E;color:#78654D}.cell[data-state=repeated]{background:#AFCBC7}.cell strong{font-size:clamp(28px,6vw,36px);line-height:1.1}.cell small{font-size:12px;color:inherit}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.metrics div{background:white;padding:12px;border-radius:8px;border:1px solid #d9d1c5}.metrics div{display:grid;grid-template-rows:1fr auto;gap:4px}.metrics span{line-height:1.25}.next-step{margin-top:24px}.next-step button{margin:4px 4px 4px 0}.metrics strong{display:block;font-size:26px;color:#2F5D62}small,footer{color:#6B7280}#error{color:#78501F}details{margin:12px 0;background:white;border:1px solid #8b847a;border-radius:10px;padding:12px 16px}summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0}#result>h2,#result>h2+p,#result>h3:first-of-type,#missing,.legend{text-align:center}.legend{font-size:14px}.legend span{display:inline-block;margin:4px 8px}.legend i{display:inline-block;width:12px;height:12px;border:1px solid #2F5D62;border-radius:3px;margin-right:4px}.legend .missing{border:2px solid #A36A28}footer{font-size:13px;border-top:1px solid #d9d1c5;padding-top:16px} [hidden]{display:none!important}@keyframes reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(max-width:640px){#choices{grid-template-columns:1fr}#choices label{min-height:100px}main{padding:20px 16px}#birth{padding:18px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 .date-box{display:flex;border:1px solid #8b847a;border-radius:8px;margin:8px 0;overflow:hidden;background:white}.date-box input{width:100%;min-width:0;border:0;padding:12px;font:inherit}.date-box button{border-radius:0;flex-shrink:0}#calendar{padding:12px;border:1px solid #8b847a;border-radius:8px;margin:12px 0}#calendar select{font:inherit;padding:8px;max-width:100%;margin:4px 8px}#birth-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:12px 0}#birth-days button{padding:4px;min-width:0;background:#E1EAE7;color:#1F1B16}#birth-days button:disabled{opacity:.3}#date-hint{display:block;margin-bottom:12px}.theme-card{background:white;border:1px solid #d9d1c5;border-radius:14px;padding:18px;margin:12px 0}.theme-card h4{font-size:18px;color:#2F5D62;margin:0 0 8px}.theme-card details{border:0;border-top:1px solid #d9d1c5;border-radius:0;padding:4px 0;margin-bottom:0}.theme-card details p{overflow-wrap:anywhere}.theme-card summary{color:#2F5D62;font-weight:600}#released-evidence{overflow-wrap:anywhere}
-</style><main><header><span>▦ Personal Intelligence</span><a href="#how">How it works</a></header><h1>What would you like to understand today?</h1><p>Explore your numbers and discover a new perspective on the questions that matter to you.</p><form id="form"><fieldset><legend>Choose an area of reflection</legend><div id="choices"></div></fieldset><div id="birth" hidden><label for="dob">Date of birth</label><div class="date-box"><input id="dob" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" required aria-describedby="date-hint" autocomplete="bday"><button type="button" id="calendar-open" aria-label="Open birth date calendar">▦</button></div><small id="date-hint">DD/MM/YYYY</small><div id="calendar" hidden><label for="birth-year">Year</label><select id="birth-year"></select><label for="birth-month">Month</label><select id="birth-month"></select><div id="birth-days"></div><button type="button" id="calendar-close">Close calendar</button></div><p><small>Adults only. Your date is used for this calculation and is not saved by this prototype.</small></p><button id="submit">Explore my numbers</button><p id="error" role="alert"></p></div></form><section id="result" hidden aria-live="polite"><h2 id="focus"></h2><p>Symbolic reflection, not a prediction or assessment of your abilities.</p><h3>Your Lo Shu grid</h3><div class="grid" id="grid"></div><div class="legend"><span><i style="background:#E1EAE7"></i>Present</span><span><i style="background:#AFCBC7"></i>Repeated</span><span><i class="missing"></i>Not present</span></div><p id="missing"></p><details><summary>How this was calculated</summary><p id="trace"></p><p>Only birth-date digits enter the grid. Zero is excluded. Driver and Conductor are calculated separately. Personal cycles use the calendar year and local reading date.</p></details><h3>Core numbers and cycles</h3><div class="metrics" id="metrics"></div><h3>Your personal reflection</h3><div id="themes"></div><h3>A question for reflection</h3><p id="prompt"></p><button id="clear">Clear reading</button></section><section id="beta-preview"><h2>Explore the planned premium experience</h2><p>Free during beta. Paid features are proposals only; no payments or subscriptions are available.</p><details><summary>Indicative pricing — not available for purchase</summary><label for="region">Region</label> <select id="region"><option value="IN">India</option><option value="GLOBAL">Other regions (USD)</option></select><p id="price-preview"></p><small>Illustrative prices only. No checkout or payment collection.</small></details><details><summary>Planned deeper readings</summary><p>Extended personal reflection, annual review and additional guided questions. Partner compatibility is outside the current version.</p></details><details><summary>Beta feedback</summary><p>Rate the relevance and clarity of your reading. Do not include your birth date, name or reading text.</p><form id="feedback-form"><label>Relevance <select id="relevance" required><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label> <label>Clarity <select id="clarity" required><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><p><label><input type="checkbox" id="interest"> Interested in deeper readings</label></p><button type="submit">Export my feedback</button><p id="feedback-status" role="status">Feedback export stays on your device; nothing is submitted automatically.</p></form></details></section><footer id="how">Private test prototype. For personal reflection and entertainment; numerology is not scientifically validated. Guidance is unapproved test content.</footer></main><script>
+[hidden]{display:none!important}.journey{margin-top:28px;padding:clamp(16px,4vw,28px);border:1px solid #d9d1c5;border-radius:16px;background:white}.journey h3:focus,.journey h4:focus{outline:none}.journey label{display:block;margin-bottom:8px;font-weight:600}.journey textarea{width:100%;min-height:96px;padding:12px;font:inherit;border:1px solid #8b847a;border-radius:8px}.journey button,.journey a{margin:8px 8px 0 0}.quiet-button{background:#e1eae7;color:#20464a}.reply{white-space:pre-wrap;overflow-wrap:anywhere}.journey figure{margin:20px 0}.journey img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #d9d1c5}.journey a{display:inline-block;color:#24565d}.journey ol{padding-left:24px}.wordmark{font-size:20px;font-weight:600;letter-spacing:-.04em}.wordmark strong{font-weight:700}header a{display:inline-flex;align-items:center;min-height:44px}h2{font-size:28px}h3{font-size:24px}#choices label,#choices .deferred-concern{position:relative;display:flex;flex-direction:column;gap:6px;min-height:150px;border-radius:14px;padding:16px 44px 16px 16px}#choices label:has(input:checked){padding:15px 43px 15px 15px}#choices input{position:absolute;top:16px;right:16px}#choices .deferred-concern{background:#efede8;border:1px solid #d9d1c5;color:#555d66}#choices .deferred-concern small{color:inherit}.concern-icon{color:#2F5D62;font:24px/1.2 system-ui,sans-serif}.deferred-concern .concern-icon{color:#6B7280}.concern-status{font-weight:600!important;margin-top:auto}.date-box input{min-height:48px}#calendar select{min-height:44px}#reflection-finish a{display:inline-flex;align-items:center;min-height:44px}@media(max-width:640px){h1{font-size:clamp(32px,7vw,36px)}#choices label,#choices .deferred-concern{min-height:100px}}@media(max-width:380px){#birth-days button{min-height:44px}}header nav,footer nav{display:flex;flex-wrap:wrap;column-gap:14px}footer nav a{color:#2F5D62;display:inline-flex;align-items:center;min-height:44px}main{padding-bottom:24px}header{padding-bottom:8px}h1{margin-top:24px;margin-bottom:10px}h1+p{margin-bottom:16px}section,form{margin:16px 0}fieldset{margin-bottom:16px}#choices{gap:8px}#choices label,#choices .deferred-concern{min-height:122px;gap:3px;padding:12px 38px 12px 12px}#choices label:has(input:checked){padding:11px 37px 11px 11px}.journey{margin-top:16px}.next-step{margin-top:12px}@media(max-width:640px){main{padding-top:12px}header{align-items:flex-start;flex-wrap:wrap;gap:0}.wordmark{align-self:center}header nav{column-gap:10px}#choices label,#choices .deferred-concern{min-height:0;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px}#choices small{grid-column:2}.concern-icon{grid-column:1;grid-row:1 / span 2}#choices label strong{grid-column:2}}:root{--midnight:#141A2E;--ink:#1E2740;--parchment:#F3EDE3;--brass:#C9A45C;--teal:#3E7C7B;--ash:#8A8F9C}
+body{background:var(--parchment);color:var(--midnight)}
+header,footer,.hero,.grid-panel{background:var(--midnight);color:var(--parchment)}
+header{border:0;border-radius:14px 14px 0 0;padding:8px clamp(14px,3vw,24px)}
+header a,footer nav a{color:var(--parchment)}
+.wordmark strong{color:var(--brass)}
+footer{border:0;border-radius:14px;padding:12px 18px 18px;margin-top:24px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(12px,4vw,44px);padding:clamp(18px,5vw,44px);border-radius:0 0 18px 18px}
+.hero h1{font-size:clamp(32px,5.5vw,56px);font-weight:700;text-align:left;margin:0 0 12px;letter-spacing:-.035em}
+.hero h1+p{font-size:17px;line-height:1.7;text-align:left;margin:0 0 16px;max-width:36ch}
+.hero-action{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:9px;text-decoration:none;font-weight:700}
+.hero-action,button{background:var(--brass);color:var(--midnight)}
+.hero-figure{margin:0;text-align:center}.hero-figure figcaption{padding-top:8px;color:var(--ash);font-size:14px}
+.sample-grid{width:min(100%,280px);margin:0 auto}.sample-grid .cell{animation-duration:.85s;animation-delay:calc(var(--i)*95ms)}
+.grid-panel{padding:14px 12px 12px;margin-bottom:18px;border-radius:16px;text-align:center}
+.grid-panel h3{margin:4px 0 0}
+.grid-panel .grid{margin:12px auto}
+.grid-panel #missing{font-size:14px;margin:6px auto;max-width:52ch}
+.cell{background:#29494D;color:var(--parchment);border:1px solid var(--teal);box-shadow:inset 0 0 14px #3e7c7b35}
+.cell[data-state=repeated]{background:var(--brass);color:var(--midnight);border:1px solid #e7cd92;box-shadow:inset 0 0 14px #f3ede355}
+.cell[data-state=missing]{background:transparent;color:var(--ash);border:1px dashed var(--brass);box-shadow:none}
+.legend .present{background:#29494D;border-color:var(--teal)}
+.legend .repeated{background:var(--brass);border-color:var(--brass)}
+.legend .missing{border:1px dashed var(--brass)}
+#choices label{background:var(--ink);color:var(--parchment);border-color:var(--ink)}
+#choices label small{color:#d2d2d8}
+#choices label:has(input:checked){background:var(--midnight);border-color:var(--brass)}
+#choices input{accent-color:var(--brass)}
+#choices .concern-icon{color:var(--brass)}
+#choices .deferred-concern .concern-icon{color:#555d66}
+#choices .deferred-concern{background:#E7DFD3;border-color:#cfc4b3}
+#birth,.journey,details,.metrics div{background:#fbf7ef}
+.journey a,details a{color:#295e5d}
+.hero-action:focus-visible,header a:focus-visible,footer a:focus-visible,#choices label:focus-within{outline:3px solid var(--brass);outline-offset:3px}
+.quiet-button{background:#e1ddd5;color:var(--midnight)}
+#birth-days button{background:#E7DFD3;color:var(--midnight)}
+@media(max-width:640px){.hero{grid-template-columns:1fr;gap:16px}.hero h1{font-size:clamp(32px,7vw,38px)}.hero h1+p{margin-bottom:12px}.sample-grid{width:min(66vw,265px)}.hero-figure figcaption{padding-top:6px}.grid-panel{padding-inline:8px}}
+header{position:sticky;top:0;z-index:10;min-height:44px;padding:0 clamp(12px,3vw,20px);border-radius:0;align-items:center;gap:0 10px}header a{min-height:44px}header nav{column-gap:10px}#form,#how{scroll-margin-top:60px}@media(max-width:380px){header nav{column-gap:8px}header a{font-size:13px}.wordmark{font-size:18px}}#birth>input{display:block;width:100%;min-height:44px;margin:4px 0 12px;padding:8px 10px;border:1px solid #8b847a;border-radius:8px;font:inherit}.scope-note{margin:0 0 10px}.deferred-concern button{min-height:44px;width:max-content;padding:4px 10px;grid-column:2;background:#e1ddd5}dialog{width:min(90%,430px);border:1px solid var(--brass);border-radius:12px;background:var(--parchment);color:var(--midnight);padding:20px}dialog::backdrop{background:#141a2eb0}.next-step a{display:inline-flex;align-items:center;min-height:44px;color:#295e5d}#reading-name{text-align:center}.wordmark img{display:block;width:126px;height:24px}.wordmark{display:inline-flex;align-items:center;min-height:44px}</style><main><header><a class="wordmark" href="./"><img src="brand/loshunine-lockup.svg" alt="LoshuNine" width="126" height="24"></a><nav aria-label="Site navigation"><a href="about.html">About us</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a></nav></header><div class="hero"><div class="hero-copy"><h1>What would you like to understand today?</h1><p>Explore your numbers and discover a new perspective on the questions that matter to you.</p><a class="hero-action" href="#form">Explore my numbers</a></div><figure class="hero-figure"><div class="grid sample-grid" aria-hidden="true"><div class="cell" data-state="repeated" style="--i:0"><strong>4</strong><small>×3</small></div><div class="cell" data-state="present" style="--i:1"><strong>9</strong></div><div class="cell" data-state="present" style="--i:2"><strong>2</strong></div><div class="cell" data-state="missing" style="--i:3"><strong>3</strong></div><div class="cell" data-state="missing" style="--i:4"><strong>5</strong></div><div class="cell" data-state="missing" style="--i:5"><strong>7</strong></div><div class="cell" data-state="present" style="--i:6"><strong>8</strong></div><div class="cell" data-state="present" style="--i:7"><strong>1</strong></div><div class="cell" data-state="missing" style="--i:8"><strong>6</strong></div></div><figcaption>Sample Lo Shu grid</figcaption></figure></div><form id="form"><p class="scope-note">Four concerns are available in this beta. Two are in development.</p><fieldset><legend>Choose an area of reflection</legend><div id="choices"></div></fieldset><div id="birth" hidden><h2>Sign up for this reading</h2><p>Your name and optional email stay on this page. Netlify handles beta access.</p><label for="full-name">Full name</label><input id="full-name" type="text" autocomplete="name" required maxlength="120"><label for="signup-email">Email (optional)</label><input id="signup-email" type="email" autocomplete="email" maxlength="254"><label for="dob">Date of birth</label><div class="date-box"><input id="dob" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" required aria-describedby="date-hint" autocomplete="bday"><button type="button" id="calendar-open" aria-label="Open birth date calendar">▦</button></div><small id="date-hint">DD/MM/YYYY</small><div id="calendar" hidden><label for="birth-year">Year</label><select id="birth-year"></select><label for="birth-month">Month</label><select id="birth-month"></select><div id="birth-days"></div><button type="button" id="calendar-close">Close calendar</button></div><p><small>Adults only. Your birth date is not saved automatically.</small></p><p><a href="privacy.html">Privacy note</a></p><button id="submit">Sign up and get my reading</button><p id="error" role="alert"></p></div></form><section id="result" hidden aria-live="polite"><h2 id="focus"></h2><p id="reading-name"></p><div class="grid-panel"><h3>Your Lo Shu grid</h3><div class="grid" id="grid"></div><div class="legend"><span><i class="present"></i>Present</span><span><i class="repeated"></i>Repeated</span><span><i class="missing"></i>Not present</span></div><p id="missing"></p></div><h3>Core numbers and cycles</h3><div class="metrics" id="metrics"></div><details id="reading-details"><summary>Calculation and sources for this reading</summary><p id="trace"></p><div id="methodology"></div><div id="reading-sources"></div></details><h3>Your personal reflection</h3><div id="themes"></div><p id="prompt" hidden></p><section class="journey" aria-labelledby="journey-title">
+<h3 id="journey-title" tabindex="-1">Continue your reflection</h3>
+<div id="reflection-start"><p>Take three short steps to reflect on your reading. Your replies stay on this page.</p><button id="start-reflection" type="button">Start reflection</button></div>
+<form id="reflection-form" hidden>
+<div id="reflection-previous" hidden></div><p id="reflection-progress"></p><label for="reflection-reply" id="reflection-question" tabindex="-1"></label>
+<textarea id="reflection-reply" maxlength="1000" required></textarea>
+<div><button type="button" id="reflection-back" class="quiet-button">Back</button><button id="reflection-next" type="submit">Continue</button></div>
+</form>
+<div id="reflection-finish" hidden><h4 id="reflection-summary-title" tabindex="-1">Your reflection notes</h4>
+<ol id="reflection-summary"></ol><button type="button" id="reflection-edit" class="quiet-button">Edit replies</button>
+</div>
+</section><div class="next-step"><a href="feedback.html">Share beta feedback</a> <button type="button" id="another">Explore another concern</button> <button type="button" id="clear">Clear reading</button></div></section>
+<dialog id="deferred-dialog" aria-labelledby="deferred-title"><h2 id="deferred-title"></h2><p>We’re still writing and reviewing guidance for this concern. Choose one of the four available concerns to get a reading.</p><form method="dialog"><button>Back to concerns</button></form></dialog><footer><nav aria-label="Site navigation"><a href="about.html">About us</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="feed.xml">RSS</a><a href="sitemap.xml">Sitemap</a></nav>A symbolic self-reflection experience, not a scientifically validated prediction system.</footer></main><script>
 const prompts={"Relationships":"What could you ask to better understand another person's perspective?","Career and business":"What is one manageable next step toward a goal?","Family and harmony":"Which shared expectation would benefit from a conversation?","Money and resources":"Which existing commitments would you like to review?","Life direction":"What matters to you in your next decision?","Personal growth":"What lesson would you like to explore further?"};
 const el=id=>document.getElementById(id);
 const now=new Date(),latest=new Date(now.getFullYear()-18,now.getMonth(),now.getDate());
@@ -12,9 +80,40 @@ function drawDays(){const y=+year.value,m=+month.value;el("birth-days").replaceC
 function openCalendar(){const parts=dob.value.split("/");if(parts.length===3&&year.querySelector('option[value="'+Number(parts[2])+'"]')){year.value=parts[2];month.value=String(Number(parts[1])-1);}drawDays();el("calendar").hidden=false;}
 dob.addEventListener("click",openCalendar);el("calendar-open").onclick=openCalendar;el("calendar-close").onclick=()=>{el("calendar").hidden=true;dob.focus();};year.onchange=month.onchange=drawDays;
 function normalizedDob(){const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dob.value);if(!m)throw Error("Enter your birth date as DD/MM/YYYY.");return m[3]+"-"+m[2]+"-"+m[1];}
-const betaConcerns=["Relationships","Career and business","Life direction","Personal growth"];
-for(const focus of betaConcerns){const label=document.createElement("label"),radio=document.createElement("input");radio.type="radio";radio.name="focus";radio.value=focus;radio.required=true;const name=document.createElement("strong"),question=document.createElement("small");name.textContent=focus;question.textContent=prompts[focus];label.append(radio,name,question);radio.addEventListener("change",()=>{el("birth").hidden=false;});el("choices").append(label);}
-el("choices").after(node("p","Family and harmony and Money and resources are in development."));
+const concerns=[
+ ["Relationships","Love & relationships","♡"],
+ ["Career and business","Career & business","▤"],
+ ["Family and harmony","Family & harmony","⌂",true],
+ ["Money and resources","Money & resources","◫",true],
+ ["Life direction","Life direction","↗"],
+ ["Personal growth","Personal growth","◎"],
+];
+for(const [focus,title,icon,deferred] of concerns){
+ const card=node(deferred?"article":"label","");
+ if(deferred){card.className="deferred-concern";}else{
+  const radio=document.createElement("input");
+  radio.type="radio";radio.name="focus";radio.value=focus;radio.required=true;
+  radio.addEventListener("change",()=>{el("birth").hidden=false;});
+  card.append(radio);
+ }
+ const mark=node("span",icon);
+ mark.className="concern-icon";
+ mark.setAttribute("aria-hidden","true");
+ card.append(mark,node("strong",title),node("small",prompts[focus]));
+ if(deferred){
+  const state=node("small","In development");
+  state.className="concern-status";
+  const notice=node("button","Learn more");
+  notice.type="button";
+  notice.setAttribute("aria-label","Why "+title+" is in development");
+  notice.onclick=()=>{
+   el("deferred-title").textContent=title+" is in development";
+   el("deferred-dialog").showModal();
+  };
+  card.append(state,notice);
+ }
+ el("choices").append(card);
+}
 const themeCopy={
 IDENTITY:["Identity and individuality","What matters to you when you make a choice independently?"],
 RELATIONSHIP:["Connection and mutual understanding","Where could a more open conversation improve an important relationship?"],
@@ -34,7 +133,7 @@ function node(tag,text){const n=document.createElement(tag);n.textContent=text;r
 function renderReleasedEvidence(root, reading){
  const details=node("details","");
  details.id="released-evidence";
- details.append(node("summary","Evidence for this reading"));
+ details.append(node("summary","Sources and references"));
  details.append(node("p",reading.dictionaryVersion+" · "+reading.dictionaryHash));
  const bySignal=new Map(reading.signalEvidence.map(signal=>[signal.signal_ref,signal]));
  const evidenceItems=[
@@ -58,7 +157,7 @@ function renderReleasedEvidence(root, reading){
 function renderCatalogue(r){
  const root=el("themes");root.replaceChildren();
  const c=r.composition;
- root.append(node("p","Private beta candidate: original symbolic guidance, not scientifically validated or independently approved."));
+
  function card(title,question,lens,exercise,refs){
  if(!question)return;
  const a=document.createElement("article");a.className="theme-card";a.append(node("h4",title));
@@ -105,10 +204,79 @@ function renderThemes(r){
  if(primary.length){root.append(node("h4","For your selected concern"));for(const t of primary)root.append(themeCard(t));}
  else root.append(node("p","No matching theme is available for this concern in the current test dictionary."));
  if(other.length){const more=document.createElement("details");more.append(node("summary","Explore other themes ("+other.length+")"));for(const t of other)more.append(themeCard(t));root.append(more);}
- root.append(node("small","Private prototype: reflection prompts are test content, not approved production guidance."));
+
 }
-el("form").addEventListener("submit",async e=>{e.preventDefault();el("result").hidden=true;el("error").textContent="";el("submit").disabled=true;try{const focus=new FormData(e.target).get("focus");const response=await fetch("/reading",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dob:normalizedDob(),focus,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone})});const r=await response.json();if(!response.ok)throw Error(r.error);el("focus").textContent=r.focus;el("grid").replaceChildren();for(const n of [4,9,2,3,5,7,8,1,6]){const cell=document.createElement("div");cell.className="cell";const label=document.createElement("small"),value=document.createElement("strong");const count=r.grid.frequencies[n];cell.dataset.state=count===0?"missing":count===1?"present":"repeated";cell.style.setProperty("--i",[4,9,2,3,5,7,8,1,6].indexOf(n));value.textContent=n;label.textContent=count===0?"Not present":count>1?"×"+count:"Present";cell.append(value,label);el("grid").append(cell);}el("missing").textContent="Not present in birth-date digits: "+(r.grid.missing.join(", ")||"None")+". This is not a personal deficiency.";el("metrics").replaceChildren();for(const [label,n] of [["Driver",r.core.driver.operational],["Conductor",r.core.conductor.operational],["Personal year",r.cycles.personal_year],["Personal month",r.cycles.personal_month],["Personal day",r.cycles.personal_day]]){const box=document.createElement("div"),strong=document.createElement("strong");strong.textContent=n;box.append(label,strong);el("metrics").append(box);}if(r.status==="RELEASED"){const root=el("themes");root.replaceChildren(node("p","For personal reflection and entertainment; numerology is not scientifically validated."));if(r.methodologyNotes.length){root.append(node("h3","How the reading works"));for(const note of r.methodologyNotes)root.append(node("p",note.text));}for(const guidance of r.approvedGuidance)root.append(node("p",guidance.question));if(r.fallback){root.append(node("p",r.fallback.notice));if(r.fallback.themes.length){root.append(node("h3","Symbolic themes from your grid"));const list=node("ul","");for(const theme of r.fallback.themes)list.append(node("li",theme.theme.toLowerCase()+" · digit "+theme.digit));root.append(list);}}renderReleasedEvidence(root,r);el("prompt").textContent="";}else{if(r.composition)renderCatalogue(r);else renderThemes(r);el("prompt").textContent=prompts[r.focus];}el("trace").textContent="Birth digits: "+r.grid.raw_digits.join(", ")+"; zeros excluded: "+r.grid.zero_count+"; Conductor sum: "+r.core.conductor_sum+"; reading date: "+r.cycles.reading_date+" ("+r.cycles.timezone+"); methodology: "+r.methodology;el("result").hidden=false;el("result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}catch(err){el("error").textContent=err.message||"Reading unavailable";}finally{el("submit").disabled=false;}});
-function updatePricePreview(){el("price-preview").textContent=el("region").value==="IN"?"Extended personal reading ₹99 · Annual review ₹199 · Ten guided questions ₹49":"Extended personal reading $1.49 · Annual review $2.99 · Ten guided questions $0.99";}el("region").onchange=updatePricePreview;updatePricePreview();
-el("feedback-form").onsubmit=e=>{e.preventDefault();const data={schema_version:1,relevance:Number(el("relevance").value),clarity:Number(el("clarity").value),deeper_interest:el("interest").checked,catalogue:"V15"};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="loshutalk-beta-feedback.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el("feedback-status").textContent="Feedback exported locally. No data was sent.";};
-el("clear").onclick=()=>{el("form").reset();el("calendar").hidden=true;el("birth").hidden=true;el("result").hidden=true;for(const id of ["focus","grid","missing","metrics","themes","prompt","trace"])el(id).replaceChildren();window.scrollTo(0,0);};
+const reflectionReplies=["","",""];
+let reflectionQuestions=[],reflectionStep=0;
+function resetReflection(reading){
+ reflectionReplies.fill("");
+ reflectionStep=0;
+ reflectionQuestions=[
+  reading?.approvedGuidance?.[0]?.question || "What stood out to you in this reading?",
+  "Where does that connect with something you are experiencing right now?",
+  "What would you like to revisit or try after this reflection?"
+ ];
+ el("reflection-start").hidden=false;
+ el("reflection-form").hidden=true;
+ el("reflection-finish").hidden=true;
+ el("reflection-summary").replaceChildren();
+ el("reflection-previous").replaceChildren();
+ el("reflection-reply").value="";
+}
+function showReflectionQuestion(){
+ el("reflection-start").hidden=true;
+ el("reflection-finish").hidden=true;
+ el("reflection-form").hidden=false;
+ const previous=el("reflection-previous");
+ previous.hidden=reflectionStep===0;
+ previous.replaceChildren();
+ if(reflectionStep>0){
+  const answer=node("p",reflectionReplies[reflectionStep-1]);
+  answer.className="reply";
+  previous.append(node("strong",reflectionQuestions[reflectionStep-1]),answer);
+ }
+ el("reflection-progress").textContent="Question "+(reflectionStep+1)+" of "+reflectionQuestions.length;
+ el("reflection-question").textContent=reflectionQuestions[reflectionStep];
+ el("reflection-reply").value=reflectionReplies[reflectionStep];
+ el("reflection-reply").setCustomValidity("");
+ el("reflection-next").textContent=reflectionStep===reflectionQuestions.length-1?"Finish reflection":"Continue";
+ el("reflection-question").focus();
+}
+el("start-reflection").onclick=showReflectionQuestion;
+el("reflection-edit").onclick=()=>{reflectionStep=0;showReflectionQuestion();};
+el("reflection-back").onclick=()=>{
+ reflectionReplies[reflectionStep]=el("reflection-reply").value;
+ if(reflectionStep>0){reflectionStep--;showReflectionQuestion();return;}
+ el("reflection-form").hidden=true;
+ el("reflection-start").hidden=false;
+ el("start-reflection").focus();
+};
+el("reflection-reply").oninput=()=>el("reflection-reply").setCustomValidity("");
+el("reflection-form").onsubmit=event=>{
+ event.preventDefault();
+ const field=el("reflection-reply"), reply=field.value.trim();
+ if(!reply){field.setCustomValidity("Enter a reply to continue.");field.reportValidity();return;}
+ reflectionReplies[reflectionStep]=reply;
+ if(reflectionStep<reflectionQuestions.length-1){reflectionStep++;showReflectionQuestion();return;}
+ const notes=reflectionQuestions.map((question,index)=>{
+  const item=node("li",""), answer=node("p",reflectionReplies[index]);
+  answer.className="reply";
+  item.append(node("strong",question),answer);
+  return item;
+ });
+ el("reflection-summary").replaceChildren(...notes);
+ el("reflection-form").hidden=true;
+ el("reflection-finish").hidden=false;
+ el("reflection-summary-title").focus();
+};
+el("form").addEventListener("submit",async e=>{e.preventDefault();resetReflection();el("result").hidden=true;for(const id of ["trace","methodology","reading-sources"])el(id).replaceChildren();el("error").textContent="";el("submit").disabled=true;try{if(!el("full-name").value.trim())throw Error("Enter your full name.");const focus=new FormData(e.target).get("focus");const response=await fetch("/reading",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dob:normalizedDob(),focus,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone})});const contentType=response.headers.get("content-type")||"";
+if(response.redirected||[401,403].includes(response.status)){
+ throw Error("Reading access was blocked. Open LoshuNine directly and try again. If you are using a protected preview, sign in first.");
+}
+if(!contentType.toLowerCase().includes("application/json")){
+ throw Error("The reading endpoint returned a page instead of a reading (HTTP "+response.status+"). Reload this preview and try again.");
+}
+const r=await response.json();if(!response.ok)throw Error(r?.error||"Reading unavailable (HTTP "+response.status+").");el("focus").textContent=r.focus;el("reading-name").textContent="Reading for "+el("full-name").value.trim();el("grid").replaceChildren();for(const n of [4,9,2,3,5,7,8,1,6]){const cell=document.createElement("div");cell.className="cell";const label=document.createElement("small"),value=document.createElement("strong");const count=r.grid.frequencies[n];cell.dataset.state=count===0?"missing":count===1?"present":"repeated";cell.style.setProperty("--i",[4,9,2,3,5,7,8,1,6].indexOf(n));value.textContent=n;label.textContent=count===0?"Not present":count>1?"×"+count:"Present";cell.append(value,label);el("grid").append(cell);}el("missing").textContent="Not present in birth-date digits: "+(r.grid.missing.join(", ")||"None")+". This is not a personal deficiency.";el("metrics").replaceChildren();for(const [label,n] of [["Driver",r.core.driver.operational],["Conductor",r.core.conductor.operational],["Personal year",r.cycles.personal_year],["Personal month",r.cycles.personal_month],["Personal day",r.cycles.personal_day]]){const box=document.createElement("div"),strong=document.createElement("strong");strong.textContent=n;box.append(node("span",label),strong);el("metrics").append(box);}if(["RELEASED","PROTECTED_BETA","PUBLIC_BETA"].includes(r.status)){const root=el("themes");root.replaceChildren();el("methodology").replaceChildren(...r.methodologyNotes.map(note=>node("p",note.text)));for(const guidance of r.approvedGuidance)root.append(node("p",guidance.question));if(r.fallback){root.append(node("p",r.fallback.notice));if(r.fallback.themes.length){root.append(node("h3","Symbolic themes from your grid"));const list=node("ul","");for(const theme of r.fallback.themes)list.append(node("li",theme.theme.toLowerCase()+" · digit "+theme.digit));root.append(list);}}renderReleasedEvidence(el("reading-sources"),r);el("prompt").hidden=true;}else{if(r.composition)renderCatalogue(r);else renderThemes(r);el("prompt").textContent=prompts[r.focus];el("prompt").hidden=false;}el("trace").textContent="Birth digits: "+r.grid.raw_digits.join(", ")+"; zeros excluded: "+r.grid.zero_count+"; Conductor sum: "+r.core.conductor_sum+"; reading date: "+r.cycles.reading_date+" ("+r.cycles.timezone+"); methodology: "+r.methodology;resetReflection(r);el("result").hidden=false;el("result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}catch(err){el("error").textContent=err.message||"Reading unavailable";}finally{el("submit").disabled=false;}});
+el("another").onclick=()=>{resetReflection();const choices=el("choices");const selected=choices.querySelector("input:checked");if(selected)selected.checked=false;el("birth").hidden=true;el("calendar").hidden=true;el("result").hidden=true;for(const id of ["trace","methodology","reading-sources"])el(id).replaceChildren();choices.querySelector("input").focus();};
+el("clear").onclick=()=>{resetReflection();el("form").reset();el("calendar").hidden=true;el("birth").hidden=true;el("result").hidden=true;for(const id of ["focus","grid","missing","metrics","themes","prompt","trace","methodology","reading-sources","reading-name"])el(id).replaceChildren();window.scrollTo(0,0);};
 </script></html>
