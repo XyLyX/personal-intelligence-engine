@@ -21,9 +21,11 @@ for(const protectedBeta of [false,true])test(
  protectedBeta?"protected TEST_ONLY beta 72 endpoint scenarios":"approved beta selector and 72 dictionary candidate endpoint scenarios",async t=>{
  t.mock.timers.enable({apis:["Date"],now:Date.parse("2026-12-05T00:00:00Z")});
  const html=readFileSync(new URL("../../prototype/index.html",import.meta.url),"utf8");
- assert.deepEqual(JSON.parse(html.match(/const betaConcerns=(\[[^\n]+\]);/)[1]),enabled);
- assert.match(html,/for\(const focus of betaConcerns\)/);
- assert.match(html,/Family and harmony and Money and resources are in development/);
+ const concernRows=html.match(/const concerns=\[\n([\s\S]*?)\n\];/)[1].trim().split("\n")
+  .map(row=>JSON.parse(row.trim().replace(/,$/,"")));
+ assert.deepEqual(concernRows.filter(row=>!row[3]).map(row=>row[0]),enabled);
+ assert.deepEqual(concernRows.filter(row=>row[3]).map(row=>row[0]),deferred);
+ assert.match(html,/if\(deferred\)\{card\.className="deferred-concern";\}else\{/);
  const useAccepted=protectedBeta||process.env.LOSHUTALK_VERIFY_ACCEPTED_DICTIONARY==="1";
  const dictionaryFile=useAccepted?"production-dictionary-v0.1.0-completed-test-only.yaml":"production-dictionary-v0.1.0-candidate.yaml";
  const dictionary=readFileSync(new URL("../interpretations/"+dictionaryFile,import.meta.url),"utf8");
