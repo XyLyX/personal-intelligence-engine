@@ -111,7 +111,8 @@ try{
     assert.ok(reading.approvedGuidance.length);
     assert.equal(await page.getByText(reading.approvedGuidance[0].question,{exact:true}).isVisible(),true);
    }
-   await page.getByText("How are reflection prompts chosen?",{exact:true}).click();
+   const faq=page.getByText("How are reflection prompts chosen?",{exact:true});
+   if(!await faq.evaluate(summary=>summary.parentElement.open))await faq.click();
    for(const note of reading.methodologyNotes)
     assert.equal(await page.getByText(note.text,{exact:true}).isVisible(),true);
    const summary=page.locator("#released-evidence summary");
