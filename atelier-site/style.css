@@ -1,0 +1,22 @@
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fraunces.woff2) format("woff2");font-weight:600 700;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#F3EDE3;color:#25231F;font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:#3F5646}a:hover{color:#25231F}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:18px clamp(20px,5vw,56px);border-bottom:1px solid #D9CFBC}
+.brand{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600;color:#25231F;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px}nav a{color:#25231F;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+section{padding:clamp(40px,8vw,80px) clamp(20px,5vw,56px)}.sand{background:#E5DCCB}
+.eyebrow{margin:0 0 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#3F5646}
+.hero h1{font-size:clamp(36px,6vw,62px);letter-spacing:-.02em;margin-bottom:18px;max-width:14em}
+.hero p{font-size:19px;max-width:34em;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;background:#3F5646;color:#F3EDE3;text-decoration:none;font-weight:600;border-radius:2px}
+.btn:hover{background:#25231F;color:#F3EDE3}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}.lead{margin:0 0 32px;max-width:36em}
+.grid{display:flex;flex-wrap:wrap;gap:20px}.card{flex:1 1 240px;background:#fff;border:1px solid #D9CFBC;border-radius:2px;padding:22px}
+.card h3{font-size:22px;margin-bottom:6px}.card p{margin:0 0 10px;font-size:15px}.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3F5646}
+.two{display:flex;flex-wrap:wrap;gap:24px 56px;max-width:960px}.two>*{flex:1 1 300px;margin:0}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:17px;max-width:40em}
+.row{border-top:1px solid #D9CFBC;padding:18px 0}.row h3{font-size:22px}.row p{margin:4px 0 0;font-size:15px}
+footer{padding:36px clamp(20px,5vw,56px);background:#25231F;color:#F3EDE3;font-size:14px}footer a{color:#F3EDE3}footer .brand{color:#F3EDE3;display:block;margin-bottom:6px}
+:focus-visible{outline:3px solid #3F5646;outline-offset:3px}footer :focus-visible{outline-color:#F3EDE3}
