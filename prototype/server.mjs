@@ -6,6 +6,8 @@ const pages = new Map(await Promise.all([
   ["/plans.html", "plans.html", "text/html; charset=utf-8"],
   ["/preview-extended.png", "preview-extended.png", "image/png"],
   ["/preview-annual.png", "preview-annual.png", "image/png"],
+ ["/inter.woff", "inter.woff", "font/woff"],
+ ["/fraunces.woff", "fraunces.woff", "font/woff"],
   ["/sample-report.pdf", "sample-report.pdf", "application/pdf"],
 ].map(async ([path, filename, type]) => [
   path, { type, body: await readFile(new URL(filename, import.meta.url)) },
@@ -13,7 +15,7 @@ const pages = new Map(await Promise.all([
 const server = createServer(async (req,res) => {
   res.setHeader("Cache-Control","no-store");
   res.setHeader("X-Content-Type-Options","nosniff");
-  res.setHeader("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'");
+  res.setHeader("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'");
   const page = pages.get(req.url);
   if (req.method === "GET" && page) {
     res.setHeader("Content-Type", page.type);

@@ -1,5 +1,5 @@
 [build]
-  command = "npm run typecheck && npm test && mkdir -p staging-dist && cp prototype/index.html prototype/plans.html prototype/preview-extended.png prototype/preview-annual.png prototype/sample-report.pdf staging-dist/"
+  command = "npm run typecheck && npm test && mkdir -p staging-dist && cp prototype/index.html prototype/plans.html prototype/preview-extended.png prototype/preview-annual.png prototype/sample-report.pdf prototype/inter.woff prototype/fraunces.woff prototype/inter-OFL.txt prototype/fraunces-OFL.txt staging-dist/"
   publish = "staging-dist"
   functions = "netlify/functions"
 
@@ -16,4 +16,4 @@
     Cache-Control = "no-store"
     X-Content-Type-Options = "nosniff"
     X-Robots-Tag = "noindex, nofollow"
-    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'"

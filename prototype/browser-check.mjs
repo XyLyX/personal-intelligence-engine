@@ -15,7 +15,7 @@ try{
   await page.goto("http://127.0.0.1:4173");
   assert.equal(await page.locator("#birth").isVisible(),false);
   await page.screenshot({path:"ci/screenshots/"+name+"-home.png",fullPage:true});
-  await page.getByRole("radio",{name:/Relationships/}).check();
+  await page.getByRole("radio",{name:/relationships/i}).check();
   assert.equal(await page.locator("#birth").isVisible(),true);
   await page.locator("#dob").click();
   assert.equal(await page.locator("#calendar").isVisible(),true);
@@ -32,7 +32,7 @@ try{
   assert.match(await page.locator("#grid .cell").first().innerText(),/×3/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.locator("#result").screenshot({path:"ci/screenshots/"+name+"-result.png"});
-  await page.getByText("How are my numbers calculated?",{exact:true}).click();
+  await page.getByText("How we calculated this",{exact:true}).click();
   assert.match(await page.locator("#trace").innerText(),/methodology: loshu-v1/);
   await page.locator("#themes summary").first().click();
   await page.locator("#clear").click();

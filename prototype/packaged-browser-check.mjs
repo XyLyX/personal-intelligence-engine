@@ -14,6 +14,8 @@ const files = new Map(await Promise.all([
  ["/plans.html", "plans.html", "text/html; charset=utf-8"],
  ["/preview-extended.png", "preview-extended.png", "image/png"],
  ["/preview-annual.png", "preview-annual.png", "image/png"],
+ ["/inter.woff", "inter.woff", "font/woff"],
+ ["/fraunces.woff", "fraunces.woff", "font/woff"],
  ["/sample-report.pdf", "sample-report.pdf", "application/pdf"],
 ].map(async ([path,name,type])=>[path,{type,body:await readFile("staging-dist/"+name)}])));
 const [accepted,other]=await Promise.all([
@@ -31,7 +33,7 @@ const server=createServer(async(req,res)=>{
  const file=files.get(req.url);
  if(req.method==="GET"&&file){
   res.writeHead(200,{"Content-Type":file.type,"Cache-Control":"no-store",
-   "Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'"});
+   "Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'"});
   res.end(file.body);
   return;
  }
@@ -112,6 +114,24 @@ try{
  }
  assert.ok(fallbackCase,"No fallback among the three evidence cohort cases at the fixed browser instant");
  browser=await chromium.launch({headless:true});
+ const mobile=await browser.newPage({viewport:{width:390,height:844}});
+ const cdp=await mobile.context().newCDPSession(mobile);
+ await cdp.send("Network.enable");
+ await cdp.send("Network.emulateNetworkConditions",{
+  offline:false,latency:400,downloadThroughput:50000,uploadThroughput:50000,
+ });
+ await mobile.addInitScript(()=>{
+  new PerformanceObserver(list=>{
+   globalThis.betaLcp=list.getEntries().at(-1)?.startTime;
+  }).observe({type:"largest-contentful-paint",buffered:true});
+ });
+ await mobile.goto(url);
+ await mobile.evaluate(()=>document.fonts.ready.then(()=>true));
+ await mobile.waitForFunction(()=>globalThis.betaLcp>0);
+ const throttledLcpMs=Math.round(await mobile.evaluate(()=>globalThis.betaLcp));
+ console.log("Throttled 3G mobile LCP:",throttledLcpMs,"ms");
+ checks.push({label:"throttled mobile LCP",latency_ms:400,download_bytes_per_second:50000,lcp_ms:throttledLcpMs});
+ await mobile.close();
  for(const [name,width,height] of [["desktop",1440,1000],["mobile",390,844],["small-mobile",320,720]]){
   const page=await browser.newPage({viewport:{width,height},timezoneId:"Asia/Dubai",reducedMotion:"reduce"});
   const errors=[];
@@ -119,10 +139,17 @@ try{
   await page.goto(url);
   assert.deepEqual(await page.getByRole("radio").evaluateAll(radios=>radios.map(radio=>radio.value)),
    ["Relationships","Career and business","Life direction","Personal growth"]);
-  assert.equal(await page.getByText("Family and harmony and Money and resources are in development.").isVisible(),true);
+  assert.equal(await page.locator("#choices .deferred-concern").count(),2);
+  for(const name of ["Family & harmony","Money & resources"]){
+   const card=page.locator(".deferred-concern").filter({hasText:name});
+   assert.equal(await card.getByText("In development",{exact:true}).isVisible(),true);
+   assert.equal(await card.getByRole("radio").count(),0);
+  }
+  await page.evaluate(()=>document.fonts.ready.then(()=>true));
+  assert.ok(await page.evaluate(()=>[...document.fonts].filter(font=>font.status==="loaded").length>=2));
   await page.screenshot({path:folder+"/release-"+name+"-onboarding.png",fullPage:true});
   for(const [kind,focus,dob] of [["contextual","Relationships","01/01/1990"],fallbackCase]){
-   await page.getByRole("radio",{name:new RegExp(focus)}).check();
+   await page.getByRole("radio",{name:new RegExp(focus.replace(' and ',' & '),'i')}).check();
    await page.locator("#dob").fill(dob);
    const response=page.waitForResponse(r=>r.url()===url+"/reading");
    await page.locator("#submit").click();
