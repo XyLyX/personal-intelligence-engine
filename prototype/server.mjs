@@ -1,12 +1,24 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { readProfile } from "./reading.mjs";
-const html = await readFile(new URL("./index.html", import.meta.url));
+const pages = new Map(await Promise.all([
+  ["/", "index.html", "text/html; charset=utf-8"],
+  ["/plans.html", "plans.html", "text/html; charset=utf-8"],
+  ["/preview-extended.png", "preview-extended.png", "image/png"],
+  ["/preview-annual.png", "preview-annual.png", "image/png"],
+  ["/sample-report.pdf", "sample-report.pdf", "application/pdf"],
+].map(async ([path, filename, type]) => [
+  path, { type, body: await readFile(new URL(filename, import.meta.url)) },
+])));
 const server = createServer(async (req,res) => {
   res.setHeader("Cache-Control","no-store");
   res.setHeader("X-Content-Type-Options","nosniff");
-  res.setHeader("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'");
-  if(req.method==="GET" && req.url==="/"){res.setHeader("Content-Type","text/html; charset=utf-8");return res.end(html);}
+  res.setHeader("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'");
+  const page = pages.get(req.url);
+  if (req.method === "GET" && page) {
+    res.setHeader("Content-Type", page.type);
+    return res.end(page.body);
+  }
   if(req.method!=="POST" || req.url!=="/reading"){res.statusCode=404;return res.end();}
   res.setHeader("Content-Type","application/json");
   try {
