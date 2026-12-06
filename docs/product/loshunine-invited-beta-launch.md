@@ -1,6 +1,6 @@
-# LoshuNine founder-only beta
+# LoshuNine public beta launch plan
 
-Founder decision of 6 December 2026 (Dubai). Use the working deterministic beta for founder evaluation. This supersedes the earlier 50–100 person cohort, invitation draft and cohort scorecard for this phase. Remove tester recruitment, account onboarding, access rosters and feedback inbox setup from the beta checklist. Keep Netlify Free.
+Founder direction of 6 December 2026 (Dubai). Launch the working deterministic beta publicly at LoshuNine.com, with no recruited tester cohort or Netlify sign-in for visitors. This supersedes the founder-only beta as the launch objective. Keep Netlify Free.
 
 ## Beta scope
 
@@ -16,4 +16,4 @@ Use [Protected Preview 4](https://deploy-preview-4--loshutalk-staging.netlify.ap
 
 Preview 4 passed the live signed-in reading, deferred-concern `422 CONCERN_IN_DEVELOPMENT` and anonymous `401` smoke checks. The 72-scenario suite passed in CI. Live evidence consists of the smoke checks.
 
-The public dictionary remains `TEST_ONLY`. Audits G and I remain open for generated narration. Deployment on LoshuNine.com and opening the reader to the public are separate release decisions.
+The public dictionary remains `TEST_ONLY`. Audits G and I remain open for generated narration. The public launch is pending. Preview 4 binds its TEST_ONLY exception to the exact team-protected deploy preview and rejects requests on another host. Before pointing LoshuNine.com at a beta deployment, record the public deterministic serving policy for the exact editorial-accepted dictionary, implement and verify that policy on the release build, and verify HTTPS and anonymous reading on the custom domain. A DNS change alone cannot make Preview 4 serve public readings.
