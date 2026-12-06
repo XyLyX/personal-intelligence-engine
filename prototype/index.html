@@ -106,7 +106,7 @@ function renderThemes(r){
  if(primary.length){root.append(node("h4","For your selected concern"));for(const t of primary)root.append(themeCard(t));}
  else root.append(node("p","No matching theme is available for this concern in the current test dictionary."));
  if(other.length){const more=document.createElement("details");more.append(node("summary","Explore other themes ("+other.length+")"));for(const t of other)more.append(themeCard(t));root.append(more);}
- root.append(node("small","Private prototype: reflection prompts are test content, not approved production guidance."));
+
 }
 el("form").addEventListener("submit",async e=>{e.preventDefault();el("result").hidden=true;for(const id of ["trace","methodology","reading-sources"])el(id).replaceChildren();el("error").textContent="";el("submit").disabled=true;try{const focus=new FormData(e.target).get("focus");const response=await fetch("/reading",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dob:normalizedDob(),focus,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone})});const contentType=response.headers.get("content-type")||"";
 if(response.redirected||[401,403].includes(response.status)){
