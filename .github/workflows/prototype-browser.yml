@@ -17,7 +17,7 @@ jobs:
       - run: npm ci
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
-      - run: npm run typecheck && npm test && mkdir -p staging-dist && cp prototype/index.html prototype/about.html prototype/faq.html prototype/contact.html prototype/privacy.html prototype/feedback.html prototype/inter.woff prototype/fraunces.woff staging-dist/
+      - run: npm run typecheck && npm test && mkdir -p staging-dist && cp prototype/index.html prototype/about.html prototype/faq.html prototype/contact.html prototype/privacy.html prototype/feedback.html prototype/inter.woff prototype/fraunces.woff staging-dist/ && cp -R prototype/brand staging-dist/
       - run: node --experimental-strip-types prototype/packaged-browser-check.mjs
       - run: node prototype/browser-check.mjs
       - uses: actions/upload-artifact@v4

@@ -16,6 +16,16 @@ const files = new Map(await Promise.all([
  ["/contact.html", "contact.html", "text/html; charset=utf-8"],
  ["/privacy.html", "privacy.html", "text/html; charset=utf-8"],
  ["/feedback.html", "feedback.html", "text/html; charset=utf-8"],
+ ["/brand/loshunine-mark.svg", "brand/loshunine-mark.svg", "image/svg+xml"],
+ ["/brand/loshunine-reverse.svg", "brand/loshunine-reverse.svg", "image/svg+xml"],
+ ["/brand/loshunine-light.svg", "brand/loshunine-light.svg", "image/svg+xml"],
+ ["/brand/loshunine-mono.svg", "brand/loshunine-mono.svg", "image/svg+xml"],
+ ["/brand/loshunine-wordmark.svg", "brand/loshunine-wordmark.svg", "image/svg+xml"],
+ ["/brand/loshunine-lockup.svg", "brand/loshunine-lockup.svg", "image/svg+xml"],
+ ["/brand/loshunine-16.png", "brand/loshunine-16.png", "image/png"],
+ ["/brand/loshunine-32.png", "brand/loshunine-32.png", "image/png"],
+ ["/brand/loshunine-180.png", "brand/loshunine-180.png", "image/png"],
+ ["/brand/loshunine-512.png", "brand/loshunine-512.png", "image/png"],
  ["/inter.woff", "inter.woff", "font/woff"],
  ["/fraunces.woff", "fraunces.woff", "font/woff"],
 ].map(async ([path,name,type])=>[path,{type,body:await readFile("staging-dist/"+name)}])));
@@ -138,6 +148,7 @@ try{
   const errors=[];
   page.on("pageerror",error=>errors.push(error.message));
   await page.goto(url);
+  await page.waitForFunction(()=>document.querySelector('header .wordmark img').naturalWidth>0);
   assert.deepEqual(await page.getByRole("radio").evaluateAll(radios=>radios.map(radio=>radio.value)),
    ["Relationships","Career and business","Life direction","Personal growth"]);
   assert.equal(await page.locator("#choices .deferred-concern").count(),2);
@@ -171,7 +182,7 @@ try{
     assert.ok(reading.approvedGuidance.length);
     assert.equal(await page.getByText(reading.approvedGuidance[0].question,{exact:true}).isVisible(),true);
    }
-   const faq=page.locator("#reading-details summary");
+   const faq=page.locator("#reading-details > summary");
    if(!await faq.evaluate(summary=>summary.parentElement.open))await faq.click();
    for(const note of reading.methodologyNotes)
     assert.equal(await page.getByText(note.text,{exact:true}).isVisible(),true);
