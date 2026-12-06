@@ -11,12 +11,11 @@ import ledger from "../knowledge/reviews/v15-first-slot-founder-approval-ledger.
 
 const files = new Map(await Promise.all([
  ["/", "index.html", "text/html; charset=utf-8"],
- ["/plans.html", "plans.html", "text/html; charset=utf-8"],
- ["/preview-extended.png", "preview-extended.png", "image/png"],
- ["/preview-annual.png", "preview-annual.png", "image/png"],
- ["/inter.woff", "inter.woff", "font/woff"],
- ["/fraunces.woff", "fraunces.woff", "font/woff"],
- ["/sample-report.pdf", "sample-report.pdf", "application/pdf"],
+ ["/about.html", "about.html", "text/html; charset=utf-8"],
+ ["/faq.html", "faq.html", "text/html; charset=utf-8"],
+ ["/contact.html", "contact.html", "text/html; charset=utf-8"],
+ ["/privacy.html", "privacy.html", "text/html; charset=utf-8"],
+ ["/feedback.html", "feedback.html", "text/html; charset=utf-8"],
 ].map(async ([path,name,type])=>[path,{type,body:await readFile("staging-dist/"+name)}])));
 const [accepted,other]=await Promise.all([
  readFile("knowledge/interpretations/production-dictionary-v0.1.0-completed-test-only.yaml","utf8"),
@@ -150,6 +149,7 @@ try{
   await page.screenshot({path:folder+"/release-"+name+"-onboarding.png",fullPage:true});
   for(const [kind,focus,dob] of [["contextual","Relationships","01/01/1990"],fallbackCase]){
    await page.getByRole("radio",{name:new RegExp(focus.replace(' and ',' & '),'i')}).check();
+   await page.locator("#full-name").fill("Beta Example");
    await page.locator("#dob").fill(dob);
    const response=page.waitForResponse(r=>r.url()===url+"/reading");
    await page.locator("#submit").click();
@@ -169,7 +169,7 @@ try{
     assert.ok(reading.approvedGuidance.length);
     assert.equal(await page.getByText(reading.approvedGuidance[0].question,{exact:true}).isVisible(),true);
    }
-   const faq=page.getByText("How are reflection prompts chosen?",{exact:true});
+   const faq=page.locator("#reading-details summary");
    if(!await faq.evaluate(summary=>summary.parentElement.open))await faq.click();
    for(const note of reading.methodologyNotes)
     assert.equal(await page.getByText(note.text,{exact:true}).isVisible(),true);
@@ -193,21 +193,10 @@ try{
     await page.getByRole("button",{name:index===2?"Finish reflection":"Continue",exact:true}).click();
    }
    assert.equal(await page.locator("#reflection-summary li").count(),3);
-   for(const preview of await page.locator("#reflection-finish img").all()){
-    await preview.scrollIntoViewIfNeeded();
-    await page.waitForFunction(img=>img.complete&&img.naturalWidth>0,await preview.elementHandle());
-   }
-   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-   const download=page.waitForEvent("download");
-   await page.getByRole("link",{name:"Download sample PDF"}).click();
-   const pdf=await download;
-   assert.equal(pdf.suggestedFilename(),"sample-report.pdf");
-   assert.equal((await readFile(await pdf.path())).subarray(0,5).toString(),"%PDF-");
-   const plan=await browser.newPage({viewport:{width,height}});
-   const planHref=await page.getByRole("link",{name:"Explore the plan"}).getAttribute("href");
-   await plan.goto(new URL(planHref,url).href);
-   assert.equal(await plan.getByRole("heading",{name:"Indicative pricing"}).isVisible(),true);
-   await plan.close();
+   const feedback=await page.request.get(url+"/feedback.html");
+   assert.equal(feedback.status(),200);
+   assert.match(await feedback.text(),/Email beta feedback/);
+   assert.equal(await page.getByRole("link",{name:"Share beta feedback"}).isVisible(),true);
    await page.locator("#clear").click();
    assert.equal(await page.locator("#reflection-summary li").count(),0);
    assert.equal(await page.locator("#result").isVisible(),false);

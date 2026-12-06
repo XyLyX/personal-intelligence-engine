@@ -3,12 +3,11 @@ import { readFile } from "node:fs/promises";
 import { readProfile } from "./reading.mjs";
 const pages = new Map(await Promise.all([
   ["/", "index.html", "text/html; charset=utf-8"],
-  ["/plans.html", "plans.html", "text/html; charset=utf-8"],
-  ["/preview-extended.png", "preview-extended.png", "image/png"],
-  ["/preview-annual.png", "preview-annual.png", "image/png"],
- ["/inter.woff", "inter.woff", "font/woff"],
- ["/fraunces.woff", "fraunces.woff", "font/woff"],
-  ["/sample-report.pdf", "sample-report.pdf", "application/pdf"],
+  ["/about.html", "about.html", "text/html; charset=utf-8"],
+ ["/faq.html", "faq.html", "text/html; charset=utf-8"],
+ ["/contact.html", "contact.html", "text/html; charset=utf-8"],
+ ["/privacy.html", "privacy.html", "text/html; charset=utf-8"],
+ ["/feedback.html", "feedback.html", "text/html; charset=utf-8"],
 ].map(async ([path, filename, type]) => [
   path, { type, body: await readFile(new URL(filename, import.meta.url)) },
 ])));
