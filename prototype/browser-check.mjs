@@ -32,7 +32,7 @@ try{
   assert.match(await page.locator("#grid .cell").first().innerText(),/×3/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.locator("#result").screenshot({path:"ci/screenshots/"+name+"-result.png"});
-  await page.getByText("How this was calculated",{exact:true}).click();
+  await page.getByText("How are my numbers calculated?",{exact:true}).click();
   assert.match(await page.locator("#trace").innerText(),/methodology: loshu-v1/);
   await page.locator("#themes summary").first().click();
   await page.locator("#clear").click();

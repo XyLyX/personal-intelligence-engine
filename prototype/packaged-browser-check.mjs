@@ -9,7 +9,13 @@ import acceptance from "../knowledge/reviews/production-dictionary-v0.1.0-founde
 import completed from "../knowledge/interpretations/v15-first-slot-completed-records.json" with {type:"json"};
 import ledger from "../knowledge/reviews/v15-first-slot-founder-approval-ledger.json" with {type:"json"};
 
-const html=await readFile("staging-dist/index.html");
+const files = new Map(await Promise.all([
+ ["/", "index.html", "text/html; charset=utf-8"],
+ ["/plans.html", "plans.html", "text/html; charset=utf-8"],
+ ["/preview-extended.png", "preview-extended.png", "image/png"],
+ ["/preview-annual.png", "preview-annual.png", "image/png"],
+ ["/sample-report.pdf", "sample-report.pdf", "application/pdf"],
+].map(async ([path,name,type])=>[path,{type,body:await readFile("staging-dist/"+name)}])));
 const [accepted,other]=await Promise.all([
  readFile("knowledge/interpretations/production-dictionary-v0.1.0-completed-test-only.yaml","utf8"),
  readFile("knowledge/interpretations/production-dictionary-v0.1.0-candidate.yaml","utf8"),
@@ -22,10 +28,11 @@ Object.assign(process.env,{
 });
 mock.timers.enable({apis:["Date"],now:Date.parse("2026-12-05T08:00:00Z")});
 const server=createServer(async(req,res)=>{
- if(req.method==="GET"&&req.url==="/"){
-  res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store",
-   "Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'"});
-  res.end(html);
+ const file=files.get(req.url);
+ if(req.method==="GET"&&file){
+  res.writeHead(200,{"Content-Type":file.type,"Cache-Control":"no-store",
+   "Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'"});
+  res.end(file.body);
   return;
  }
  if(req.method!=="POST"||req.url!=="/reading"){res.writeHead(404).end();return;}
@@ -98,13 +105,15 @@ try{
    if(kind==="fallback"){
     assert.ok(reading.fallback?.themes.length>=2,"One of the evidence cohort cases must show a fallback");
     assert.equal(await page.getByText(reading.fallback.notice,{exact:true}).isVisible(),true);
-    assert.equal(await page.getByText("How the reading works",{exact:true}).isVisible(),true);
     for(const theme of reading.fallback.themes)
       assert.equal(await page.getByText(theme.theme.toLowerCase()+" · digit "+theme.digit,{exact:true}).isVisible(),true);
    }else{
     assert.ok(reading.approvedGuidance.length);
     assert.equal(await page.getByText(reading.approvedGuidance[0].question,{exact:true}).isVisible(),true);
    }
+   await page.getByText("How are reflection prompts chosen?",{exact:true}).click();
+   for(const note of reading.methodologyNotes)
+    assert.equal(await page.getByText(note.text,{exact:true}).isVisible(),true);
    const summary=page.locator("#released-evidence summary");
    await summary.focus();
    await page.keyboard.press("Enter");
@@ -117,7 +126,31 @@ try{
       assert.ok(text.includes(value),value);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    await page.screenshot({path:folder+"/release-"+name+"-"+kind+".png",fullPage:true});
+   await page.getByRole("button",{name:"Start reflection"}).click();
+   const reply=page.locator("#reflection-reply");
+   for(const [index,answer] of ["First synthetic reply","Second synthetic reply","Third synthetic reply"].entries()){
+    assert.equal(await page.locator("#reflection-progress").innerText(), "Question "+(index+1)+" of 3");
+    await reply.fill(answer);
+    await page.getByRole("button",{name:index===2?"Finish reflection":"Continue",exact:true}).click();
+   }
+   assert.equal(await page.locator("#reflection-summary li").count(),3);
+   for(const preview of await page.locator("#reflection-finish img").all()){
+    await preview.scrollIntoViewIfNeeded();
+    await page.waitForFunction(img=>img.complete&&img.naturalWidth>0,await preview.elementHandle());
+   }
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   const download=page.waitForEvent("download");
+   await page.getByRole("link",{name:"Download sample PDF"}).click();
+   const pdf=await download;
+   assert.equal(pdf.suggestedFilename(),"sample-report.pdf");
+   assert.equal((await readFile(await pdf.path())).subarray(0,5).toString(),"%PDF-");
+   const plan=await page.context().newPage();
+   const planHref=await page.getByRole("link",{name:"Explore the plan"}).getAttribute("href");
+   await plan.goto(new URL(planHref,url).href);
+   assert.equal(await plan.getByRole("heading",{name:"Indicative pricing"}).isVisible(),true);
+   await plan.close();
    await page.locator("#clear").click();
+   assert.equal(await page.locator("#reflection-summary li").count(),0);
    assert.equal(await page.locator("#result").isVisible(),false);
    assert.equal(await page.locator("#dob").inputValue(),"");
    assert.equal(await page.locator("#released-evidence").count(),0);
