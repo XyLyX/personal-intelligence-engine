@@ -60,6 +60,37 @@ try{
   assert.equal((await response.json()).grid,undefined);
   checks.push({label,status:503});
  }
+ const originalMode=process.env.LOSHUTALK_READING_MODE;
+ process.env.LOSHUTALK_READING_MODE="public-beta";
+ process.env.LOSHUTALK_PUBLIC_BETA_SITE_ID="synthetic-public-site";
+ const publicContext={site:{id:"synthetic-public-site"},account:{id:"6b11ef5f8ded50ea1a71d515"},deploy:{context:"production"}};
+ const publicRequest=(host,context,focus="Relationships",extra={})=>endpoint(new Request("https://"+host+"/reading",{method:"POST",body:JSON.stringify({
+   dob:"1990-01-01",timezone:"Asia/Dubai",focus,...extra,
+ })}),context);
+ try{
+  const result=await publicRequest("loshunine.com",publicContext);
+  assert.equal(result.status,200);
+  assert.equal(result.headers.get("cache-control"),"no-store");
+  const reading=await result.json();
+  assert.equal(reading.status,"PUBLIC_BETA");
+  assert.equal(reading.dictionaryHash,acceptance.completed_hash);
+  assert.ok(reading.approvedGuidance.length||reading.fallback);
+  for(const [host,context] of [
+   ["example.test",publicContext],
+   ["loshunine.com",{...publicContext,site:{id:"wrong-site"}}],
+   ["loshunine.com",{...publicContext,account:{id:"wrong-team"}}],
+   ["loshunine.com",{...publicContext,deploy:{context:"deploy-preview"}}],
+  ])assert.equal((await publicRequest(host,context)).status,403);
+  for(const focus of ["Family and harmony","Money and resources"]){
+   const deferred=await publicRequest("loshunine.com",publicContext,focus);
+   assert.equal(deferred.status,422);
+   assert.equal((await deferred.json()).grid,undefined);
+  }
+  assert.equal((await publicRequest("loshunine.com",publicContext,"Relationships",{narration:"generated"})).status,400);
+ }finally{
+  process.env.LOSHUTALK_READING_MODE=originalMode;
+  delete process.env.LOSHUTALK_PUBLIC_BETA_SITE_ID;
+ }
  process.env.LOSHUTALK_RELEASE_DICTIONARY=reviewed(accepted);
  for(const focus of ["Family and harmony","Money and resources"]){
   const response=await request(focus);
