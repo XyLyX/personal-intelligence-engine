@@ -145,7 +145,7 @@ try{
    const pdf=await download;
    assert.equal(pdf.suggestedFilename(),"sample-report.pdf");
    assert.equal((await readFile(await pdf.path())).subarray(0,5).toString(),"%PDF-");
-   const plan=await page.context().newPage();
+   const plan=await browser.newPage({viewport:{width,height}});
    const planHref=await page.getByRole("link",{name:"Explore the plan"}).getAttribute("href");
    await plan.goto(new URL(planHref,url).href);
    assert.equal(await plan.getByRole("heading",{name:"Indicative pricing"}).isVisible(),true);
