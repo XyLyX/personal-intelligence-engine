@@ -76,7 +76,7 @@ function createDeterministicReader({dictionaryStream,dictionaryVersion,expectedD
         const {focus,concern,grid,core,cycles,methodology,claims,signals}=calculateReading(body,result.dictionary,"release");
         const claimById=new Map(claims.map(claim=>[claim.claim_id,claim]));
         const approvedGuidance=compose(approved,claims,concern,trustedLedger,founderId).map(item=>({
-            ...item,theme:claimById.get(item.claim_ref).theme,
+            ...item,theme:claimById.get(item.claim_ref).theme,plain_question:entryById.get(item.entry_id).editorial_content?.reflection_question??null,
             sources:entryById.get(item.entry_id).sources.map(({id,location})=>({id,location})),
         }));
         const gridThemes = new Map();
