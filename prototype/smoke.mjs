@@ -8,7 +8,7 @@ try {
   const page=await fetch(base);
   assert.equal(page.status,200);
   assert.equal(page.headers.get("cache-control"),"no-store");
-  assert.match(await page.text(),/What would you like to understand today/);
+  assert.match(await page.text(),/See your Lo Shu grid/);
   const read=body=>fetch(base+"/reading",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   const input={dob:"1974-08-24",timezone:"Asia/Dubai",focus:"Relationships"};
   const response=await read(input);assert.equal(response.status,200);
