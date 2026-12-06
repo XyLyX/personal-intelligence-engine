@@ -212,7 +212,7 @@ function resetReflection(reading){
  reflectionReplies.fill("");
  reflectionStep=0;
  reflectionQuestions=[
-  reading?.approvedGuidance?.[0]?.question || "What stood out to you in this reading?",
+  reading?.approvedGuidance?.[0]?.plain_question || reading?.approvedGuidance?.[0]?.question || "What stood out to you in this reading?",
   "Where does that connect with something you are experiencing right now?",
   "What would you like to revisit or try after this reflection?"
  ];
