@@ -33,6 +33,8 @@ const pages = new Map(await Promise.all([
  ["/brand/loshunine-512.png", "brand/loshunine-512.png", "image/png"],
  ["/inter.woff", "inter.woff", "font/woff"],
  ["/fraunces.woff", "fraunces.woff", "font/woff"],
+ ["/inter.woff2", "inter.woff2", "font/woff2"],
+ ["/fraunces.woff2", "fraunces.woff2", "font/woff2"],
 ].map(async ([path, filename, type]) => [
   path, { type, body: await readFile(new URL(filename, import.meta.url)) },
 ])));
