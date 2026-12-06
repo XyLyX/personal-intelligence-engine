@@ -37,3 +37,7 @@ Report completion among testers reporting an onboarding attempt, relevance as sc
 The approved targets are 80% completion, 75% relevance, 80% transparency comprehension and 25% interest in deeper readings, with zero critical defects or unsupported claims. Escalate any confirmed unsupported claim or unauthorized access before expanding the cohort.
 
 Freeform classifier work remains separate on the frozen development corpus. Do not change the public TEST_ONLY manifest or deploy a public endpoint. No invitations have been sent.
+
+## Founder decisions — 6 December 2026 (Dubai)
+
+Keep the current Netlify Free plan. The current team-protected preview is for owner testing while independent tester access is unavailable. No tester account has been nominated. The founder designated `navin.bhalla@outlook.com` as the feedback inbox for structured tester replies. Mail delivery and monitoring have not been verified. Hold invitations until the founder approves a tester-access path and selects the intended recipients.
