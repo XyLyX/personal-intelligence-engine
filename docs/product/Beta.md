@@ -44,3 +44,15 @@ Passed on 6 December 2026 (Dubai) against [protected preview 4](https://deploy-p
 - [Knowledge validation](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47572991664) passed 48 enabled and 24 deferred scenarios in CI. The full suite was not repeated live.
 
 The smoke gate for an invited, team-protected deterministic beta is complete. This records readiness only. No announcement was sent, and no public deployment, DNS change or REVIEWED transition was authorized or performed. The public dictionary remains TEST_ONLY and freeform narration remains out of scope.
+
+## Public beta experience — founder clarification, 6 December 2026 (Dubai)
+
+The public beta objective is the complete LoshuNine journey on LoshuNine.com. The interactive journey is a release acceptance requirement. The protected reader smoke tests above are historical serving evidence.
+
+1. **Start.** Choose one of the four enabled concerns, enter a date of birth, and continue to the general reading.
+2. **Read.** Show the Lo Shu grid, aligned Driver and Conductor and personal cycles, and the approved contextual reflection or disclosed D01-D fallback. Put methodology and technical source details in the FAQs.
+3. **Respond.** Present one guided reflection question at a time. The user replies and continues through the free reflection sequence. Keep the prompt and reply visible in context and allow revisiting the previous step. Use approved questions and deterministic progression. Freeform generated interpretations remain outside the beta. Do not send replies to a narration provider or add them to analytics.
+4. **Finish.** End the free sequence with a clear reflection summary or close. Show screenshot previews at the relevant handoff to premium so visitors can see what a deeper reading would include. Use fictional data and identify the screens as previews.
+5. **Explore the plan.** Link from the end of the experience to a separate page for premium features and indicative regional prices. Make a downloadable, fictional-profile sample PDF available. It previews the grid, Driver and Conductor, cycles, contextual reflection, exercises, methodology and disclaimer. No personalized premium reports, checkout, subscriptions, or compatibility readings are in the beta.
+
+Verify the complete journey on mobile and desktop, including multiple replies, navigation, the fallback path, the premium screenshot handoff, the separate plans page and a working sample PDF download. The public launch has no recruited tester cohort. Public serving authorization and custom-domain verification remain separate from UI acceptance.
