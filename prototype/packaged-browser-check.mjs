@@ -16,6 +16,8 @@ const files = new Map(await Promise.all([
  ["/contact.html", "contact.html", "text/html; charset=utf-8"],
  ["/privacy.html", "privacy.html", "text/html; charset=utf-8"],
  ["/feedback.html", "feedback.html", "text/html; charset=utf-8"],
+ ["/inter.woff", "inter.woff", "font/woff"],
+ ["/fraunces.woff", "fraunces.woff", "font/woff"],
 ].map(async ([path,name,type])=>[path,{type,body:await readFile("staging-dist/"+name)}])));
 const [accepted,other]=await Promise.all([
  readFile("knowledge/interpretations/production-dictionary-v0.1.0-completed-test-only.yaml","utf8"),

@@ -8,6 +8,8 @@ const pages = new Map(await Promise.all([
  ["/contact.html", "contact.html", "text/html; charset=utf-8"],
  ["/privacy.html", "privacy.html", "text/html; charset=utf-8"],
  ["/feedback.html", "feedback.html", "text/html; charset=utf-8"],
+ ["/inter.woff", "inter.woff", "font/woff"],
+ ["/fraunces.woff", "fraunces.woff", "font/woff"],
 ].map(async ([path, filename, type]) => [
   path, { type, body: await readFile(new URL(filename, import.meta.url)) },
 ])));
