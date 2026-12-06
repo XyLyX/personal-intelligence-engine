@@ -7,6 +7,7 @@ const pages = new Map(await Promise.all([
  ["/faq.html", "faq.html", "text/html; charset=utf-8"],
  ["/contact.html", "contact.html", "text/html; charset=utf-8"],
  ["/privacy.html", "privacy.html", "text/html; charset=utf-8"],
+ ["/terms.html", "terms.html", "text/html; charset=utf-8"],
  ["/feedback.html", "feedback.html", "text/html; charset=utf-8"],
  ["/brand/loshunine-mark.svg", "brand/loshunine-mark.svg", "image/svg+xml"],
  ["/brand/loshunine-reverse.svg", "brand/loshunine-reverse.svg", "image/svg+xml"],
