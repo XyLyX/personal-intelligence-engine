@@ -206,13 +206,14 @@ function renderThemes(r){
  if(other.length){const more=document.createElement("details");more.append(node("summary","Explore other themes ("+other.length+")"));for(const t of other)more.append(themeCard(t));root.append(more);}
 
 }
+const firstQuestions={"Career and business":"Think about your work or business right now. What is the one thing you most want to change?","Relationships":"Think about the person who matters most to you right now. What would you like to be different between you?","Family and harmony":"Think about your family. What is one thing that would make home feel calmer?","Money and resources":"Think about your money. What is one thing you would like to be easier?","Life direction":"Think about where your life is heading. What is one thing you are unsure about?","Personal growth":"Think about yourself a year from now. What is one thing you would like to be better at?"};
 const reflectionReplies=["","",""];
 let reflectionQuestions=[],reflectionStep=0;
 function resetReflection(reading){
  reflectionReplies.fill("");
  reflectionStep=0;
  reflectionQuestions=[
-  reading?.approvedGuidance?.[0]?.plain_question || reading?.approvedGuidance?.[0]?.question || "What stood out to you in this reading?",
+  firstQuestions[reading?.focus]||reading?.approvedGuidance?.[0]?.plain_question||reading?.approvedGuidance?.[0]?.question||"What stood out to you in this reading?",
   "Where does that connect with something you are experiencing right now?",
   "What would you like to revisit or try after this reflection?"
  ];
