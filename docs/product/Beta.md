@@ -33,4 +33,14 @@ Verify the exact deployed beta target with the accepted dictionary and approved 
 
 Founder approved a separate protected beta serving mode for the accepted TEST_ONLY dictionary on 6 December 2026 (Dubai). Enable `protected-beta` only on the intended LoShuTalk Netlify Deploy Preview. The function requires authenticated Netlify team context and the pinned site and team IDs. It loads the accepted dictionary hash and verifies the exact founder ledger SHA-256. The public release path still rejects TEST_ONLY. Approved deterministic copy and evidence are the only reading content, with no payment or checkout action. Generated narration remains out of scope and its audits remain open.
 
-Private beta readiness requires the actual protected preview to pass the 48 enabled and 24 deferred checks as well as signed-out rejection. The 45/3 split is the synthetic reference-date baseline. Live calendar dates can change which profiles match; every no-match needs the full D01-D fallback. Check for no generated narration or payment action and verify visible evidence disclosure. In-process CI does not replace live evidence.
+For the private invited beta, the founder accepted the full 72-scenario CI run plus three live smoke checks as the announcement gate. Repeating the full 72 on the live preview is optional follow-up. The 45/3 split is the synthetic reference-date baseline. Live calendar dates can change which profiles match; every no-match needs the full D01-D fallback. Check for no generated narration or payment action and verify visible evidence disclosure. Record CI and live evidence separately.
+
+### Private beta live smoke verification
+
+Passed on 6 December 2026 (Dubai) against [protected preview 4](https://deploy-preview-4--loshutalk-staging.netlify.app/) at verified checkout `8ac470af90ef2e2df78f33b57bb21cb6adebbc75`.
+
+- The signed-in Relationships request rendered a reading and the exact accepted dictionary hash, calculation signal and source in the evidence disclosure.
+- Founder-supplied browser console evidence confirms an authenticated deferred-concern POST returned `422 CONCERN_IN_DEVELOPMENT` with no grid, and a credential-omitted enabled POST returned `401`.
+- [Knowledge validation](https://github.com/XyLyX/personal-intelligence-engine/actions/runs/47572991664) passed 48 enabled and 24 deferred scenarios in CI. The full suite was not repeated live.
+
+The smoke gate for an invited, team-protected deterministic beta is complete. This records readiness only. No announcement was sent, and no public deployment, DNS change or REVIEWED transition was authorized or performed. The public dictionary remains TEST_ONLY and freeform narration remains out of scope.
